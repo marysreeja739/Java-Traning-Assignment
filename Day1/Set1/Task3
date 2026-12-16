@@ -1,0 +1,61 @@
+package com.hexaware.task1;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public class Task3Duplicate {
+
+    public static void main(String[] args) {
+
+        List<Order> orders = OrderData.loadOrders();
+
+        Set<String> seenOrders = new HashSet<>();
+
+        int duplicateCount = 0;
+
+        System.out.println("DUPLICATE ORDER DETECTION");
+
+        for (Order order : orders) {
+
+            String key = order.getCustomerId() + "|"+ order.getAmount() + "|";
+
+            if (seenOrders.contains(key)) {
+
+                System.out.println("\nDuplicate Found:");
+
+                System.out.println(order);
+
+                duplicateCount++;
+            }
+            else {
+
+                seenOrders.add(key);
+            }
+        }
+
+        System.out.println("\nTotal Orders: " + orders.size());
+
+        System.out.println("Total Duplicate Orders: " + duplicateCount);
+
+        System.out.println("\nTIME COMPLEXITY");
+
+        System.out.println("Average Time: O(n)");
+
+        System.out.println("Space: O(n)");
+    }
+}
+
+Output:
+DUPLICATE ORDER DETECTION
+
+Duplicate Found:
+Order ID: 1005, Customer ID: 501, Amount: 250.5, Created At: 2026-12-16T10:30:45
+
+Total Orders: 10
+Total Duplicate Orders: 1
+
+TIME COMPLEXITY
+Average Time: O(n)
+Space: O(n)
+
