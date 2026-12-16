@@ -1,0 +1,188 @@
+package com.hexaware.task1;
+
+import java.util.List;
+import java.util.ArrayDeque;
+import java.util.Queue;
+
+class MyStack {
+
+    private String[] data;
+    private int top;
+
+    public MyStack(int size) {
+
+        data = new String[size];
+
+        top = -1;
+    }
+
+    public void push(String value) {
+
+        if (top == data.length - 1) {
+
+            System.out.println("Stack is full");
+
+            return;
+        }
+
+        data[++top] = value;
+    }
+
+    public String pop() {
+
+        if (top == -1) {
+            return null;
+        }
+
+        return data[top--];
+    }
+}
+
+class MyQueue {
+
+    private Order[] data;
+
+    private int front;
+    private int rear;
+    private int count;
+
+    public MyQueue(int size) {
+
+        data = new Order[size];
+
+        front = 0;
+        rear = 0;
+        count = 0;
+    }
+
+    public void add(Order order) {
+
+        if (count == data.length) {
+
+            System.out.println("Queue is full");
+
+            return;
+        }
+
+        data[rear] = order;
+
+        rear = (rear + 1) % data.length;
+
+        count++;
+    }
+
+    public Order remove() {
+
+        if (count == 0) {
+            return null;
+        }
+
+        Order order = data[front];
+
+        data[front] = null;
+
+        front = (front + 1) % data.length;
+
+        count--;
+
+        return order;
+    }
+}
+
+public class Task4StackQueue {
+
+    public static void main(String[] args) {
+
+        List<Order> orders = OrderData.loadOrders();
+
+
+        System.out.println("\nOWN STACK");
+
+        MyStack myStack = new MyStack(10);
+
+        myStack.push("Change Amount");
+
+        myStack.push("Change Address");
+
+        myStack.push("Change Delivery Date");
+
+        System.out.println("Undo Operation: " + myStack.pop());
+
+
+        System.out.println("\nBUILT-IN STACK (ArrayDeque)");
+
+        ArrayDeque<String> builtInStack = new ArrayDeque<>();
+
+        builtInStack.push("Change Amount");
+
+        builtInStack.push("Change Address");
+
+        builtInStack.push("Change Delivery Date");
+
+        System.out.println("Undo Operation: "
+                + builtInStack.pop());
+
+
+        System.out.println("\nOWN QUEUE");
+
+        MyQueue myQueue = new MyQueue(10);
+
+        for (int i = 0; i < 3; i++) {
+
+            myQueue.add(orders.get(i));
+        }
+
+        System.out.println("Dispatched Order:");
+
+        System.out.println(myQueue.remove());
+
+        
+        System.out.println("\nBUILT-IN QUEUE (ArrayDeque)");
+
+        Queue<Order> builtInQueue = new ArrayDeque<>();
+
+        for (int i = 0; i < 3; i++) {
+
+            builtInQueue.add(orders.get(i));
+        }
+
+        System.out.println("Dispatched Order:");
+
+        System.out.println(builtInQueue.remove());
+
+
+        System.out.println("\nTIME COMPLEXITY");
+
+        System.out.println("Stack Push: O(1)");
+
+        System.out.println("Stack Pop: O(1)");
+
+        System.out.println("Queue Add: O(1)");
+
+        System.out.println("Queue Remove: O(1)");
+    }
+}
+
+
+Output:
+OWN STACK
+Undo Operation: Change Delivery Date
+
+BUILT-IN STACK (ArrayDeque)
+Undo Operation: Change Delivery Date
+
+OWN QUEUE
+Dispatched Order:
+Order ID: 1001, Customer ID: 501, Amount: 250.5, Created At: 2026-12-16T10:30
+
+BUILT-IN QUEUE (ArrayDeque)
+Dispatched Order:
+Order ID: 1001, Customer ID: 501, Amount: 250.5, Created At: 2026-12-16T10:30
+
+TIME COMPLEXITY
+Stack Push: O(1)
+Stack Pop: O(1)
+Queue Add: O(1)
+Queue Remove: O(1)
+
+
