@@ -1,0 +1,235 @@
+package com.hexaware.task1;
+
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+
+public class Task2Sorting {
+
+    // Selection Sort
+    public static void selectionSort(Order[] orders) {
+
+        int n = orders.length;
+
+        for (int i = 0; i < n - 1; i++) {
+
+            int maxIndex = i;
+
+            for (int j = i + 1; j < n; j++) {
+
+                if (orders[j].getAmount()
+                        > orders[maxIndex].getAmount()) {
+
+                    maxIndex = j;
+                }
+            }
+
+            Order temp = orders[i];
+
+            orders[i] = orders[maxIndex];
+
+            orders[maxIndex] = temp;
+        }
+    }
+
+    // Merge Sort
+    public static void mergeSort(Order[] orders) {
+
+        if (orders.length <= 1) {
+            return;
+        }
+
+        int mid = orders.length / 2;
+
+        Order[] left = Arrays.copyOfRange(orders, 0, mid);
+
+        Order[] right = Arrays.copyOfRange(
+                orders, mid, orders.length);
+
+        mergeSort(left);
+
+        mergeSort(right);
+
+        merge(orders, left, right);
+    }
+
+    private static void merge(
+            Order[] orders, Order[] left, Order[] right) {
+
+        int i = 0;
+        int j = 0;
+        int k = 0;
+
+        while (i < left.length && j < right.length) {
+
+            if (left[i].getAmount() >= right[j].getAmount()) {
+
+                orders[k] = left[i];
+                i++;
+            }
+            else {
+
+                orders[k] = right[j];
+                j++;
+            }
+
+            k++;
+        }
+
+        while (i < left.length) {
+
+            orders[k] = left[i];
+
+            i++;
+            k++;
+        }
+
+        while (j < right.length) {
+
+            orders[k] = right[j];
+
+            j++;
+            k++;
+        }
+    }
+
+
+    public static void display(Order[] orders) {
+
+        for (Order order : orders) {
+            System.out.println(order);
+        }
+    }
+
+    public static void traceFirstThreePasses(
+            List<Order> orders) {
+
+        Order[] sample = orders.toArray(new Order[0]);
+
+        System.out.println("\nSELECTION SORT PASS TRACE");
+
+        for (int i = 0; i < 3; i++) {
+
+            int maxIndex = i;
+
+            for (int j = i + 1; j < sample.length; j++) {
+
+                if (sample[j].getAmount() > sample[maxIndex].getAmount()) {
+
+                    maxIndex = j;
+                }
+            }
+
+            Order temp = sample[i];
+
+            sample[i] = sample[maxIndex];
+
+            sample[maxIndex] = temp;
+
+            System.out.print("Pass " + (i + 1) + ": ");
+
+            for (Order order : sample) {
+
+                System.out.print(order.getAmount() + " ");
+            }
+
+            System.out.println();
+        }
+    }
+
+    // Main method
+    public static void main(String[] args) {
+
+        List<Order> orders = OrderData.loadOrders();
+
+        Order[] original = orders.toArray(new Order[0]);
+
+        Order[] selection = original.clone();
+
+        Order[] merge = original.clone();
+
+        Order[] builtin = original.clone();
+
+        System.out.println("Total Orders: " + orders.size());
+
+        // Trace first three passes
+        traceFirstThreePasses(orders);
+
+        // Selection Sort
+        long start = System.nanoTime();
+
+        selectionSort(selection);
+
+        long selectionTime = System.nanoTime() - start;
+
+        // Merge Sort
+        start = System.nanoTime();
+
+        mergeSort(merge);
+
+        long mergeTime = System.nanoTime() - start;
+
+        // Built-in Sort
+        start = System.nanoTime();
+
+        Arrays.sort(builtin,Comparator.comparingDouble(Order::getAmount)
+                        .reversed());
+
+        long builtinTime = System.nanoTime() - start;
+
+        System.out.println("\nSORTING TIME COMPARISON");
+
+        System.out.println("Selection Sort: "
+                + selectionTime + " ns");
+
+        System.out.println("Merge Sort: "
+                + mergeTime + " ns");
+
+        System.out.println("Built-in Sort: "
+                + builtinTime + " ns");
+
+        System.out.println("\nSORTED ORDERS");
+
+        display(merge);
+
+        System.out.println("\nTIME COMPLEXITY");
+
+        System.out.println("Selection Sort: O(n^2)");
+
+        System.out.println("Merge Sort: O(n log n)");
+
+        System.out.println("Built-in Sort: O(n log n)");
+    }
+}
+
+
+Output:
+Total Orders: 10
+
+SELECTION SORT PASS TRACE
+Pass 1: 900.0 450.0 150.0 700.0 250.5 350.0 250.5 100.0 550.0 300.0 
+Pass 2: 900.0 700.0 150.0 450.0 250.5 350.0 250.5 100.0 550.0 300.0 
+Pass 3: 900.0 700.0 550.0 450.0 250.5 350.0 250.5 100.0 150.0 300.0 
+
+SORTING TIME COMPARISON
+Selection Sort: 13200 ns
+Merge Sort: 81000 ns
+Built-in Sort: 3981800 ns
+
+SORTED ORDERS
+Order ID: 1007, Customer ID: 506, Amount: 900.0, Created At: 2026-12-16T10:36
+Order ID: 1004, Customer ID: 504, Amount: 700.0, Created At: 2026-12-16T10:33
+Order ID: 1009, Customer ID: 508, Amount: 550.0, Created At: 2026-12-16T10:38
+Order ID: 1002, Customer ID: 502, Amount: 450.0, Created At: 2026-12-16T10:31
+Order ID: 1006, Customer ID: 505, Amount: 350.0, Created At: 2026-12-16T10:35
+Order ID: 1010, Customer ID: 509, Amount: 300.0, Created At: 2026-12-16T10:39
+Order ID: 1001, Customer ID: 501, Amount: 250.5, Created At: 2026-12-16T10:30
+Order ID: 1005, Customer ID: 501, Amount: 250.5, Created At: 2026-12-16T10:30:45
+Order ID: 1003, Customer ID: 503, Amount: 150.0, Created At: 2026-12-16T10:32
+Order ID: 1008, Customer ID: 507, Amount: 100.0, Created At: 2026-12-16T10:37
+
+TIME COMPLEXITY
+Selection Sort: O(n^2)
+Merge Sort: O(n log n)
+Built-in Sort: O(n log n)
+
