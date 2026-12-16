@@ -1,0 +1,125 @@
+package com.hexaware.task1;
+
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+
+public class Task1Search {
+
+    // Linear Search
+    public static Order linearSearch(List<Order> orders, int id) {
+
+        for (Order order : orders) {
+
+            if (order.getOrderId() == id) {
+                return order;
+            }
+        }
+
+        return null;
+    }
+
+    // Binary Search
+    public static Order binarySearch(Order[] orders, int id) {
+
+        int low = 0;
+        int high = orders.length - 1;
+
+        while (low <= high) {
+
+            int mid = low + (high - low) / 2;
+
+            int currentId = orders[mid].getOrderId();
+
+            if (currentId == id) {
+                return orders[mid];
+            }
+            else if (currentId < id) {
+                low = mid + 1;
+            }
+            else {
+                high = mid - 1;
+            }
+        }
+
+        return null;
+    }
+
+    public static void main(String[] args) {
+
+        List<Order> orders = OrderData.loadOrders();
+
+        int searchId = 1007;
+
+        System.out.println("SEARCHING ORDER ID: " + searchId);
+
+        long start = System.nanoTime();
+
+        Order result1 = linearSearch(orders, searchId);
+
+        long linearTime = System.nanoTime() - start;
+
+        System.out.println("\nLINEAR SEARCH");
+
+        System.out.println(result1);
+
+        System.out.println("Execution Time: " + linearTime + " ns");
+
+        Order[] sortedOrders = orders.toArray(new Order[0]);
+
+        //Bubble Sort (We can use of built-in sort function to sort the orders) 
+        for (int i = 0; i < sortedOrders.length - 1; i++) {
+
+            for (int j = 0; j < sortedOrders.length - 1 - i; j++) {
+
+                if (sortedOrders[j].getOrderId()
+                        > sortedOrders[j + 1].getOrderId()) {
+
+                    Order temp = sortedOrders[j];
+
+                    sortedOrders[j] = sortedOrders[j + 1];
+
+                    sortedOrders[j + 1] = temp;
+                }
+            }
+        }
+
+        start = System.nanoTime();
+
+        Order result2 = binarySearch(sortedOrders, searchId);
+
+        long binaryTime = System.nanoTime() - start;
+
+        System.out.println("\nBINARY SEARCH");
+
+        System.out.println(result2);
+
+        System.out.println("Execution Time: "+ binaryTime + " ns");
+
+        System.out.println("\nCOMPLEXITY COMPARISON");
+
+        System.out.println("Linear Search: O(n)");
+
+        System.out.println("Binary Search: O(log n)");
+
+        System.out.println("Binary Search requires sorted data.");
+    }
+
+Output:
+SEARCHING ORDER ID: 1007
+
+LINEAR SEARCH
+Order ID: 1007, Customer ID: 506, Amount: 900.0, Created At: 2026-12-16T10:36
+Execution Time: 35500 ns
+
+BINARY SEARCH
+Order ID: 1007, Customer ID: 506, Amount: 900.0, Created At: 2026-12-16T10:36
+Execution Time: 2400 ns
+
+COMPLEXITY COMPARISON
+Linear Search: O(n)
+Binary Search: O(log n)
+Binary Search requires sorted data.
+
+
+}
