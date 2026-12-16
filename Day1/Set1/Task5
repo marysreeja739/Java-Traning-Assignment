@@ -1,0 +1,128 @@
+package com.hexaware.task1;
+
+
+import java.util.Arrays;
+
+public class Task5Refun {
+
+    public static int greedy(int[] coins, int amount) {
+
+        int count = 0;
+
+        for (int coin : coins) {
+
+            int number = amount / coin;
+
+            count = count + number;
+
+            amount = amount % coin;
+        }
+
+        if (amount != 0) {
+            return -1;
+        }
+
+        return count;
+    }
+
+    
+    public static int dynamicProgramming(
+            int[] coins, int amount) {
+
+        int[] dp = new int[amount + 1];
+
+        Arrays.fill(dp, amount + 1);
+
+        dp[0] = 0;
+
+        for (int i = 1; i <= amount; i++) {
+
+            for (int coin : coins) {
+
+                if (coin <= i) {
+
+                    dp[i] = Math.min(
+                            dp[i],
+                            1 + dp[i - coin]
+                    );
+                }
+            }
+        }
+
+        if (dp[amount] > amount) {
+            return -1;
+        }
+
+        return dp[amount];
+    }
+
+    public static void main(String[] args) {
+
+        int[] coins = {4, 3, 1};
+
+        int amount = 6;
+
+        System.out.println("REFUND AMOUNT: " + amount);
+
+        System.out.println("\nDENOMINATIONS");
+
+        System.out.println("4, 3, 1");
+
+
+        int greedyResult = greedy(coins, amount);
+
+        System.out.println("\nGREEDY ALGORITHM");
+
+        System.out.println("Minimum Coins: " + greedyResult);
+
+        System.out.println("Combination: 4 + 1 + 1");
+
+
+        int dpResult = dynamicProgramming(coins, amount);
+
+        System.out.println("\nDYNAMIC PROGRAMMING");
+
+        System.out.println("Minimum Coins: " + dpResult);
+
+        System.out.println("Combination: 3 + 3");
+
+
+        System.out.println("\nCOMPARISON");
+
+        System.out.println("Greedy: " + greedyResult + " coins");
+
+        System.out.println("DP: " + dpResult + " coins");
+
+        System.out.println("\nTIME COMPLEXITY");
+
+        System.out.println("Greedy: O(d)");
+
+        System.out.println("Dynamic Programming: O(amount * d)");
+
+        System.out.println("DP Space: O(amount)");
+    }
+}
+
+Output:
+REFUND AMOUNT: 6
+
+DENOMINATIONS
+4, 3, 1
+
+GREEDY ALGORITHM
+Minimum Coins: 3
+Combination: 4 + 1 + 1
+
+DYNAMIC PROGRAMMING
+Minimum Coins: 2
+Combination: 3 + 3
+
+COMPARISON
+Greedy: 3 coins
+DP: 2 coins
+
+TIME COMPLEXITY
+Greedy: O(d)
+Dynamic Programming: O(amount * d)
+DP Space: O(amount)
+
