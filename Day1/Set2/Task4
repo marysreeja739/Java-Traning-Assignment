@@ -1,0 +1,192 @@
+package com.hexaware.set2;
+
+
+public class Task4QueueStack {
+
+    static class Queue {
+
+        int queue[] = new int[10];
+
+        int front = 0;
+        int rear = -1;
+
+        void enqueue(int id) {
+
+            if (rear == queue.length - 1) {
+
+                System.out.println("Queue is full");
+                return;
+            }
+
+            queue[++rear] = id;
+
+            System.out.println("Added Transaction: " + id);
+        }
+
+        void dequeue() {
+
+            if (front > rear) {
+
+                System.out.println("Queue is empty");
+                return;
+            }
+
+            System.out.println(
+                "Reviewed Transaction: " + queue[front]
+            );
+
+            front++;
+        }
+
+        void display() {
+
+            if (front > rear) {
+
+                System.out.println("Queue is empty");
+                return;
+            }
+
+            for (int i = front; i <= rear; i++) {
+
+                System.out.println(queue[i]);
+            }
+        }
+    }
+
+
+    static class Stack {
+
+        String stack[] = new String[10];
+
+        int top = -1;
+
+        void push(String item) {
+
+            if (top == stack.length - 1) {
+
+                System.out.println("Stack is full");
+                return;
+            }
+
+            stack[++top] = item;
+
+            System.out.println("Added: " + item);
+        }
+
+        void pop() {
+
+            if (top == -1) {
+
+                System.out.println("Stack is empty");
+                return;
+            }
+
+            System.out.println(
+                "Reversed: " + stack[top]
+            );
+
+            top--;
+        }
+
+        void display() {
+
+            if (top == -1) {
+
+                System.out.println("Stack is empty");
+                return;
+            }
+
+            for (int i = top; i >= 0; i--) {
+
+                System.out.println(stack[i]);
+            }
+        }
+    }
+
+    public static void main(String args[]) {
+
+        Transaction arr[] = TransactionData.getTransactions();
+
+        System.out.println("MANUAL REVIEW QUEUE");
+
+        Queue q = new Queue();
+
+        for (int i = 0; i < 3; i++) {
+
+            q.enqueue(arr[i].id);
+        }
+
+        System.out.println("\nQueue Elements:");
+
+        q.display();
+
+        System.out.println("\nProcessing Queue:");
+
+        q.dequeue();
+
+        q.dequeue();
+
+        System.out.println("\nRemaining Queue:");
+
+        q.display();
+
+        // STACK
+        System.out.println("\nREVERSE LAST ADJUSTMENT");
+
+        Stack s = new Stack();
+
+        s.push("Adjustment 1");
+        s.push("Adjustment 2");
+        s.push("Adjustment 3");
+
+        System.out.println("\nStack Elements:");
+
+        s.display();
+
+        System.out.println("\nUndo Adjustments:");
+
+        s.pop();
+
+        s.pop();
+
+        System.out.println("\nRemaining Adjustments:");
+
+        s.display();
+    }
+}
+
+Output:
+MANUAL REVIEW QUEUE
+Added Transaction: 1005
+Added Transaction: 1002
+Added Transaction: 1008
+
+Queue Elements:
+1005
+1002
+1008
+
+Processing Queue:
+Reviewed Transaction: 1005
+Reviewed Transaction: 1002
+
+Remaining Queue:
+1008
+
+REVERSE LAST ADJUSTMENT
+Added: Adjustment 1
+Added: Adjustment 2
+Added: Adjustment 3
+
+Stack Elements:
+Adjustment 3
+Adjustment 2
+Adjustment 1
+
+Undo Adjustments:
+Reversed: Adjustment 3
+Reversed: Adjustment 2
+
+Remaining Adjustments:
+Adjustment 1
+
