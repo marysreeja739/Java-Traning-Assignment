@@ -1,0 +1,75 @@
+package com.hexaware.set1;
+
+public class Task5TwoPointerOpposite {
+
+    public static void main(String[] args) {
+
+        int[] orderValues = {100, 200, 200, 300, 400,500, 600, 700, 800, 900};
+
+        int target = 1000;
+
+        int left = 0;
+        int right = orderValues.length - 1;
+
+        boolean found = false;
+
+        System.out.println("ORDER PAIRS USING TWO POINTERS");
+
+        System.out.println("Gift Card Amount: " + target);
+
+        while (left < right) {
+
+            int sum = orderValues[left] + orderValues[right];
+
+            if (sum == target) {
+
+                System.out.println(
+                    orderValues[left] + " + " +
+                    orderValues[right] + " = " + target
+                );
+
+                found = true;
+
+                int leftValue = orderValues[left];
+                int rightValue = orderValues[right];
+
+                left++;
+                right--;
+
+                while (left < right &&
+                       orderValues[left] == leftValue) {
+                    left++;
+                }
+
+                while (left < right &&
+                       orderValues[right] == rightValue) {
+                    right--;
+                }
+            }
+
+            else if (sum < target) {
+
+                left++;
+            }
+
+            else {
+
+                right--;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No matching pairs found.");
+        }
+    }
+}
+
+Output:
+ORDER PAIRS USING TWO POINTERS
+Gift Card Amount: 1000
+100 + 900 = 1000
+200 + 800 = 1000
+300 + 700 = 1000
+400 + 600 = 1000
+
+}
