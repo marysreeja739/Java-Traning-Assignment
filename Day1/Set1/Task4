@@ -1,8 +1,10 @@
+
 package com.hexaware.task1;
 
 import java.util.List;
-import java.util.ArrayDeque;
+import java.util.Stack;
 import java.util.Queue;
+import java.util.LinkedList;
 
 class MyStack {
 
@@ -12,7 +14,6 @@ class MyStack {
     public MyStack(int size) {
 
         data = new String[size];
-
         top = -1;
     }
 
@@ -21,7 +22,6 @@ class MyStack {
         if (top == data.length - 1) {
 
             System.out.println("Stack is full");
-
             return;
         }
 
@@ -60,7 +60,6 @@ class MyQueue {
         if (count == data.length) {
 
             System.out.println("Queue is full");
-
             return;
         }
 
@@ -95,33 +94,25 @@ public class Task4StackQueue {
 
         List<Order> orders = OrderData.loadOrders();
 
-
         System.out.println("\nOWN STACK");
 
         MyStack myStack = new MyStack(10);
 
         myStack.push("Change Amount");
-
         myStack.push("Change Address");
-
         myStack.push("Change Delivery Date");
 
         System.out.println("Undo Operation: " + myStack.pop());
 
+        System.out.println("\nBUILT-IN STACK (Collections)");
 
-        System.out.println("\nBUILT-IN STACK (ArrayDeque)");
-
-        ArrayDeque<String> builtInStack = new ArrayDeque<>();
+        Stack<String> builtInStack = new Stack<>();
 
         builtInStack.push("Change Amount");
-
         builtInStack.push("Change Address");
-
         builtInStack.push("Change Delivery Date");
 
-        System.out.println("Undo Operation: "
-                + builtInStack.pop());
-
+        System.out.println("Undo Operation: " + builtInStack.pop());
 
         System.out.println("\nOWN QUEUE");
 
@@ -133,13 +124,11 @@ public class Task4StackQueue {
         }
 
         System.out.println("Dispatched Order:");
-
         System.out.println(myQueue.remove());
 
-        
-        System.out.println("\nBUILT-IN QUEUE (ArrayDeque)");
+        System.out.println("\nBUILT-IN QUEUE (Collections - LinkedList)");
 
-        Queue<Order> builtInQueue = new ArrayDeque<>();
+        Queue<Order> builtInQueue = new LinkedList<>();
 
         for (int i = 0; i < 3; i++) {
 
@@ -147,21 +136,24 @@ public class Task4StackQueue {
         }
 
         System.out.println("Dispatched Order:");
-
         System.out.println(builtInQueue.remove());
-
 
         System.out.println("\nTIME COMPLEXITY");
 
-        System.out.println("Stack Push: O(1)");
+        System.out.println("Own Stack Push: O(1)");
+        System.out.println("Own Stack Pop: O(1)");
 
-        System.out.println("Stack Pop: O(1)");
+        System.out.println("Built-in Stack Push: O(1)");
+        System.out.println("Built-in Stack Pop: O(1)");
 
-        System.out.println("Queue Add: O(1)");
+        System.out.println("Own Queue Add: O(1)");
+        System.out.println("Own Queue Remove: O(1)");
 
-        System.out.println("Queue Remove: O(1)");
+        System.out.println("Built-in Queue Add: O(1)");
+        System.out.println("Built-in Queue Remove: O(1)");
     }
 }
+
 
 
 Output:
