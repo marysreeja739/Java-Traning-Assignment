@@ -1,0 +1,82 @@
+package com.hexaware.set2;
+
+public class Task4 {
+
+    public static void main(String[] args) {
+
+        int[] claims = {
+            80, 95, 110, 120, 130,
+            105, 140, 90, 85, 115,
+            125, 135, 70, 100, 150
+        };
+
+        int left = 0;
+
+        int maxLength = 0;
+        int bestStart = -1;
+        int bestEnd = -1;
+
+        // Sliding window.
+        for (int right = 0; right < claims.length; right++) {
+
+            if (claims[right] <= 100) {
+
+                left = right + 1;
+            }
+
+            else {
+
+                int currentLength = right - left + 1;
+
+                // Update longest consecutive run.
+                if (currentLength > maxLength) {
+
+                    maxLength = currentLength;
+
+                    bestStart = left;
+                    bestEnd = right;
+                }
+            }
+        }
+
+        System.out.println("LONGEST CLAIM SPIKE PERIOD");
+
+        if (maxLength == 0) {
+
+            System.out.println("No day exceeded 100 claims.");
+        }
+
+        else {
+
+            System.out.println("Longest consecutive days: " + maxLength);
+
+            System.out.println("Starting Day: " + (bestStart + 1));
+
+            System.out.println("Ending Day: " + (bestEnd + 1));
+
+            System.out.println("Claim counts:");
+
+            for (int i = bestStart; i <= bestEnd; i++) {
+
+                System.out.print(claims[i] + " ");
+            }
+        }
+
+        int[] emptyClaims = {};
+
+        if (emptyClaims.length == 0) {
+
+            System.out.println("\n\nEmpty input: No data available.");
+        }
+    }
+}
+
+Output:
+LONGEST CLAIM SPIKE PERIOD
+Longest consecutive days: 5
+Starting Day: 3
+Ending Day: 7
+Claim counts:
+110 120 130 105 140 
+
+Empty input: No data available.
