@@ -1,0 +1,182 @@
+package com.hexaware.set2;
+
+
+public class Task1Searching {
+
+    static void sortIDs(int arr[]) {
+
+        for (int i = 1; i < arr.length; i++) {
+
+            int key = arr[i];
+            int j = i - 1;
+
+            while (j >= 0 && arr[j] > key) {
+
+                arr[j + 1] = arr[j];
+                j--;
+            }
+
+            arr[j + 1] = key;
+        }
+    }
+
+    static int linearSearch(int arr[], int key, int count[]) {
+
+        count[0] = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            count[0]++;
+
+            if (arr[i] == key) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    static int binarySearch(int arr[], int key, int count[]) {
+
+        int low = 0;
+        int high = arr.length - 1;
+
+        count[0] = 0;
+
+        while (low <= high) {
+
+            int mid = (low + high) / 2;
+
+            count[0]++;
+
+            if (arr[mid] == key) {
+                return mid;
+            }
+            else if (key < arr[mid]) {
+                high = mid - 1;
+            }
+            else {
+                low = mid + 1;
+            }
+        }
+
+        return -1;
+    }
+
+    public static void main(String args[]) {
+
+        Transaction arr[] = TransactionData.getTransactions();
+
+        int ids[] = new int[arr.length];
+
+        for (int i = 0; i < arr.length; i++) {
+            ids[i] = arr[i].id;
+        }
+
+        sortIDs(ids);
+
+        System.out.println("TRANSACTION IDs");
+
+        for (int i = 0; i < ids.length; i++) {
+            System.out.print(ids[i] + " ");
+        }
+
+        int count[] = new int[1];
+
+        int key = 1006;
+
+        int result = linearSearch(ids, key, count);
+
+        System.out.println("\n\nLINEAR SEARCH");
+
+        System.out.println("Transaction ID: " + key);
+        System.out.println("Position: " + result);
+        System.out.println("Comparisons: " + count[0]);
+
+        result = binarySearch(ids, key, count);
+
+        System.out.println("\nBINARY SEARCH");
+
+        System.out.println("Transaction ID: " + key);
+        System.out.println("Position: " + result);
+        System.out.println("Comparisons: " + count[0]);
+
+        int linearBest = 100;
+        int linearWorst = 0;
+        int linearTotal = 0;
+
+        int binaryBest = 100;
+        int binaryWorst = 0;
+        int binaryTotal = 0;
+
+        for (int i = 0; i < ids.length; i++) {
+
+            linearSearch(ids, ids[i], count);
+
+            if (count[0] < linearBest) {
+                linearBest = count[0];
+            }
+
+            if (count[0] > linearWorst) {
+                linearWorst = count[0];
+            }
+
+            linearTotal += count[0];
+
+            binarySearch(ids, ids[i], count);
+
+            if (count[0] < binaryBest) {
+                binaryBest = count[0];
+            }
+
+            if (count[0] > binaryWorst) {
+                binaryWorst = count[0];
+            }
+
+            binaryTotal += count[0];
+        }
+
+        System.out.println("\nCOMPARISON ANALYSIS");
+
+        System.out.println("\nLinear Search");
+
+        System.out.println("Best: " + linearBest);
+
+        System.out.println("Average: " + (double) linearTotal / ids.length);
+
+        System.out.println("Worst: " + linearWorst);
+
+        System.out.println("\nBinary Search");
+
+        System.out.println("Best: " + binaryBest);
+
+        System.out.println("Average: " +(double) binaryTotal / ids.length);
+
+        System.out.println("Worst: " + binaryWorst);
+    }
+}
+
+Output:
+LINEAR SEARCH
+Transaction ID: 1006
+Position: 5
+Comparisons: 6
+
+BINARY SEARCH
+Transaction ID: 1006
+Position: 5
+Comparisons: 3
+
+COMPARISON ANALYSIS
+
+Linear Search
+Best: 1
+Average: 5.5
+Worst: 10
+
+Binary Search
+Best: 1
+Average: 2.9
+Worst: 4
+
+
