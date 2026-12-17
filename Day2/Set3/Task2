@@ -1,0 +1,133 @@
+package com.hexaware.set3;
+
+
+import java.util.HashMap;
+import java.util.ArrayList;
+
+public class Task2{
+
+   public static HashMap<String, ArrayList<String>> parcelMap = new HashMap<String, ArrayList<String>>();
+
+    public static void scanParcel(String trackingNumber, String hubCode) {
+
+        if (trackingNumber == null || trackingNumber.trim().isEmpty()
+                || hubCode == null || hubCode.trim().isEmpty()) {
+            System.out.println("Invalid tracking number or hub code.");
+            return;
+        }
+
+        trackingNumber = trackingNumber.trim().toUpperCase();
+        hubCode = hubCode.trim().toUpperCase();
+
+        if (parcelMap.containsKey(trackingNumber)) {
+
+            ArrayList<String> hubs = parcelMap.get(trackingNumber);
+
+            if (hubs.contains(hubCode)) {
+                System.out.println("DUPLICATE SCAN: " +
+                        trackingNumber + " at " + hubCode);
+            }
+            else {
+                hubs.add(hubCode);
+                System.out.println("New hub scan recorded: " +
+                        trackingNumber + " at " + hubCode);
+            }
+        }
+        else {
+
+            ArrayList<String> hubs = new ArrayList<String>();
+
+            hubs.add(hubCode);
+            parcelMap.put(trackingNumber, hubs);
+
+            System.out.println("New parcel recorded: " +
+                    trackingNumber + " at " + hubCode);
+        }
+    }
+
+    public static void displayParcels() {
+
+        System.out.println("\nParcel Tracking Details:");
+
+        if (parcelMap.isEmpty()) {
+            System.out.println("No parcel records available.");
+            return;
+        }
+
+        for (String trackingNumber : parcelMap.keySet()) {
+
+            System.out.println(trackingNumber + " -> "
+                    + parcelMap.get(trackingNumber));
+        }
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("TEST CASE 1: Normal scans");
+
+        parcelMap.clear();
+
+        scanParcel("TRK101", "HUB01");
+        scanParcel("TRK102", "HUB02");
+
+        System.out.println("\nTEST CASE 2: Same parcel, same hub");
+
+        scanParcel("TRK101", "HUB01");
+
+        System.out.println("\nTEST CASE 3: Same parcel, different hub");
+
+        scanParcel("TRK101", "HUB03");
+
+        System.out.println("\nTEST CASE 4: Different letter case");
+
+        scanParcel("trk101", "hub01");
+
+        System.out.println("\nTEST CASE 5: Empty tracking number");
+
+        scanParcel("", "HUB04");
+
+        System.out.println("\nTEST CASE 6: Empty parcel map");
+
+        parcelMap.clear();
+        displayParcels();
+
+        System.out.println("\nTEST CASE 7: Display normal records");
+
+        scanParcel("TRK201", "HUB05");
+        scanParcel("TRK202", "HUB06");
+        scanParcel("TRK201", "HUB07");
+
+        displayParcels();
+    }
+}
+
+Output:
+TEST CASE 1: Normal scans
+New parcel recorded: TRK101 at HUB01
+New parcel recorded: TRK102 at HUB02
+
+TEST CASE 2: Same parcel, same hub
+DUPLICATE SCAN: TRK101 at HUB01
+
+TEST CASE 3: Same parcel, different hub
+New hub scan recorded: TRK101 at HUB03
+
+TEST CASE 4: Different letter case
+DUPLICATE SCAN: TRK101 at HUB01
+
+TEST CASE 5: Empty tracking number
+Invalid tracking number or hub code.
+
+TEST CASE 6: Empty parcel map
+
+Parcel Tracking Details:
+No parcel records available.
+
+TEST CASE 7: Display normal records
+New parcel recorded: TRK201 at HUB05
+New parcel recorded: TRK202 at HUB06
+New hub scan recorded: TRK201 at HUB07
+
+Parcel Tracking Details:
+TRK202 -> [HUB06]
+TRK201 -> [HUB05, HUB07]
