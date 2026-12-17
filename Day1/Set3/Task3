@@ -1,0 +1,56 @@
+package com.hexaware.set3;
+
+import java.util.HashSet;
+
+public class Task3DuplicateDetection {
+
+    static void findDuplicates(HospitalRecord arr[]) {
+
+        HashSet<String> appointments = new HashSet<>();
+
+        boolean found = false;
+
+        System.out.println("DUPLICATE APPOINTMENT CHECK");
+
+        for (int i = 0; i < arr.length; i++) {
+
+            String key = arr[i].patientId + "-" + arr[i].arrivalTime;
+
+            if (appointments.contains(key)) {
+
+                System.out.println("Duplicate Appointment Found");
+                System.out.println("Patient ID: " + arr[i].patientId);
+                System.out.println("Patient Name: " + arr[i].patientName);
+                System.out.println("Arrival Time: " + arr[i].arrivalTime);
+
+                found = true;
+            }
+            else {
+                appointments.add(key);
+            }
+        }
+
+        if (!found) {
+            System.out.println("No duplicate appointments found");
+        }
+    }
+
+    public static void main(String args[]) {
+
+        HospitalRecord arr[] = HospitalData.getRecords();
+
+        findDuplicates(arr);
+    }
+}
+
+Output:
+Test Case 1:(No duplicate)
+DUPLICATE APPOINTMENT CHECK
+No duplicate appointments found
+
+Test Case 2:
+DUPLICATE APPOINTMENT CHECK
+Duplicate Appointment Found
+Patient ID: 1001
+Patient Name: Arun
+Arrival Time: 10:30
