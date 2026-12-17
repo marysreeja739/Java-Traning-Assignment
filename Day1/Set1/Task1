@@ -104,6 +104,7 @@ public class Task1Search {
 
         System.out.println("Binary Search requires sorted data.");
     }
+}
 
 Output:
 SEARCHING ORDER ID: 1007
@@ -121,5 +122,17 @@ Linear Search: O(n)
 Binary Search: O(log n)
 Binary Search requires sorted data.
 
-
-}
+// CONCLUSION:
+//
+// For 10 records:
+// Linear Search: O(n) = 10 comparisons (worst case).
+// Binary Search: O(log2 10) = approximately 4 comparisons (worst case).
+//
+// For 50,000 records:
+// Linear Search: O(n) = 50,000 comparisons (worst case).
+// Binary Search: O(log2 50000) = approximately 16 comparisons (worst case).
+//
+// Binary Search requires sorted records, so Bubble Sort is performed first.
+// Although sorting takes O(n²), it is done only once.
+// For repeated searches, Binary Search is more efficient.
+// Linear Search is suitable for small or unsorted datasets.
