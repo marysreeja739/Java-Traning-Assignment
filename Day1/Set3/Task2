@@ -1,0 +1,160 @@
+package com.hexaware.set3;
+
+
+public class Task2Sorting {
+
+    static int selectionSwaps = 0;
+    static int quickSwaps = 0;
+
+    static int compare(HospitalRecord a, HospitalRecord b) {
+
+        if (a.urgency != b.urgency) {
+            return a.urgency - b.urgency;
+        }
+
+        return a.arrivalTime.compareTo(b.arrivalTime);
+    }
+
+
+    static void selectionSort(HospitalRecord arr[]) {
+
+        for (int i = 0; i < arr.length - 1; i++) {
+
+            int min = i;
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (compare(arr[j], arr[min]) < 0) {
+                    min = j;
+                }
+            }
+
+            if (min != i) {
+
+                HospitalRecord temp = arr[i];
+                arr[i] = arr[min];
+                arr[min] = temp;
+
+                selectionSwaps++;
+            }
+        }
+    }
+
+    static void quickSort(HospitalRecord arr[], int low, int high) {
+
+        if (low < high) {
+
+            int pivot = partition(arr, low, high);
+
+            quickSort(arr, low, pivot - 1);
+            quickSort(arr, pivot + 1, high);
+        }
+    }
+
+    static int partition(HospitalRecord arr[], int low, int high) {
+
+        HospitalRecord pivot = arr[high];
+        int i = low - 1;
+
+        for (int j = low; j < high; j++) {
+
+            if (compare(arr[j], pivot) <= 0) {
+
+                i++;
+
+                if (i != j) {
+                    HospitalRecord temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+
+                    quickSwaps++;
+                }
+            }
+        }
+
+        if (i + 1 != high) {
+
+            HospitalRecord temp = arr[i + 1];
+            arr[i + 1] = arr[high];
+            arr[high] = temp;
+
+            quickSwaps++;
+        }
+
+        return i + 1;
+    }
+
+    static void display(HospitalRecord arr[]) {
+
+        System.out.println("Patient ID | Name | Appointment ID | Urgency | Arrival | Duration");
+
+        for (int i = 0; i < arr.length; i++) {
+            arr[i].display();
+        }
+    }
+
+    public static void main(String args[]) {
+
+        HospitalRecord original[] = HospitalData.getRecords();
+
+        HospitalRecord selection[] = original.clone();
+        HospitalRecord quick[] = original.clone();
+
+        long start = System.nanoTime();
+
+        selectionSort(selection);
+
+        long end = System.nanoTime();
+
+        System.out.println("SELECTION SORT");
+        display(selection);
+
+        System.out.println("Swaps: " + selectionSwaps);
+        System.out.println("Execution Time: " + (end - start) + " ns");
+
+        start = System.nanoTime();
+
+        quickSort(quick, 0, quick.length - 1);
+
+        end = System.nanoTime();
+
+        System.out.println("\nQUICK SORT");
+        display(quick);
+
+        System.out.println("Swaps: " + quickSwaps);
+        System.out.println("Execution Time: " + (end - start) + " ns");
+    }
+}
+
+Output:
+SELECTION SORT
+Patient ID | Name | Appointment ID | Urgency | Arrival | Duration
+1004 | Hari | 204 | 1 | 08:30 | 15
+1002 | Bala | 202 | 1 | 09:15 | 20
+1010 | Siva | 210 | 1 | 09:45 | 15
+1007 | Meena | 207 | 1 | 10:15 | 15
+1006 | Kavi | 206 | 2 | 09:00 | 20
+1003 | Deepa | 203 | 2 | 10:00 | 30
+1008 | Priya | 208 | 2 | 11:00 | 30
+1009 | Ravi | 209 | 3 | 08:45 | 20
+1005 | John | 205 | 3 | 09:45 | 30
+1001 | Arun | 201 | 3 | 10:30 | 30
+Swaps: 8
+Execution Time: 16800 ns
+
+QUICK SORT
+Patient ID | Name | Appointment ID | Urgency | Arrival | Duration
+1004 | Hari | 204 | 1 | 08:30 | 15
+1002 | Bala | 202 | 1 | 09:15 | 20
+1010 | Siva | 210 | 1 | 09:45 | 15
+1007 | Meena | 207 | 1 | 10:15 | 15
+1006 | Kavi | 206 | 2 | 09:00 | 20
+1003 | Deepa | 203 | 2 | 10:00 | 30
+1008 | Priya | 208 | 2 | 11:00 | 30
+1009 | Ravi | 209 | 3 | 08:45 | 20
+1005 | John | 205 | 3 | 09:45 | 30
+1001 | Arun | 201 | 3 | 10:30 | 30
+Swaps: 10
+Execution Time: 12100 ns
+
+
