@@ -1,0 +1,48 @@
+package com.hexaware.set2;
+
+import java.util.HashSet;
+
+public class Task3DuplicateDetection {
+
+    static void findDuplicates(Transaction arr[]) {
+
+        HashSet<String> checked = new HashSet<>();
+        boolean found = false;
+
+        System.out.println("DUPLICATE TRANSACTION CHECK");
+
+        for (int i = 0; i < arr.length; i++) {
+
+            String key = arr[i].account + "-"+ arr[i].amount + "-"+ arr[i].merchant;
+
+            if (checked.contains(key)) {
+                for (int j = 0; j < i; j++) {
+
+                    int difference = Math.abs(arr[i].time - arr[j].time);
+
+                    if (arr[i].account.equals(arr[j].account) && arr[i].amount == arr[j].amount&& arr[i].merchant.equals(arr[j].merchant) && difference <= 60) {
+
+                        System.out.println("Possible duplicate: "+ arr[j].id + " and " + arr[i].id);
+
+                        found = true;
+                    }
+                }
+            }
+
+            checked.add(key);
+        }
+
+        if (!found) {
+            System.out.println("No duplicate transactions found");
+        }
+    }
+
+    public static void main(String args[]) {
+        Transaction arr[] = TransactionData.getTransactions();
+        findDuplicates(arr);
+    }
+}
+
+Output:
+DUPLICATE TRANSACTION CHECK
+Possible duplicate: 1005 and 1001
