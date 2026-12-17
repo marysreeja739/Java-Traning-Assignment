@@ -1,0 +1,313 @@
+package com.hexaware.set1;
+
+
+import java.util.*;
+public class Task2HashTable{
+
+    public static class Entry {
+
+        String sku;
+        String productName;
+        Entry next;
+
+        Entry(String sku, String productName) {
+
+            this.sku = sku;
+            this.productName = productName;
+            this.next = null;
+        }
+    }
+
+
+    public static class HashTable {
+
+        Entry[] table;
+        int size;
+
+        HashTable(int size) {
+
+            this.size = size;
+            table = new Entry[size];
+        }
+
+
+        public int hashFunction(String sku) {
+
+            int sum = 0;
+
+            for (int i = 0; i < sku.length(); i++) {
+
+                sum = sum + sku.charAt(i);
+            }
+
+            return sum % size;
+        }
+
+
+        public void insert(String sku, String productName) {
+
+            int index = hashFunction(sku);
+
+            Entry current = table[index];
+
+            while (current != null) {
+
+                if (current.sku.equals(sku)) {
+
+                    current.productName = productName;
+                    return;
+                }
+
+                current = current.next;
+            }
+
+            Entry newEntry = new Entry(sku, productName);
+
+            newEntry.next = table[index];
+
+            table[index] = newEntry;
+        }
+
+        String search(String sku) {
+
+            int index = hashFunction(sku);
+
+            Entry current = table[index];
+
+            while (current != null) {
+
+                if (current.sku.equals(sku)) {
+
+                    return current.productName;
+                }
+
+                current = current.next;
+            }
+
+            return null;
+        }
+
+        public void display() {
+
+            System.out.println("\nCUSTOM HASH TABLE");
+
+            for (int i = 0; i < size; i++) {
+
+                System.out.print("Index " + i + " : ");
+
+                Entry current = table[i];
+
+                while (current != null) {
+
+                    System.out.print( "[" + current.sku + " - " + current.productName + "] -> ");
+
+                    current = current.next;
+                }
+
+                System.out.println("null");
+            }
+        }
+
+        public void displayHashIndex(String sku) {
+
+            System.out.println(
+                sku + " -> Hash Index: " + hashFunction(sku)
+            );
+        }
+    }
+
+
+    public static void main(String[] args) {
+
+        HashTable customTable = new HashTable(10);
+
+
+        HashMap<String, String> builtInMap =new HashMap<String, String>();
+
+        String[] sku = {
+
+            "SKU001",
+            "SKU002",
+            "SKU003",
+            "SKU004",
+            "SKU005",
+            "SKU006",
+            "SKU007",
+            "SKU008",
+            "SKU009",
+            "SKU010"
+        };
+
+        String[] products = {
+
+            "Samsung Mobile",
+            "HP Laptop",
+            "Wireless Mouse",
+            "Bluetooth Keyboard",
+            "Smart Watch",
+            "Headphones",
+            "Dell Laptop",
+            "iPhone",
+            "USB Cable",
+            "Tablet"
+        };
+
+
+        System.out.println("INSERTING PRODUCTS");
+
+        for (int i = 0; i < 10; i++) {
+
+            customTable.insert(sku[i], products[i]);
+
+            builtInMap.put(sku[i], products[i]);
+
+            System.out.println(
+                sku[i] + " : " + products[i]
+            );
+        }
+
+        System.out.println("\nHASH FUNCTION RESULTS");
+
+        for (int i = 0; i < 10; i++) {
+
+            customTable.displayHashIndex(sku[i]);
+        }
+
+
+        customTable.display();
+
+
+        System.out.println("\nCOLLISION DEMONSTRATION");
+
+        customTable.insert("AB", "Product A");
+        customTable.insert("BA", "Product B");
+
+        System.out.println("AB Hash Index: " + customTable.hashFunction("AB"));
+
+        System.out.println("BA Hash Index: " + customTable.hashFunction("BA"));
+
+        System.out.println("Both SKUs have the same hash index.");
+
+        customTable.display();
+
+
+        System.out.println("\nCUSTOM HASH TABLE SEARCH");
+
+        long start1 = System.nanoTime();
+
+        for (int i = 0; i < 10; i++) {
+
+            System.out.println(sku[i] + " : " + customTable.search(sku[i]));
+        }
+
+        long end1 = System.nanoTime();
+
+
+        System.out.println("\nBUILT-IN HASHMAP SEARCH");
+
+        long start2 = System.nanoTime();
+
+        for (int i = 0; i < 10; i++) {
+
+            System.out.println(sku[i] + " : " + builtInMap.get(sku[i]));
+        }
+
+        long end2 = System.nanoTime();
+
+
+        double customTime =(end1 - start1) / 1000000.0;
+
+        double mapTime =(end2 - start2) / 1000000.0;
+
+
+        System.out.println("\nLOOKUP TIME COMPARISON");
+        System.out.printf("Custom Hash Table: %.6f ms%n", customTime);
+
+        System.out.printf("Java HashMap: %.6f ms%n", mapTime);
+    }
+}
+
+Output:
+INSERTING PRODUCTS
+SKU001 : Samsung Mobile
+SKU002 : HP Laptop
+SKU003 : Wireless Mouse
+SKU004 : Bluetooth Keyboard
+SKU005 : Smart Watch
+SKU006 : Headphones
+SKU007 : Dell Laptop
+SKU008 : iPhone
+SKU009 : USB Cable
+SKU010 : Tablet
+
+HASH FUNCTION RESULTS
+SKU001 -> Hash Index: 8
+SKU002 -> Hash Index: 9
+SKU003 -> Hash Index: 0
+SKU004 -> Hash Index: 1
+SKU005 -> Hash Index: 2
+SKU006 -> Hash Index: 3
+SKU007 -> Hash Index: 4
+SKU008 -> Hash Index: 5
+SKU009 -> Hash Index: 6
+SKU010 -> Hash Index: 8
+
+CUSTOM HASH TABLE
+Index 0 : [SKU003 - Wireless Mouse] -> null
+Index 1 : [SKU004 - Bluetooth Keyboard] -> null
+Index 2 : [SKU005 - Smart Watch] -> null
+Index 3 : [SKU006 - Headphones] -> null
+Index 4 : [SKU007 - Dell Laptop] -> null
+Index 5 : [SKU008 - iPhone] -> null
+Index 6 : [SKU009 - USB Cable] -> null
+Index 7 : null
+Index 8 : [SKU010 - Tablet] -> [SKU001 - Samsung Mobile] -> null
+Index 9 : [SKU002 - HP Laptop] -> null
+
+COLLISION DEMONSTRATION
+AB Hash Index: 1
+BA Hash Index: 1
+Both SKUs have the same hash index.
+
+CUSTOM HASH TABLE
+Index 0 : [SKU003 - Wireless Mouse] -> null
+Index 1 : [BA - Product B] -> [AB - Product A] -> [SKU004 - Bluetooth Keyboard] -> null
+Index 2 : [SKU005 - Smart Watch] -> null
+Index 3 : [SKU006 - Headphones] -> null
+Index 4 : [SKU007 - Dell Laptop] -> null
+Index 5 : [SKU008 - iPhone] -> null
+Index 6 : [SKU009 - USB Cable] -> null
+Index 7 : null
+Index 8 : [SKU010 - Tablet] -> [SKU001 - Samsung Mobile] -> null
+Index 9 : [SKU002 - HP Laptop] -> null
+
+CUSTOM HASH TABLE SEARCH
+SKU001 : Samsung Mobile
+SKU002 : HP Laptop
+SKU003 : Wireless Mouse
+SKU004 : Bluetooth Keyboard
+SKU005 : Smart Watch
+SKU006 : Headphones
+SKU007 : Dell Laptop
+SKU008 : iPhone
+SKU009 : USB Cable
+SKU010 : Tablet
+
+BUILT-IN HASHMAP SEARCH
+SKU001 : Samsung Mobile
+SKU002 : HP Laptop
+SKU003 : Wireless Mouse
+SKU004 : Bluetooth Keyboard
+SKU005 : Smart Watch
+SKU006 : Headphones
+SKU007 : Dell Laptop
+SKU008 : iPhone
+SKU009 : USB Cable
+SKU010 : Tablet
+
+LOOKUP TIME COMPARISON
+Custom Hash Table: 0.149800 ms
+Java HashMap: 0.124800 ms
+
+For 100,000 SKUs, both have average O(1) lookup (approximately 1 operation),
+but worst-case lookup can reach 100,000 comparisons (O(n)) due to collisions.
