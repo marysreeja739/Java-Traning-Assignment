@@ -1,1 +1,150 @@
+package com.hexaware.set1;
 
+public class Task1BST {
+
+    static class Node {
+        String category;
+        Node left;
+        Node right;
+
+        Node(String category) {
+            this.category = category;
+            left = null;
+            right = null;
+        }
+    }
+
+    static Node root = null;
+
+    static Node insert(Node root, String category) {
+
+        if (root == null) {
+            return new Node(category);
+        }
+
+        if (category.compareToIgnoreCase(root.category) < 0) {
+            root.left = insert(root.left, category);
+        }
+        else if (category.compareToIgnoreCase(root.category) > 0) {
+            root.right = insert(root.right, category);
+        }
+
+        return root;
+    }
+
+    static boolean search(Node root, String category) {
+
+        if (root == null) {
+            return false;
+        }
+
+        int result = category.compareToIgnoreCase(root.category);
+
+        if (result == 0) {
+            return true;
+        }
+        else if (result < 0) {
+            return search(root.left, category);
+        }
+        else {
+            return search(root.right, category);
+        }
+    }
+
+    static void inorder(Node root) {
+
+        if (root != null) {
+            inorder(root.left);
+            System.out.print(root.category + " ");
+            inorder(root.right);
+        }
+    }
+
+    static void preorder(Node root) {
+
+        if (root != null) {
+            System.out.print(root.category + " ");
+            preorder(root.left);
+            preorder(root.right);
+        }
+    }
+
+    static void postorder(Node root) {
+
+        if (root != null) {
+            postorder(root.left);
+            postorder(root.right);
+            System.out.print(root.category + " ");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        String[] categories = {
+            "Electronics",
+            "Clothing",
+            "Books",
+            "Footwear",
+            "Mobiles",
+            "Home Appliances",
+            "Beauty",
+            "Sports",
+            "Laptops",
+            "Furniture",
+            "Toys",
+            "Groceries",
+            "Watches",
+            "Jewellery",
+            "Accessories"
+        };
+
+        for (int i = 0; i < categories.length; i++) {
+            root = insert(root, categories[i]);
+        }
+
+        System.out.println("PRODUCT CATEGORY BST");
+
+        System.out.println("Total categories: " + categories.length);
+
+        System.out.print("\nInorder Traversal: ");
+        inorder(root);
+
+        System.out.print("\nPreorder Traversal: ");
+        preorder(root);
+
+        System.out.print("\nPostorder Traversal: ");
+        postorder(root);
+
+        System.out.println("\n\nSEARCH OPERATION");
+
+        String searchCategory = "Mobiles";
+
+        if (search(root, searchCategory)) {
+            System.out.println(searchCategory + " found.");
+        }
+        else {
+            System.out.println(searchCategory + " not found.");
+        }
+
+        searchCategory = "Medicines";
+
+        if (search(root, searchCategory)) {
+            System.out.println(searchCategory + " found.");
+        }
+        else {
+            System.out.println(searchCategory + " not found.");
+        }
+    }
+}
+
+Output:
+PRODUCT CATEGORY BST
+Total categories: 15
+
+Inorder Traversal: Accessories Beauty Books Clothing Electronics Footwear Furniture Groceries Home Appliances Jewellery Laptops Mobiles Sports Toys Watches 
+Preorder Traversal: Electronics Clothing Books Beauty Accessories Footwear Mobiles Home Appliances Furniture Groceries Laptops Jewellery Sports Toys Watches 
+Postorder Traversal: Accessories Beauty Books Clothing Groceries Furniture Jewellery Laptops Home Appliances Watches Toys Sports Mobiles Footwear Electronics 
+
+SEARCH OPERATION
+Mobiles found.
+Medicines not found.
