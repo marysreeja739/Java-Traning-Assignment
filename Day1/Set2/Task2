@@ -1,0 +1,162 @@
+package com.hexaware.set2;
+
+public class Task2Sorting {
+
+    static void insertionSort(Transaction arr[]) {
+
+        for (int i = 1; i < arr.length; i++) {
+
+            Transaction key = arr[i];
+
+            int j = i - 1;
+
+            while (j >= 0 &&
+                    arr[j].date.compareTo(key.date) > 0) {
+
+                arr[j + 1] = arr[j];
+
+                j--;
+            }
+
+            arr[j + 1] = key;
+        }
+    }
+
+    static void mergeSort(Transaction arr[],
+                          int left, int right) {
+
+        if (left < right) {
+
+            int mid = (left + right) / 2;
+
+            mergeSort(arr, left, mid);
+
+            mergeSort(arr, mid + 1, right);
+
+            merge(arr, left, mid, right);
+        }
+    }
+
+    static void merge(Transaction arr[],
+                      int left, int mid, int right) {
+
+        int n1 = mid - left + 1;
+        int n2 = right - mid;
+
+        Transaction L[] = new Transaction[n1];
+        Transaction R[] = new Transaction[n2];
+
+        for (int i = 0; i < n1; i++) {
+            L[i] = arr[left + i];
+        }
+
+        for (int j = 0; j < n2; j++) {
+            R[j] = arr[mid + 1 + j];
+        }
+
+        int i = 0;
+        int j = 0;
+        int k = left;
+
+        while (i < n1 && j < n2) {
+
+            // Equal dates take from left first
+            if (L[i].date.compareTo(R[j].date) <= 0) {
+
+                arr[k] = L[i];
+                i++;
+
+            } else {
+
+                arr[k] = R[j];
+                j++;
+            }
+
+            k++;
+        }
+
+        while (i < n1) {
+
+            arr[k] = L[i];
+            i++;
+            k++;
+        }
+
+        while (j < n2) {
+
+            arr[k] = R[j];
+            j++;
+            k++;
+        }
+    }
+
+    public static void main(String args[]) {
+
+        Transaction arr[] = TransactionData.getTransactions();
+
+        Transaction insertion[] = arr.clone();
+
+        Transaction merging[] = arr.clone();
+
+        System.out.println("ORIGINAL TRANSACTIONS");
+
+        for (int i = 0; i < arr.length; i++) {
+            arr[i].display();
+        }
+
+        System.out.println("\nINSERTION SORT");
+
+        insertionSort(insertion);
+
+        for (int i = 0; i < insertion.length; i++) {
+            insertion[i].display();
+        }
+
+        System.out.println("\nMERGE SORT");
+
+        mergeSort(merging, 0, merging.length - 1);
+
+        for (int i = 0; i < merging.length; i++) {
+            merging[i].display();
+        }
+    }
+}
+
+
+Output:
+ORIGINAL TRANSACTIONS
+1005  A101  2500  Amazon  2026-12-16 10:05:00
+1002  A102  1500  Flipkart  2026-12-16 09:10:00
+1008  A103  5000  Walmart  2026-12-16 11:20:00
+1001  A101  2500  Amazon  2026-12-16 10:05:45
+1007  A104  800  Reliance  2026-12-16 12:00:00
+1003  A105  3200  Myntra  2026-12-16 09:30:00
+1009  A106  7000  Amazon  2026-12-16 13:00:00
+1004  A107  1200  DMart  2026-12-16 10:45:00
+1010  A108  4500  Flipkart  2026-12-16 14:00:00
+1006  A109  2000  Croma  2026-12-16 11:00:00
+
+INSERTION SORT
+1002  A102  1500  Flipkart  2026-12-16 09:10:00
+1003  A105  3200  Myntra  2026-12-16 09:30:00
+1005  A101  2500  Amazon  2026-12-16 10:05:00
+1001  A101  2500  Amazon  2026-12-16 10:05:45
+1004  A107  1200  DMart  2026-12-16 10:45:00
+1006  A109  2000  Croma  2026-12-16 11:00:00
+1008  A103  5000  Walmart  2026-12-16 11:20:00
+1007  A104  800  Reliance  2026-12-16 12:00:00
+1009  A106  7000  Amazon  2026-12-16 13:00:00
+1010  A108  4500  Flipkart  2026-12-16 14:00:00
+
+MERGE SORT
+1002  A102  1500  Flipkart  2026-12-16 09:10:00
+1003  A105  3200  Myntra  2026-12-16 09:30:00
+1005  A101  2500  Amazon  2026-12-16 10:05:00
+1001  A101  2500  Amazon  2026-12-16 10:05:45
+1004  A107  1200  DMart  2026-12-16 10:45:00
+1006  A109  2000  Croma  2026-12-16 11:00:00
+1008  A103  5000  Walmart  2026-12-16 11:20:00
+1007  A104  800  Reliance  2026-12-16 12:00:00
+1009  A106  7000  Amazon  2026-12-16 13:00:00
+1010  A108  4500  Flipkart  2026-12-16 14:00:00
+
