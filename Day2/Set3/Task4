@@ -1,0 +1,133 @@
+package com.hexaware.set3;
+
+
+public class Task4 {
+
+    public static void findHighestAverage(int[] parcels) {
+
+        int windowSize = 4;
+
+        if (parcels.length == 0) {
+            System.out.println("No hourly data available.");
+            return;
+        }
+
+        if (parcels.length < windowSize) {
+            System.out.println("At least 4 hours of data are required.");
+            return;
+        }
+
+        // Calculate the first 4-hour window
+        int currentSum = 0;
+
+        for (int i = 0; i < windowSize; i++) {
+            currentSum = currentSum + parcels[i];
+        }
+
+        int maxSum = currentSum;
+        int bestStart = 0;
+
+        // Slide the window
+        for (int i = windowSize; i < parcels.length; i++) {
+
+            currentSum = currentSum - parcels[i - windowSize];
+            currentSum = currentSum + parcels[i];
+
+            if (currentSum > maxSum) {
+                maxSum = currentSum;
+                bestStart = i - windowSize + 1;
+            }
+        }
+
+        double average = (double) maxSum / windowSize;
+
+        System.out.println("Highest 4-hour window:");
+
+        System.out.println("Starting hour: " + bestStart);
+        System.out.println("Ending hour: " + (bestStart + 3));
+
+        System.out.println("Total parcels: " + maxSum);
+
+        System.out.printf("Average parcels per hour: %.2f%n", average);
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("TEST CASE 1: Normal data");
+
+        int[] normal = {
+            20, 25, 30, 35,
+            80, 90, 100, 110,
+            40, 45, 50, 55
+        };
+
+        findHighestAverage(normal);
+
+        System.out.println("\nTEST CASE 2: Empty input");
+
+        int[] empty = {};
+        findHighestAverage(empty);
+
+        System.out.println("\nTEST CASE 3: Less than 4 hours");
+
+        int[] less = {20, 30, 40};
+        findHighestAverage(less);
+
+        System.out.println("\nTEST CASE 4: All values equal");
+
+        int[] equal = {50, 50, 50, 50, 50, 50};
+        findHighestAverage(equal);
+
+        System.out.println("\nTEST CASE 5: Only 4 hours");
+
+        int[] fourHours = {10, 20, 30, 40};
+        findHighestAverage(fourHours);
+
+        System.out.println("\nTEST CASE 6: Highest window at the end");
+
+        int[] lastWindow = {
+            10, 20, 30, 40,
+            20, 30, 40, 50,
+            100, 110, 120, 130
+        };
+
+        findHighestAverage(lastWindow);
+    }
+}
+
+Output:
+TEST CASE 1: Normal data
+Highest 4-hour window:
+Starting hour: 4
+Ending hour: 7
+Total parcels: 380
+Average parcels per hour: 95.00
+
+TEST CASE 2: Empty input
+No hourly data available.
+
+TEST CASE 3: Less than 4 hours
+At least 4 hours of data are required.
+
+TEST CASE 4: All values equal
+Highest 4-hour window:
+Starting hour: 0
+Ending hour: 3
+Total parcels: 200
+Average parcels per hour: 50.00
+
+TEST CASE 5: Only 4 hours
+Highest 4-hour window:
+Starting hour: 0
+Ending hour: 3
+Total parcels: 100
+Average parcels per hour: 25.00
+
+TEST CASE 6: Highest window at the end
+Highest 4-hour window:
+Starting hour: 8
+Ending hour: 11
+Total parcels: 460
+Average parcels per hour: 115.00
+
+
