@@ -1,0 +1,245 @@
+package com.hexaware.set1;
+
+
+public class Task3Graph {
+
+    public static int V = 6;
+
+    public static String[] services = {
+        "Cart",
+        "Pricing",
+        "Inventory",
+        "Payment",
+        "Shipping",
+        "Notification"
+    };
+
+    public static int[][] graph = new int[V][V];
+
+
+    public static void addEdge(int from, int to) {
+
+        graph[from][to] = 1;
+    }
+
+    public static void calculateIndegree(int[] indegree) {
+
+        for (int i = 0; i < V; i++) {
+
+            for (int j = 0; j < V; j++) {
+
+                if (graph[i][j] == 1) {
+                    indegree[j]++;
+                }
+            }
+        }
+    }
+
+
+    public static void topologicalSort() {
+
+        int[] indegree = new int[V];
+
+        int[] queue = new int[V];
+
+        int front = 0;
+        int rear = 0;
+
+        int count = 0;
+
+        calculateIndegree(indegree);
+
+        for (int i = 0; i < V; i++) {
+
+            if (indegree[i] == 0) {
+
+                queue[rear] = i;
+                rear++;
+            }
+        }
+
+        System.out.println("\nDeployment Order:");
+
+        while (front < rear) {
+
+            int current = queue[front];
+            front++;
+
+            System.out.print(services[current] + " ");
+            count++;
+
+            for (int i = 0; i < V; i++) {
+
+                if (graph[current][i] == 1) {
+
+                    indegree[i]--;
+
+                    if (indegree[i] == 0) {
+
+                        queue[rear] = i;
+                        rear++;
+                    }
+                }
+            }
+        }
+
+        if (count != V) {
+
+            System.out.println("\nCycle detected!");
+            System.out.println("Deployment is not possible.");
+        }
+        else {
+
+            System.out.println("\nAll services can be deployed.");
+        }
+    }
+
+
+    public static boolean dfs(int vertex, int[] state) {
+
+        state[vertex] = 1;
+
+        for (int i = 0; i < V; i++) {
+
+            if (graph[vertex][i] == 1) {
+
+                if (state[i] == 1) {
+                    return true;
+                }
+
+                if (state[i] == 0) {
+
+                    if (dfs(i, state)) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        state[vertex] = 2;
+
+        return false;
+    }
+
+
+    static boolean detectCycle() {
+
+        int[] state = new int[V];
+
+        for (int i = 0; i < V; i++) {
+
+            if (state[i] == 0) {
+
+                if (dfs(i, state)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public static void displayGraph() {
+
+        System.out.println("\nAdjacency Matrix:");
+
+        System.out.print("       ");
+
+        for (int i = 0; i < V; i++) {
+            System.out.printf("%-13s", services[i]);
+        }
+
+        System.out.println();
+
+        for (int i = 0; i < V; i++) {
+
+            System.out.printf("%-13s", services[i]);
+
+            for (int j = 0; j < V; j++) {
+
+                System.out.printf("%-13d", graph[i][j]);
+            }
+
+            System.out.println();
+        }
+    }
+
+
+    public static void main(String[] args) {
+
+        addEdge(0, 1); // Cart -> Pricing
+        addEdge(1, 2); // Pricing -> Inventory
+        addEdge(2, 3); // Inventory -> Payment
+        addEdge(3, 4); // Payment -> Shipping
+        addEdge(4, 5); // Shipping -> Notification
+
+        displayGraph();
+
+        if (detectCycle()) {
+
+            System.out.println("\nCycle detected using DFS.");
+        }
+        else {
+
+            System.out.println("\nNo cycle detected using DFS.");
+        }
+
+        topologicalSort();
+
+        System.out.println("\n\nADDING CIRCULAR DEPENDENCY");
+
+        addEdge(5, 1); 
+
+        displayGraph();
+
+        if (detectCycle()) {
+
+            System.out.println("\nCycle detected using DFS.");
+        }
+        else {
+
+            System.out.println("\nNo cycle detected using DFS.");
+        }
+
+        topologicalSort();
+    }
+}
+
+
+Output:
+
+Adjacency Matrix:
+       Cart         Pricing      Inventory    Payment      Shipping     Notification 
+Cart         0            1            0            0            0            0            
+Pricing      0            0            1            0            0            0            
+Inventory    0            0            0            1            0            0            
+Payment      0            0            0            0            1            0            
+Shipping     0            0            0            0            0            1            
+Notification 0            0            0            0            0            0            
+
+No cycle detected using DFS.
+
+Deployment Order:
+Cart Pricing Inventory Payment Shipping Notification 
+All services can be deployed.
+
+
+ADDING CIRCULAR DEPENDENCY
+
+Adjacency Matrix:
+       Cart         Pricing      Inventory    Payment      Shipping     Notification 
+Cart         0            1            0            0            0            0            
+Pricing      0            0            1            0            0            0            
+Inventory    0            0            0            1            0            0            
+Payment      0            0            0            0            1            0            
+Shipping     0            0            0            0            0            1            
+Notification 0            1            0            0            0            0            
+
+Cycle detected using DFS.
+
+Deployment Order:
+Cart 
+Cycle detected!
+Deployment is not possible.
+
+
