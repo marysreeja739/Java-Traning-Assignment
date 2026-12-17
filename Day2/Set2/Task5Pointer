@@ -1,0 +1,108 @@
+package com.hexaware.set2;
+
+public class Task5 {
+
+    public static void merge(int[] region1, int[] region2) {
+
+        int n = region1.length;
+        int m = region2.length;
+
+        int[] result = new int[n + m];
+
+        int i = 0;
+        int j = 0;
+        int k = 0;
+
+        while (i < n && j < m) {
+
+            if (region1[i] <= region2[j]) {
+
+                result[k] = region1[i];
+                i++;
+            }
+
+            else {
+
+                result[k] = region2[j];
+                j++;
+            }
+
+            k++;
+        }
+
+        while (i < n) {
+
+            result[k] = region1[i];
+
+            i++;
+            k++;
+        }
+
+        while (j < m) {
+
+            result[k] = region2[j];
+
+            j++;
+            k++;
+        }
+
+        System.out.println("MERGED CLAIM LIST");
+
+        for (int x = 0; x < result.length; x++) {
+
+            System.out.print(result[x] + " ");
+        }
+
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+
+        int[] region1 = { 101, 103, 105, 107, 109};
+
+        int[] region2 = {102, 104, 105, 108, 110};
+
+        System.out.println("REGIONAL CLAIM MERGING");
+
+        System.out.print("Region 1: ");
+
+        for (int i = 0; i < region1.length; i++) {
+            System.out.print(region1[i] + " ");
+        }
+
+        System.out.print("\nRegion 2: ");
+
+        for (int i = 0; i < region2.length; i++) {
+            System.out.print(region2[i] + " ");
+        }
+
+        System.out.println("\n");
+
+        merge(region1, region2);
+
+        // Test case 2: Empty first list.
+        System.out.println("\nEMPTY FIRST LIST TEST");
+
+        int[] empty = {};
+        int[] anotherRegion = {201, 202, 203};
+
+        merge(empty, anotherRegion);
+
+        // Test case 3: Both lists empty.
+        System.out.println("\nBOTH LISTS EMPTY TEST");
+
+        merge(empty, empty);
+    }
+}
+
+Output:
+LONGEST CLAIM SPIKE PERIOD
+Longest consecutive days: 5
+Starting Day: 3
+Ending Day: 7
+Claim counts:
+110 120 130 105 140 
+
+Empty input: No data available.
+
+
