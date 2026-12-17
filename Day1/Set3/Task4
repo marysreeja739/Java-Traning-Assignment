@@ -1,0 +1,110 @@
+
+package com.hexaware.set3;
+
+public class Task4QueueStack {
+
+    static void patientQueue(HospitalRecord arr[]) {
+
+        int queue[] = new int[arr.length];
+        int front = 0;
+        int rear = -1;
+
+        System.out.println("WALK-IN PATIENT QUEUE");
+
+        for (int i = 0; i < arr.length; i++) {
+            rear++;
+            queue[rear] = arr[i].patientId;
+            System.out.println("Added Patient: " + queue[rear]);
+        }
+
+        System.out.println("\nSERVING PATIENTS");
+
+        while (front <= rear) {
+            System.out.println("Serving Patient: " + queue[front]);
+            front++;
+        }
+    }
+
+    static void recentPatients(HospitalRecord arr[]) {
+
+        int stack[] = new int[arr.length];
+        int top = -1;
+
+        System.out.println("\nRECENTLY VIEWED PATIENTS");
+
+        for (int i = 0; i < arr.length; i++) {
+            top++;
+            stack[top] = arr[i].patientId;
+            System.out.println("Viewed Patient: " + stack[top]);
+        }
+
+        System.out.println("\nRECENT PATIENT HISTORY");
+
+        while (top >= 0) {
+            System.out.println("Patient ID: " + stack[top]);
+            top--;
+        }
+    }
+
+    public static void main(String args[]) {
+
+        HospitalRecord arr[] = HospitalData.getRecords();
+
+        patientQueue(arr);
+        recentPatients(arr);
+    }
+}
+
+Output:
+WALK-IN PATIENT QUEUE
+Added Patient: 1001
+Added Patient: 1002
+Added Patient: 1003
+Added Patient: 1004
+Added Patient: 1005
+Added Patient: 1006
+Added Patient: 1007
+Added Patient: 1008
+Added Patient: 1009
+Added Patient: 1010
+Added Patient: 1001
+
+SERVING PATIENTS
+Serving Patient: 1001
+Serving Patient: 1002
+Serving Patient: 1003
+Serving Patient: 1004
+Serving Patient: 1005
+Serving Patient: 1006
+Serving Patient: 1007
+Serving Patient: 1008
+Serving Patient: 1009
+Serving Patient: 1010
+Serving Patient: 1001
+
+RECENTLY VIEWED PATIENTS
+Viewed Patient: 1001
+Viewed Patient: 1002
+Viewed Patient: 1003
+Viewed Patient: 1004
+Viewed Patient: 1005
+Viewed Patient: 1006
+Viewed Patient: 1007
+Viewed Patient: 1008
+Viewed Patient: 1009
+Viewed Patient: 1010
+Viewed Patient: 1001
+
+RECENT PATIENT HISTORY
+Patient ID: 1001
+Patient ID: 1010
+Patient ID: 1009
+Patient ID: 1008
+Patient ID: 1007
+Patient ID: 1006
+Patient ID: 1005
+Patient ID: 1004
+Patient ID: 1003
+Patient ID: 1002
+Patient ID: 1001
+
