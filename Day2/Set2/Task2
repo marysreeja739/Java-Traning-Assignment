@@ -1,0 +1,163 @@
+package com.hexaware.set2;
+
+public class Task2 {
+
+    public static class Entry {
+        String key;
+        String claimId;
+        Entry next;
+
+        Entry(String key, String claimId) {
+            this.key = key;
+            this.claimId = claimId;
+        }
+    }
+
+    public static class HashTable {
+
+        Entry[] table;
+        int size;
+
+        HashTable(int size) {
+            this.size = size;
+            table = new Entry[size];
+        }
+
+        public static String normalize(String value) {
+
+            return value.replaceAll("\\s+", "")
+                        .toLowerCase();
+        }
+
+        public static String createKey(String policy, String date) {
+
+            return normalize(policy) + "|" + normalize(date);
+        }
+
+       public int hashFunction(String key) {
+
+            int sum = 0;
+
+            for (int i = 0; i < key.length(); i++) {
+                sum = sum + key.charAt(i);
+            }
+
+            return sum % size;
+        }
+
+       public boolean insert(String policy, String date, String claimId) {
+
+            String key = createKey(policy, date);
+
+            int index = hashFunction(key);
+
+            Entry current = table[index];
+
+            while (current != null) {
+
+                if (current.key.equals(key)) {
+
+                    System.out.println(
+                        claimId + " is a duplicate of "
+                        + current.claimId
+                    );
+
+                    return false;
+                }
+
+                current = current.next;
+            }
+
+            Entry newEntry = new Entry(key, claimId);
+
+            newEntry.next = table[index];
+            table[index] = newEntry;
+
+            System.out.println(
+                claimId + " inserted successfully."
+            );
+
+            return true;
+        }
+
+       public void display() {
+
+            System.out.println("\nHASH TABLE");
+
+            for (int i = 0; i < size; i++) {
+
+                System.out.print("Index " + i + ": ");
+
+                Entry current = table[i];
+
+                while (current != null) {
+
+                    System.out.print(
+                        "[" + current.claimId + "] -> "
+                    );
+
+                    current = current.next;
+                }
+
+                System.out.println("null");
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+
+        HashTable ht = new HashTable(10);
+
+        System.out.println("INSURANCE DUPLICATE CLAIM DETECTION");
+
+        ht.insert("POL123", "2026-12-01", "CL001");
+
+        ht.insert("POL456", "2026-12-02", "CL002");
+
+        ht.insert("POL789", "2026-12-03", "CL003");
+
+        ht.insert("POL321", "2026-12-04", "CL004");
+
+        // Same policy and date, different case.
+        ht.insert("pol123", "2026-12-01", "CL005");
+
+        // Same policy and date, different spacing.
+        ht.insert("POL 456", "2026 - 12 - 02", "CL006");
+
+        // Different incident date.
+        ht.insert("POL123", "2026-12-05", "CL007");
+
+        // Empty input test.
+        ht.insert("", "", "CL008");
+
+        ht.display();
+    }
+}
+
+Output:
+INSURANCE DUPLICATE CLAIM DETECTION
+CL001 inserted successfully.
+CL002 inserted successfully.
+CL003 inserted successfully.
+CL004 inserted successfully.
+CL005 is a duplicate of CL001
+CL006 is a duplicate of CL002
+CL007 inserted successfully.
+CL008 inserted successfully.
+
+HASH TABLE
+Index 0: null
+Index 1: null
+Index 2: null
+Index 3: [CL003] -> [CL002] -> [CL001] -> null
+Index 4: [CL008] -> null
+Index 5: null
+Index 6: [CL004] -> null
+Index 7: [CL007] -> null
+Index 8: null
+Index 9: null
+
+Collision Handling – Separate Chaining:
+Collisions are handled using Separate Chaining (Linked List). 
+When multiple keys get the same hash index, they are stored as linked-list entries at that index.
+For example, CL001, CL002 and CL003 share index 3 and are connected using next pointers
