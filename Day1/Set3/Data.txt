@@ -1,1 +1,48 @@
+package com.hexaware.set3;
 
+public class HospitalRecord {
+    int patientId;
+    String patientName;
+    int appointmentId;
+    int urgency;
+    String arrivalTime;
+    int duration;
+
+    HospitalRecord(int patientId, String patientName,int appointmentId, int urgency,String arrivalTime, int duration) {
+
+        this.patientId = patientId;
+        this.patientName = patientName;
+        this.appointmentId = appointmentId;
+        this.urgency = urgency;
+        this.arrivalTime = arrivalTime;
+        this.duration = duration;
+    }
+
+    void display() {
+        System.out.println(patientId + " | " + patientName + " | "+ appointmentId + " | " + urgency + " | "+ arrivalTime + " | " + duration);
+    }
+}
+
+HospitalData.java
+package com.hexaware.set3;
+
+public class HospitalData {
+
+    public static HospitalRecord[] getRecords() {
+
+        HospitalRecord arr[] = {
+            new HospitalRecord(1001, "Arun", 201, 3, "10:30", 30),
+            new HospitalRecord(1002, "Bala", 202, 1, "09:15", 20),
+            new HospitalRecord(1003, "Deepa", 203, 2, "10:00", 30),
+            new HospitalRecord(1004, "Hari", 204, 1, "08:30", 15),
+            new HospitalRecord(1005, "John", 205, 3, "09:45", 30),
+            new HospitalRecord(1006, "Kavi", 206, 2, "09:00", 20),
+            new HospitalRecord(1007, "Meena", 207, 1, "10:15", 15),
+            new HospitalRecord(1008, "Priya", 208, 2, "11:00", 30),
+            new HospitalRecord(1009, "Ravi", 209, 3, "08:45", 20),
+            new HospitalRecord(1010, "Siva", 210, 1, "09:45", 15)
+        };
+
+        return arr;
+    }
+}
