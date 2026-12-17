@@ -126,3 +126,6 @@ Greedy: O(d)
 Dynamic Programming: O(amount * d)
 DP Space: O(amount)
 
+Conclusion
+Greedy chooses the largest denomination first without checking other combinations. 
+Dynamic Programming checks all possible denominations and finds the minimum number of coins.
