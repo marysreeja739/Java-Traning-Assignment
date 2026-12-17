@@ -1,0 +1,139 @@
+package com.hexaware.set2;
+
+public class Task1 {
+
+    public static class Node {
+        int claimId;
+        Node left, right;
+
+        Node(int claimId) {
+            this.claimId = claimId;
+        }
+    }
+
+   public static Node root = null;
+
+   public static Node insert(Node root, int claimId) {
+
+        if (root == null) {
+            return new Node(claimId);
+        }
+
+        if (claimId < root.claimId) {
+            root.left = insert(root.left, claimId);
+        }
+        else if (claimId > root.claimId) {
+            root.right = insert(root.right, claimId);
+        }
+
+        return root;
+    }
+
+    public static boolean search(Node root, int claimId) {
+
+        if (root == null) {
+            return false;
+        }
+
+        if (claimId == root.claimId) {
+            return true;
+        }
+        else if (claimId < root.claimId) {
+            return search(root.left, claimId);
+        }
+        else {
+            return search(root.right, claimId);
+        }
+    }
+
+    public static void inorder(Node root) {
+
+        if (root != null) {
+            inorder(root.left);
+            System.out.print(root.claimId + " ");
+            inorder(root.right);
+        }
+    }
+
+    static void preorder(Node root) {
+
+        if (root != null) {
+            System.out.print(root.claimId + " ");
+            preorder(root.left);
+            preorder(root.right);
+        }
+    }
+
+    public static void postorder(Node root) {
+
+        if (root != null) {
+            postorder(root.left);
+            postorder(root.right);
+            System.out.print(root.claimId + " ");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        int[] claimIds = {
+            105, 102, 108, 101, 104,
+            107, 110, 103, 106, 109
+        };
+
+        for (int i = 0; i < claimIds.length; i++) {
+            root = insert(root, claimIds[i]);
+        }
+
+        root = insert(root, 105);
+
+        System.out.println("INSURANCE CLAIM BST");
+
+        System.out.print("Inorder: ");
+        inorder(root);
+
+        System.out.print("\nPreorder: ");
+        preorder(root);
+
+        System.out.print("\nPostorder: ");
+        postorder(root);
+
+        int searchId = 104;
+
+        if (search(root, searchId)) {
+            System.out.println("\n\nClaim " + searchId + " found.");
+        }
+        else {
+            System.out.println("\n\nClaim " + searchId + " not found.");
+        }
+
+        searchId = 999;
+
+        if (search(root, searchId)) {
+            System.out.println("Claim " + searchId + " found.");
+        }
+        else {
+            System.out.println("Claim " + searchId + " not found.");
+        }
+
+        Node emptyRoot = null;
+
+        System.out.println("\nEmpty tree search: "+ search(emptyRoot, 100));
+    }
+}
+
+Output:
+INSURANCE CLAIM BST
+Inorder: 101 102 103 104 105 106 107 108 109 110 
+Preorder: 105 102 101 104 103 108 107 106 110 109 
+Postorder: 101 103 104 102 106 107 109 110 108 105 
+
+Claim 104 found.
+Claim 999 not found.
+
+Empty tree search: false
+
+Best Orde
+Inorder Traversal (Left → Root → Right) gives the claim IDs in sorted ascending order 
+because a Binary Search Tree stores smaller values on the left and larger values on the right.
+
+
