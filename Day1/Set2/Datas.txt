@@ -1,1 +1,68 @@
+Transaction.java
+
+package com.hexaware.set2;
+
+public class Transaction {
+
+    int id;
+    String account;
+    int amount;
+    String merchant;
+    String date;
+    int time;
+
+    Transaction(int id, String account, int amount,String merchant, String date, int time) {
+
+        this.id = id;
+        this.account = account;
+        this.amount = amount;
+        this.merchant = merchant;
+        this.date = date;
+        this.time = time;
+    }
+
+    void display() {
+
+        System.out.println(
+            id + "  " + account + "  " +
+            amount + "  " + merchant + "  " + date
+        );
+    }
+}
+
+TransactionData.java
+package com.hexaware.set2;
+
+
+public class TransactionData {
+
+    public static Transaction[] getTransactions() {
+
+        Transaction arr[] = {
+
+            new Transaction(1005, "A101", 2500, "Amazon", "2026-12-16 10:05:00", 36300),
+
+            new Transaction(1002, "A102", 1500, "Flipkart","2026-12-16 09:10:00", 33000),
+
+            new Transaction(1008, "A103", 5000, "Walmart","2026-12-16 11:20:00", 40800),
+
+            new Transaction(1001, "A101", 2500, "Amazon", "2026-12-16 10:05:45", 36345),
+
+            new Transaction(1007, "A104", 800, "Reliance","2026-12-16 12:00:00", 43200),
+
+            new Transaction(1003, "A105", 3200, "Myntra","2026-12-16 09:30:00", 34200),
+
+            new Transaction(1009, "A106", 7000, "Amazon","2026-12-16 13:00:00", 46800),
+
+            new Transaction(1004, "A107", 1200, "DMart", "2026-12-16 10:45:00", 38700),
+
+            new Transaction(1010, "A108", 4500, "Flipkart", "2026-12-16 14:00:00", 50400),
+
+            new Transaction(1006, "A109", 2000, "Croma","2026-12-16 11:00:00", 39600)
+        };
+
+        return arr;
+    }
+}
+
 
