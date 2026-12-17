@@ -1,0 +1,70 @@
+package com.hexaware.set1;
+
+public class Task4SlidingWindow {
+
+    public static void main(String[] args) {
+
+        int[] requests = new int[1440];
+        
+        for (int i = 0; i < 1440; i++) {
+
+            requests[i] = 5 + (i % 6);
+        }
+
+        for (int i = 600; i < 780; i++) {
+
+            requests[i] = 40 + (i % 21);
+        }
+
+        int windowSize = 180;
+
+        int currentSum = 0;
+
+        for (int i = 0; i < windowSize; i++) {
+
+            currentSum = currentSum + requests[i];
+        }
+
+        int maxSum = currentSum;
+
+        int maxStart = 0;
+
+        for (int i = windowSize; i < 1440; i++) {
+
+            currentSum = currentSum - requests[i - windowSize];
+
+            currentSum = currentSum + requests[i];
+
+            if (currentSum > maxSum) {
+
+                maxSum = currentSum;
+
+                maxStart = i - windowSize + 1;
+            }
+        }
+
+        int startHour = maxStart / 60;
+        int startMinute = maxStart % 60;
+
+        int endMinuteTotal = maxStart + windowSize;
+
+        int endHour = endMinuteTotal / 60;
+        int endMinute = endMinuteTotal % 60;
+
+
+        System.out.println("BUSIEST THREE-HOUR PERIOD");
+
+        System.out.println("Starting Time: " + startHour + ":" +(startMinute < 10 ? "0" : "") + startMinute );
+
+        System.out.println("Ending Time: " + endHour + ":" +(endMinute < 10 ? "0" : "") + endMinute);
+
+        System.out.println("Maximum Requests: " + maxSum );
+    }
+}
+
+Output:
+BUSIEST THREE-HOUR PERIOD
+Starting Time: 10:00
+Ending Time: 13:00
+Maximum Requests: 9027
+
