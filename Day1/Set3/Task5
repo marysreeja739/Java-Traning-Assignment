@@ -1,0 +1,124 @@
+package com.hexaware.set3;
+
+
+import java.util.Arrays;
+
+public class Task5Dynamic {
+
+    static int convertTime(String time) {
+
+        String parts[] = time.split(":");
+
+        int hours = Integer.parseInt(parts[0]);
+        int minutes = Integer.parseInt(parts[1]);
+
+        return hours * 60 + minutes;
+    }
+
+    public static void main(String args[]) {
+
+        HospitalRecord arr[] = HospitalData.getRecords();
+
+        int n = arr.length;
+
+        int start[] = new int[n];
+        int end[] = new int[n];
+
+        for (int i = 0; i < n; i++) {
+
+            start[i] = convertTime(arr[i].arrivalTime);
+            end[i] = start[i] + arr[i].duration;
+        }
+
+        for (int i = 0; i < n - 1; i++) {
+
+            for (int j = i + 1; j < n; j++) {
+
+                if (end[i] > end[j]) {
+
+                    int temp = end[i];
+                    end[i] = end[j];
+                    end[j] = temp;
+
+                    temp = start[i];
+                    start[i] = start[j];
+                    start[j] = temp;
+
+                    HospitalRecord tempRecord = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = tempRecord;
+                }
+            }
+        }
+
+
+        int dp[] = new int[n];
+
+        dp[0] = 1;
+
+        for (int i = 1; i < n; i++) {
+
+            int count = 1;
+
+            for (int j = 0; j < i; j++) {
+
+                if (end[j] <= start[i]) {
+
+                    if (dp[j] + 1 > count) {
+                        count = dp[j] + 1;
+                    }
+                }
+            }
+
+            dp[i] = count;
+        }
+
+        int max = dp[0];
+        int last = 0;
+
+        for (int i = 1; i < n; i++) {
+
+            if (dp[i] > max) {
+                max = dp[i];
+                last = i;
+            }
+        }
+
+        System.out.println("MAXIMUM APPOINTMENTS: " + max);
+
+        System.out.println("\nSELECTED APPOINTMENTS");
+
+        int selected[] = new int[max];
+        int k = 0;
+
+        selected[k++] = last;
+
+        for (int i = last - 1; i >= 0; i--) {
+
+            if (end[i] <= start[last] && dp[i] + 1 == dp[last]) {
+
+                selected[k++] = i;
+                last = i;
+            }
+        }
+
+        for (int i = k - 1; i >= 0; i--) {
+
+            arr[selected[i]].display();
+        }
+    }
+}
+
+
+Output:
+MAXIMUM APPOINTMENTS: 7
+
+SELECTED APPOINTMENTS
+1004 | Hari | 204 | 1 | 08:30 | 15
+1009 | Ravi | 209 | 3 | 08:45 | 20
+1002 | Bala | 202 | 1 | 09:15 | 20
+1005 | John | 205 | 3 | 09:45 | 30
+1007 | Meena | 207 | 1 | 10:15 | 15
+1001 | Arun | 211 | 3 | 10:30 | 30
+1008 | Priya | 208 | 2 | 11:00 | 30
+
