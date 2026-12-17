@@ -185,4 +185,8 @@ Stack Pop: O(1)
 Queue Add: O(1)
 Queue Remove: O(1)
 
-
+Comparison
+Both implementations are efficient for insertion and deletion but it have fixed size.
+Own implementations help understand how Stack and Queue work internally, 
+while built-in ArrayDeque is more suitable for practical
+applications because it requires less code and handles resizing automatically.
