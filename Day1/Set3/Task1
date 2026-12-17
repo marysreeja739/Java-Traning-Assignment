@@ -1,0 +1,98 @@
+package com.hexaware.set3;
+
+
+public class Task1Searching {
+
+    static int linearSearch(HospitalRecord arr[], int id) {
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i].patientId == id) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    static int binarySearch(HospitalRecord arr[], int id) {
+
+        int low = 0;
+        int high = arr.length - 1;
+
+        while (low <= high) {
+
+            int mid = (low + high) / 2;
+
+            if (arr[mid].patientId == id) {
+                return mid;
+            }
+            else if (arr[mid].patientId < id) {
+                low = mid + 1;
+            }
+            else {
+                high = mid - 1;
+            }
+        }
+
+        return -1;
+    }
+
+    public static void main(String args[]) {
+
+        HospitalRecord arr[] = HospitalData.getRecords();
+
+        int searchId = 1006;
+        int result;
+
+        long start = System.nanoTime();
+
+        for (int i = 0; i < 1000; i++) {
+            result = linearSearch(arr, searchId);
+        }
+
+        long end = System.nanoTime();
+
+        System.out.println("LINEAR SEARCH");
+
+        result = linearSearch(arr, searchId);
+
+        if (result != -1) {
+            arr[result].display();
+        } else {
+            System.out.println("Patient not found");
+        }
+
+        System.out.println("Execution Time: " + (end - start) + " ns");
+
+
+        start = System.nanoTime();
+
+        for (int i = 0; i < 1000; i++) {
+            result = binarySearch(arr, searchId);
+        }
+
+        end = System.nanoTime();
+
+        System.out.println("\nBINARY SEARCH");
+
+        result = binarySearch(arr, searchId);
+
+        if (result != -1) {
+            arr[result].display();
+        } else {
+            System.out.println("Patient not found");
+        }
+
+        System.out.println("Execution Time: " + (end - start) + " ns");
+    }
+}
+
+Output:
+LINEAR SEARCH
+1006 | Kavi | 206 | 2 | 09:00 | 20
+Execution Time: 178400 ns
+
+BINARY SEARCH
+1006 | Kavi | 206 | 2 | 09:00 | 20
+Execution Time: 155000 ns
