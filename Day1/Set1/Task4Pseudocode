@@ -1,0 +1,217 @@
+CLASS MyStack
+
+    DECLARE data AS STRING ARRAY
+    DECLARE top
+
+    CONSTRUCTOR(size)
+
+        data ← CREATE ARRAY OF SIZE size
+        top ← -1
+
+    END CONSTRUCTOR
+
+
+    FUNCTION push(value)
+
+        IF top = LENGTH(data) - 1 THEN
+
+            PRINT "Stack is full"
+            RETURN
+
+        END IF
+
+        top ← top + 1
+
+        data[top] ← value
+
+    END FUNCTION
+
+
+    FUNCTION pop()
+
+        IF top = -1 THEN
+
+            RETURN NULL
+
+        END IF
+
+        value ← data[top]
+
+        top ← top - 1
+
+        RETURN value
+
+    END FUNCTION
+
+END CLASS
+
+
+
+CLASS MyQueue
+
+    DECLARE data AS ORDER ARRAY
+    DECLARE front, rear, count
+
+    CONSTRUCTOR(size)
+
+        data ← CREATE ARRAY OF SIZE size
+
+        front ← 0
+        rear ← 0
+        count ← 0
+
+    END CONSTRUCTOR
+
+
+    FUNCTION add(order)
+
+        IF count = LENGTH(data) THEN
+
+            PRINT "Queue is full"
+            RETURN
+
+        END IF
+
+        data[rear] ← order
+
+        rear ← (rear + 1) MOD LENGTH(data)
+
+        count ← count + 1
+
+    END FUNCTION
+
+
+    FUNCTION remove()
+
+        IF count = 0 THEN
+
+            RETURN NULL
+
+        END IF
+
+        order ← data[front]
+
+        data[front] ← NULL
+
+        front ← (front + 1) MOD LENGTH(data)
+
+        count ← count - 1
+
+        RETURN order
+
+    END FUNCTION
+
+END CLASS
+
+
+
+FUNCTION main()
+
+    orders ← LOAD_ORDERS()
+
+
+    // OWN STACK
+
+    PRINT "OWN STACK"
+
+    myStack ← CREATE MyStack(10)
+
+    myStack.push("Change Amount")
+
+    myStack.push("Change Address")
+
+    myStack.push("Change Delivery Date")
+
+    PRINT "Undo Operation:", myStack.pop()
+
+
+
+    // BUILT-IN STACK
+
+    PRINT "BUILT-IN STACK (Collections)"
+
+    builtInStack ← CREATE EMPTY STACK
+
+    builtInStack.push("Change Amount")
+
+    builtInStack.push("Change Address")
+
+    builtInStack.push("Change Delivery Date")
+
+    PRINT "Undo Operation:", builtInStack.pop()
+
+
+
+    // OWN QUEUE
+
+    PRINT "OWN QUEUE"
+
+    myQueue ← CREATE MyQueue(10)
+
+    FOR i ← 0 TO 2
+
+        myQueue.add(orders[i])
+
+    END FOR
+
+    PRINT "Dispatched Order:"
+
+    PRINT myQueue.remove()
+
+
+
+    // BUILT-IN QUEUE
+
+    PRINT "BUILT-IN QUEUE (Collections - LinkedList)"
+
+    builtInQueue ← CREATE EMPTY QUEUE
+
+    FOR i ← 0 TO 2
+
+        builtInQueue.add(orders[i])
+
+    END FOR
+
+    PRINT "Dispatched Order:"
+
+    PRINT builtInQueue.remove()
+
+
+
+    // TIME COMPLEXITY
+
+    PRINT "TIME COMPLEXITY"
+
+    PRINT "Own Stack Push: O(1)"
+
+    PRINT "Own Stack Pop: O(1)"
+
+    PRINT "Built-in Stack Push: O(1)"
+
+    PRINT "Built-in Stack Pop: O(1)"
+
+    PRINT "Own Queue Add: O(1)"
+
+    PRINT "Own Queue Remove: O(1)"
+
+    PRINT "Built-in Queue Add: O(1)"
+
+    PRINT "Built-in Queue Remove: O(1)"
+
+
+    // COMPARISON
+
+    PRINT "Both implementations are efficient for insertion and deletion."
+
+    PRINT "Own implementations have fixed size."
+
+    PRINT "Built-in collections handle resizing automatically."
+
+    PRINT "Own implementations help understand internal working."
+
+    PRINT "Built-in collections require less code and are suitable for practical applications."
+
+END FUNCTION
+
+
+CALL main()
