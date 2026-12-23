@@ -1,0 +1,138 @@
+1. Add a new column – kyc_status
+Add a column named kyc_status to the Customer table.
+
+mysql> ALTER TABLE Customer ADD COLUMN kyc_status VARCHAR(20) DEFAULT 'Pending';
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> DESC Customer;
++---------------+--------------+------+-----+---------+----------------+
+| Field         | Type         | Null | Key | Default | Extra          |
++---------------+--------------+------+-----+---------+----------------+
+| Customer_ID   | int          | NO   | PRI | NULL    | auto_increment |
+| Customer_Code | varchar(10)  | NO   | UNI | NULL    |                |
+| Customer_Name | varchar(100) | NO   |     | NULL    |                |
+| Address       | varchar(200) | NO   |     | NULL    |                |
+| kyc_status    | varchar(20)  | YES  |     | Pending |                |
++---------------+--------------+------+-----+---------+----------------+
+5 rows in set (0.02 sec)
+
+mysql> SELECT * FROM Customer;
++-------------+---------------+---------------+--------------------+------------+
+| Customer_ID | Customer_Code | Customer_Name | Address            | kyc_status |
++-------------+---------------+---------------+--------------------+------------+
+|           1 | C101          | Arun          | Velachery, Chennai | Pending    |
+|           2 | C102          | Priya         | Madurai            | Pending    |
+|           3 | C103          | Karthik       | Coimbatore         | Pending    |
+|           4 | C104          | Divya         | Chennai            | Pending    |
+|           5 | C105          | Manoj         | Trichy             | Pending    |
++-------------+---------------+---------------+--------------------+------------+
+
+2. Rename a table
+Rename Relationship_Manager to Bank_Relationship_Manager.
+
+mysql> RENAME TABLE Relationship_Manager TO Bank_Relationship_Manager;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> SHOW TABLES;
++------------------------------+
+| Tables_in_bankbranchaccounts |
++------------------------------+
+| account                      |
+| bank_relationship_manager    |
+| branch                       |
+| customer                     |
+| test_account                 |
++------------------------------+
+5 rows in set (0.01 sec)
+
+mysql> DESC Bank_Relationship_Manager;
++--------------+--------------+------+-----+---------+----------------+
+| Field        | Type         | Null | Key | Default | Extra          |
++--------------+--------------+------+-----+---------+----------------+
+| Manager_ID   | int          | NO   | PRI | NULL    | auto_increment |
+| Manager_Name | varchar(100) | NO   |     | NULL    |                |
+| Branch_ID    | int          | NO   | MUL | NULL    |                |
++--------------+--------------+------+-----+---------+----------------+
+3 rows in set (0.00 sec)
+
+3. Add a CHECK constraint
+Add a constraint to ensure that every customer code starts with the letter C.
+
+mysql> ALTER TABLE Customer ADD CONSTRAINT chk_customer_code CHECK (Customer_Code LIKE 'C%');
+Query OK, 5 rows affected (0.08 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SHOW CREATE TABLE Customer;
++----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table    | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Customer | CREATE TABLE `customer` (
+  `Customer_ID` int NOT NULL AUTO_INCREMENT,
+  `Customer_Code` varchar(10) NOT NULL,
+  `Customer_Name` varchar(100) NOT NULL,
+  `Address` varchar(200) NOT NULL,
+  `kyc_status` varchar(20) DEFAULT 'Pending',
+  PRIMARY KEY (`Customer_ID`),
+  UNIQUE KEY `Customer_Code` (`Customer_Code`),
+  CONSTRAINT `chk_customer_code` CHECK ((`Customer_Code` like _cp850'C%'))
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO Customer (Customer_Code, Customer_Name, Address) VALUES ('A101', 'Ramesh', 'Salem');
+ERROR 3819 (HY000): Check constraint 'chk_customer_code' is violated.
+mysql> INSERT INTO Customer (Customer_Code, Customer_Name, Address) VALUES ('C106', 'Ramesh', 'Salem');
+Query OK, 1 row affected (0.01 sec)
+5 rows in set (0.01 sec)
+
+4. Drop the CHECK constraint
+Remove the previously created constraint.
+
+mysql> ALTER TABLE Customer DROP CHECK chk_customer_code;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SHOW CREATE TABLE Customer;
++----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table    | Create Table                                                                                                                                                                                                                                                                                                                                                                                               |
++----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Customer | CREATE TABLE `customer` (
+  `Customer_ID` int NOT NULL AUTO_INCREMENT,
+  `Customer_Code` varchar(10) NOT NULL,
+  `Customer_Name` varchar(100) NOT NULL,
+  `Address` varchar(200) NOT NULL,
+  `kyc_status` varchar(20) DEFAULT 'Pending',
+  PRIMARY KEY (`Customer_ID`),
+  UNIQUE KEY `Customer_Code` (`Customer_Code`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO Customer (Customer_Code, Customer_Name, Address) VALUES ('A102', 'Sanjay', 'Salem');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM Customer;
++-------------+---------------+---------------+--------------------+------------+
+| Customer_ID | Customer_Code | Customer_Name | Address            | kyc_status |
++-------------+---------------+---------------+--------------------+------------+
+|           1 | C101          | Arun          | Velachery, Chennai | Pending    |
+|           2 | C102          | Priya         | Madurai            | Pending    |
+|           3 | C103          | Karthik       | Coimbatore         | Pending    |
+|           4 | C104          | Divya         | Chennai            | Pending    |
+|           5 | C105          | Manoj         | Trichy             | Pending    |
+|           6 | C106          | Ramesh        | Salem              | Pending    |
+|           7 | A102          | Sanjay        | Salem              | Pending    |
++-------------+---------------+---------------+--------------------+------------+
+7 rows in set (0.00 sec)
+
+Effects of Each operation
++-----------------+--------------------------+-------------------------------------------------------------+
+| Operation       | SQL Command              | Effect                                                      |
++-----------------+--------------------------+-------------------------------------------------------------+
+| Add column      | ALTER TABLE ADD COLUMN   | Adds kyc_status to Customer                                 |
+| Rename table    | RENAME TABLE             | Changes Relationship_Manager to Bank_Relationship_Manager   |
+| Add constraint  | ADD CONSTRAINT CHECK     | Restricts customer codes to those beginning with C          |
+| Drop constraint | DROP CHECK               | Removes the customer code restriction                       |
++-----------------+--------------------------+-------------------------------------------------------------+
+
