@@ -1,0 +1,89 @@
+CLASS Task4QueueStack
+
+
+    // QUEUE: WALK-IN PATIENTS
+    FUNCTION patientQueue(arr)
+
+        CREATE integer array queue[arr.length]
+
+        SET front ← 0
+        SET rear ← -1
+
+        DISPLAY "WALK-IN PATIENT QUEUE"
+
+
+        // ADD PATIENTS TO QUEUE
+        FOR i ← 0 TO arr.length - 1
+
+            INCREMENT rear
+
+            SET queue[rear] ← arr[i].patientId
+
+            DISPLAY "Added Patient: " + queue[rear]
+
+        END FOR
+
+
+        // SERVE PATIENTS IN FIFO ORDER
+        DISPLAY "SERVING PATIENTS"
+
+        WHILE front <= rear
+
+            DISPLAY "Serving Patient: " + queue[front]
+
+            INCREMENT front
+
+        END WHILE
+
+    END FUNCTION
+
+
+
+    // STACK: RECENTLY VIEWED PATIENTS
+    FUNCTION recentPatients(arr)
+
+        CREATE integer array stack[arr.length]
+
+        SET top ← -1
+
+        DISPLAY "RECENTLY VIEWED PATIENTS"
+
+
+        // PUSH PATIENTS INTO STACK
+        FOR i ← 0 TO arr.length - 1
+
+            INCREMENT top
+
+            SET stack[top] ← arr[i].patientId
+
+            DISPLAY "Viewed Patient: " + stack[top]
+
+        END FOR
+
+
+        // DISPLAY PATIENT HISTORY IN LIFO ORDER
+        DISPLAY "RECENT PATIENT HISTORY"
+
+        WHILE top >= 0
+
+            DISPLAY "Patient ID: " + stack[top]
+
+            DECREMENT top
+
+        END WHILE
+
+    END FUNCTION
+
+
+
+    FUNCTION main()
+
+        SET arr ← HospitalData.getRecords()
+
+        CALL patientQueue(arr)
+
+        CALL recentPatients(arr)
+
+    END FUNCTION
+
+END CLASS
