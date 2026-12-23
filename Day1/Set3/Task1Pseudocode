@@ -1,0 +1,120 @@
+CLASS Task1Searching
+
+    FUNCTION linearSearch(arr, id)
+
+        FOR i ← 0 TO arr.length - 1
+
+            IF arr[i].patientId = id THEN
+                RETURN i
+            END IF
+
+        END FOR
+
+        RETURN -1
+
+    END FUNCTION
+
+
+
+    FUNCTION binarySearch(arr, id)
+
+        SET low ← 0
+        SET high ← arr.length - 1
+
+        WHILE low <= high
+
+            SET mid ← (low + high) / 2
+
+            IF arr[mid].patientId = id THEN
+
+                RETURN mid
+
+            ELSE IF arr[mid].patientId < id THEN
+
+                SET low ← mid + 1
+
+            ELSE
+
+                SET high ← mid - 1
+
+            END IF
+
+        END WHILE
+
+        RETURN -1
+
+    END FUNCTION
+
+
+
+    FUNCTION main()
+
+        SET arr ← HospitalData.getRecords()
+
+        SET searchId ← 1006
+        DECLARE result
+
+        // LINEAR SEARCH EXECUTION TIME
+
+        SET start ← CURRENT TIME IN NANOSECONDS
+
+        FOR i ← 0 TO 999
+
+            SET result ← linearSearch(arr, searchId)
+
+        END FOR
+
+        SET end ← CURRENT TIME IN NANOSECONDS
+
+        DISPLAY "LINEAR SEARCH"
+
+        // DISPLAY SEARCH RESULT
+
+        SET result ← linearSearch(arr, searchId)
+
+        IF result != -1 THEN
+
+            CALL arr[result].display()
+
+        ELSE
+
+            DISPLAY "Patient not found"
+
+        END IF
+
+        DISPLAY "Execution Time: " + (end - start) + " ns"
+
+
+        // BINARY SEARCH EXECUTION TIME
+
+        SET start ← CURRENT TIME IN NANOSECONDS
+
+        FOR i ← 0 TO 999
+
+            SET result ← binarySearch(arr, searchId)
+
+        END FOR
+
+        SET end ← CURRENT TIME IN NANOSECONDS
+
+        DISPLAY "BINARY SEARCH"
+
+        // DISPLAY SEARCH RESULT
+
+        SET result ← binarySearch(arr, searchId)
+
+        IF result != -1 THEN
+
+            CALL arr[result].display()
+
+        ELSE
+
+            DISPLAY "Patient not found"
+
+        END IF
+
+        DISPLAY "Execution Time: " + (end - start) + " ns"
+
+    END FUNCTION
+
+END CLASS
