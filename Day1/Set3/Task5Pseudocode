@@ -1,0 +1,153 @@
+CLASS Task5Dynamic
+
+
+    // CONVERT TIME INTO MINUTES
+    FUNCTION convertTime(time)
+
+        SET parts ← SPLIT time USING ":"
+
+        SET hours ← CONVERT parts[0] TO INTEGER
+
+        SET minutes ← CONVERT parts[1] TO INTEGER
+
+        RETURN hours * 60 + minutes
+
+    END FUNCTION
+
+
+
+    FUNCTION main()
+
+        SET arr ← HospitalData.getRecords()
+
+        SET n ← arr.length
+
+        CREATE integer array start[n]
+        CREATE integer array end[n]
+
+
+        // CONVERT ARRIVAL TIME AND CALCULATE END TIME
+        FOR i ← 0 TO n - 1
+
+            SET start[i] ← convertTime(arr[i].arrivalTime)
+
+            SET end[i] ← start[i] + arr[i].duration
+
+        END FOR
+
+
+        // SORT APPOINTMENTS BY END TIME
+        FOR i ← 0 TO n - 2
+
+            FOR j ← i + 1 TO n - 1
+
+                IF end[i] > end[j] THEN
+
+                    SET temp ← end[i]
+                    SET end[i] ← end[j]
+                    SET end[j] ← temp
+
+                    SET temp ← start[i]
+                    SET start[i] ← start[j]
+                    SET start[j] ← temp
+
+                    SET tempRecord ← arr[i]
+                    SET arr[i] ← arr[j]
+                    SET arr[j] ← tempRecord
+
+                END IF
+
+            END FOR
+
+        END FOR
+
+
+        // INITIALIZE DYNAMIC PROGRAMMING ARRAY
+        CREATE integer array dp[n]
+
+        SET dp[0] ← 1
+
+
+        // FIND MAXIMUM NON-OVERLAPPING APPOINTMENTS
+        FOR i ← 1 TO n - 1
+
+            SET count ← 1
+
+            FOR j ← 0 TO i - 1
+
+                IF end[j] <= start[i] THEN
+
+                    IF dp[j] + 1 > count THEN
+
+                        SET count ← dp[j] + 1
+
+                    END IF
+
+                END IF
+
+            END FOR
+
+            SET dp[i] ← count
+
+        END FOR
+
+
+        // FIND MAXIMUM APPOINTMENT COUNT
+        SET max ← dp[0]
+
+        SET last ← 0
+
+        FOR i ← 1 TO n - 1
+
+            IF dp[i] > max THEN
+
+                SET max ← dp[i]
+
+                SET last ← i
+
+            END IF
+
+        END FOR
+
+
+        DISPLAY "MAXIMUM APPOINTMENTS: " + max
+
+
+        // TRACE SELECTED APPOINTMENTS
+        DISPLAY "SELECTED APPOINTMENTS"
+
+        CREATE integer array selected[max]
+
+        SET k ← 0
+
+        SET selected[k] ← last
+
+        INCREMENT k
+
+
+        FOR i ← last - 1 DOWNTO 0
+
+            IF end[i] <= start[last] AND
+               dp[i] + 1 = dp[last] THEN
+
+                SET selected[k] ← i
+
+                INCREMENT k
+
+                SET last ← i
+
+            END IF
+
+        END FOR
+
+
+        // DISPLAY APPOINTMENTS IN CHRONOLOGICAL ORDER
+        FOR i ← k - 1 DOWNTO 0
+
+            CALL arr[selected[i]].display()
+
+        END FOR
+
+    END FUNCTION
+
+END CLASS
