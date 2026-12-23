@@ -1,0 +1,49 @@
+Difference Between WHERE and HAVING
+
+1. WHERE – Filters individual rows before grouping
+mysql> SELECT
+    ->     customer_id,
+    ->     COUNT(order_id) AS total_orders
+    -> FROM orders
+    -> WHERE order_date >= '2026-03-01'
+    -> GROUP BY customer_id;
++-------------+--------------+
+| customer_id | total_orders |
++-------------+--------------+
+|         102 |            3 |
+|         103 |            1 |
+|         104 |            2 |
+|         105 |            1 |
+|         107 |            1 |
++-------------+--------------+
+5 rows in set (0.01 sec)
+Displays the number of orders placed by each customer from March 2026 onwards.
+WHERE filters rows before grouping.
+
+2. HAVING – Filters groups after grouping
+mysql> SELECT
+    ->     customer_id,
+    ->     COUNT(order_id) AS total_orders
+    -> FROM orders
+    -> GROUP BY customer_id
+    -> HAVING COUNT(order_id) > 2;
++-------------+--------------+
+| customer_id | total_orders |
++-------------+--------------+
+|         101 |            4 |
+|         102 |            3 |
++-------------+--------------+
+2 rows in set (0.00 sec)
+Displays customers who have placed more than two orders. 
+HAVING filters the groups after GROUP BY.
+
+Difference Between WHERE and HAVING
++--------------------------------------------------------------------------+----------------------------------------------------------------+
+| WHERE                                                                    | HAVING                                                         |
++--------------------------------------------------------------------------+----------------------------------------------------------------+
+| Filters individual rows.                                                 | Filters grouped records.                                       |
+| Applied before GROUP BY.                                                 | Applied after GROUP BY.                                        |
+| Generally used with normal columns.                                      | Commonly used with aggregate functions.                        |
+| Cannot directly use aggregate functions like COUNT() in its condition.  | Can use aggregate functions like COUNT(), SUM() and AVG().      |
++--------------------------------------------------------------------------+----------------------------------------------------------------+
+
