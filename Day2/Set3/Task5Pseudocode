@@ -1,0 +1,121 @@
+CLASS Task5
+
+    FUNCTION isPalindrome(description)
+
+        // Check for null or empty input
+        IF description = NULL OR TRIM(description) is empty THEN
+
+            RETURN FALSE
+
+        END IF
+
+
+        // Replace route arrow separator with comma
+        description ← REPLACE(description, "->", ",")
+
+
+        // Split the description into individual hub codes
+        hubs ← SPLIT(TRIM(description), spaces or commas or semicolons or slashes or |)
+
+
+        left ← 0
+
+        right ← LENGTH(hubs) - 1
+
+
+        // Two-pointer comparison
+        WHILE left < right
+
+            IF hubs[left] is NOT EQUAL TO hubs[right]
+               ignoring letter case THEN
+
+                RETURN FALSE
+
+            END IF
+
+            left ← left + 1
+
+            right ← right - 1
+
+        END WHILE
+
+
+        RETURN TRUE
+
+    END FUNCTION
+
+
+
+    FUNCTION main()
+
+
+        // Test Case 1: Normal palindrome
+        PRINT "TEST CASE 1: Normal palindrome"
+
+        route1 ← "HUB01 -> HUB02 -> HUB03 -> HUB02 -> HUB01"
+
+        PRINT "Route: " + route1
+
+        PRINT "Palindrome: " + isPalindrome(route1)
+
+
+        // Test Case 2: Not a palindrome
+        PRINT "TEST CASE 2: Not a palindrome"
+
+        route2 ← "HUB01 -> HUB02 -> HUB03 -> HUB04"
+
+        PRINT "Route: " + route2
+
+        PRINT "Palindrome: " + isPalindrome(route2)
+
+
+        // Test Case 3: Ignore letter case
+        PRINT "TEST CASE 3: Ignore letter case"
+
+        route3 ← "HUB01 -> hub02 -> HUB01"
+
+        PRINT "Route: " + route3
+
+        PRINT "Palindrome: " + isPalindrome(route3)
+
+
+        // Test Case 4: Ignore separators
+        PRINT "TEST CASE 4: Ignore separators"
+
+        route4 ← "HUB01, HUB02 | HUB01"
+
+        PRINT "Route: " + route4
+
+        PRINT "Palindrome: " + isPalindrome(route4)
+
+
+        // Test Case 5: Single hub
+        PRINT "TEST CASE 5: Single hub"
+
+        route5 ← "HUB10"
+
+        PRINT "Route: " + route5
+
+        PRINT "Palindrome: " + isPalindrome(route5)
+
+
+        // Test Case 6: Empty input
+        PRINT "TEST CASE 6: Empty input"
+
+        route6 ← ""
+
+        PRINT "Palindrome: " + isPalindrome(route6)
+
+
+        // Test Case 7: Two matching hubs
+        PRINT "TEST CASE 7: Two matching hubs"
+
+        route7 ← "HUB20 -> HUB20"
+
+        PRINT "Route: " + route7
+
+        PRINT "Palindrome: " + isPalindrome(route7)
+
+    END FUNCTION
+
+END CLASS
