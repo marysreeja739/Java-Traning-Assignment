@@ -1,0 +1,170 @@
+CLASS Task2Sorting
+
+    SET selectionSwaps ← 0
+    SET quickSwaps ← 0
+
+
+    // COMPARE TWO HOSPITAL RECORDS
+    FUNCTION compare(a, b)
+
+        IF a.urgency != b.urgency THEN
+
+            RETURN a.urgency - b.urgency
+
+        END IF
+
+        RETURN COMPARE a.arrivalTime WITH b.arrivalTime
+
+    END FUNCTION
+
+
+    // SELECTION SORT
+    FUNCTION selectionSort(arr)
+
+        FOR i ← 0 TO arr.length - 2
+
+            SET min ← i
+
+            FOR j ← i + 1 TO arr.length - 1
+
+                IF compare(arr[j], arr[min]) < 0 THEN
+
+                    SET min ← j
+
+                END IF
+
+            END FOR
+
+
+            IF min != i THEN
+
+                SET temp ← arr[i]
+                SET arr[i] ← arr[min]
+                SET arr[min] ← temp
+
+                INCREMENT selectionSwaps
+
+            END IF
+
+        END FOR
+
+    END FUNCTION
+
+
+    // QUICK SORT
+    FUNCTION quickSort(arr, low, high)
+
+        IF low < high THEN
+
+            SET pivot ← partition(arr, low, high)
+
+            CALL quickSort(arr, low, pivot - 1)
+
+            CALL quickSort(arr, pivot + 1, high)
+
+        END IF
+
+    END FUNCTION
+
+
+    // PARTITION FUNCTION
+    FUNCTION partition(arr, low, high)
+
+        SET pivot ← arr[high]
+        SET i ← low - 1
+
+        FOR j ← low TO high - 1
+
+            IF compare(arr[j], pivot) <= 0 THEN
+
+                INCREMENT i
+
+                IF i != j THEN
+
+                    SET temp ← arr[i]
+                    SET arr[i] ← arr[j]
+                    SET arr[j] ← temp
+
+                    INCREMENT quickSwaps
+
+                END IF
+
+            END IF
+
+        END FOR
+
+
+        IF i + 1 != high THEN
+
+            SET temp ← arr[i + 1]
+            SET arr[i + 1] ← arr[high]
+            SET arr[high] ← temp
+
+            INCREMENT quickSwaps
+
+        END IF
+
+        RETURN i + 1
+
+    END FUNCTION
+
+
+    // DISPLAY HOSPITAL RECORDS
+    FUNCTION display(arr)
+
+        DISPLAY "Patient ID | Name | Appointment ID | Urgency | Arrival | Duration"
+
+        FOR i ← 0 TO arr.length - 1
+
+            CALL arr[i].display()
+
+        END FOR
+
+    END FUNCTION
+
+
+    FUNCTION main()
+
+        SET original ← HospitalData.getRecords()
+
+        // CREATE TWO COPIES OF ORIGINAL ARRAY
+        SET selection ← COPY OF original
+        SET quick ← COPY OF original
+
+
+        // SELECTION SORT EXECUTION
+        SET start ← CURRENT TIME IN NANOSECONDS
+
+        CALL selectionSort(selection)
+
+        SET end ← CURRENT TIME IN NANOSECONDS
+
+
+        DISPLAY "SELECTION SORT"
+
+        CALL display(selection)
+
+        DISPLAY "Swaps: " + selectionSwaps
+
+        DISPLAY "Execution Time: " + (end - start) + " ns"
+
+
+        // QUICK SORT EXECUTION
+        SET start ← CURRENT TIME IN NANOSECONDS
+
+        CALL quickSort(quick, 0, quick.length - 1)
+
+        SET end ← CURRENT TIME IN NANOSECONDS
+
+
+        DISPLAY "QUICK SORT"
+
+        CALL display(quick)
+
+        DISPLAY "Swaps: " + quickSwaps
+
+        DISPLAY "Execution Time: " + (end - start) + " ns"
+
+    END FUNCTION
+
+END CLASS
