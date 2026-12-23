@@ -1,0 +1,205 @@
+CLASS Task1
+
+    CLASS Node
+
+        DECLARE claimId
+        DECLARE left
+        DECLARE right
+
+        CONSTRUCTOR Node(claimId)
+
+            SET this.claimId ← claimId
+            SET left ← NULL
+            SET right ← NULL
+
+        END CONSTRUCTOR
+
+    END CLASS
+
+
+    SET root ← NULL
+
+
+    // Insert a claim ID into the BST
+
+    FUNCTION insert(root, claimId)
+
+        IF root = NULL THEN
+            RETURN NEW Node(claimId)
+        END IF
+
+        IF claimId < root.claimId THEN
+
+            root.left ← insert(root.left, claimId)
+
+        ELSE IF claimId > root.claimId THEN
+
+            root.right ← insert(root.right, claimId)
+
+        END IF
+
+        RETURN root
+
+    END FUNCTION
+
+
+    // Search for a claim ID in the BST
+
+    FUNCTION search(root, claimId)
+
+        IF root = NULL THEN
+            RETURN FALSE
+        END IF
+
+        IF claimId = root.claimId THEN
+
+            RETURN TRUE
+
+        ELSE IF claimId < root.claimId THEN
+
+            RETURN search(root.left, claimId)
+
+        ELSE
+
+            RETURN search(root.right, claimId)
+
+        END IF
+
+    END FUNCTION
+
+
+    // Inorder Traversal: Left → Root → Right
+
+    FUNCTION inorder(root)
+
+        IF root != NULL THEN
+
+            CALL inorder(root.left)
+
+            PRINT root.claimId
+
+            CALL inorder(root.right)
+
+        END IF
+
+    END FUNCTION
+
+
+    // Preorder Traversal: Root → Left → Right
+
+    FUNCTION preorder(root)
+
+        IF root != NULL THEN
+
+            PRINT root.claimId
+
+            CALL preorder(root.left)
+
+            CALL preorder(root.right)
+
+        END IF
+
+    END FUNCTION
+
+
+    // Postorder Traversal: Left → Right → Root
+
+    FUNCTION postorder(root)
+
+        IF root != NULL THEN
+
+            CALL postorder(root.left)
+
+            CALL postorder(root.right)
+
+            PRINT root.claimId
+
+        END IF
+
+    END FUNCTION
+
+
+    FUNCTION main()
+
+        CREATE claimIds array:
+            [105, 102, 108, 101, 104,
+             107, 110, 103, 106, 109]
+
+
+        // Insert all claim IDs into the BST
+
+        FOR i ← 0 TO length(claimIds) - 1
+
+            root ← insert(root, claimIds[i])
+
+        END FOR
+
+
+        // Attempt to insert a duplicate claim ID
+
+        root ← insert(root, 105)
+
+
+        PRINT "INSURANCE CLAIM BST"
+
+
+        // Display Inorder Traversal
+
+        PRINT "Inorder: "
+
+        CALL inorder(root)
+
+
+        // Display Preorder Traversal
+
+        PRINT "Preorder: "
+
+        CALL preorder(root)
+
+
+        // Display Postorder Traversal
+
+        PRINT "Postorder: "
+
+        CALL postorder(root)
+
+
+        // Search for an existing claim ID
+
+        SET searchId ← 104
+
+        IF search(root, searchId) = TRUE THEN
+
+            PRINT "Claim " + searchId + " found."
+
+        ELSE
+
+            PRINT "Claim " + searchId + " not found."
+
+        END IF
+
+
+        // Search for a non-existing claim ID
+
+        SET searchId ← 999
+
+        IF search(root, searchId) = TRUE THEN
+
+            PRINT "Claim " + searchId + " found."
+
+        ELSE
+
+            PRINT "Claim " + searchId + " not found."
+
+        END IF
+
+
+        // Search in an empty tree
+
+        SET emptyRoot ← NULL
+
+        PRINT "Empty tree search: " + search(emptyRoot, 100)
+
+    END FUNCTION
+
+END CLASS
