@@ -1,0 +1,22 @@
+Explain How the Ten Queries Change If Data Volume Grows 100 Times
+
+-> If the retail database grows 100 times, the number of customers, products, sales, returns and refunds will increase.
+Queries may take more time to execute. We can improve performance using indexes and optimized queries.
+
++------------------------------------------+-------------------------------+--------------------------------------------------------------+
+| Query                                    | Solution                      | Improvement when data grows                                  |
++------------------------------------------+-------------------------------+--------------------------------------------------------------+
+| 1. Products with return rate above 10%   | Uses JOIN and GROUP BY.       | Create indexes on product_id and sale_item_id.               |
+| 2. Customers who returned products       | Uses INNER JOIN.              | Create indexes on customer_id and sale_id.                   |
+| 3. Customers with returns but no refunds | Uses LEFT JOIN and IS NULL.   | Create an index on return_id in the refunds table.           |
+| 4. Store with highest refund value       | Uses GROUP BY and ORDER BY.   | Create indexes on store_id and refund_amount where useful.   |
+| 5. Employees and managers                | Uses SELF JOIN.               | Create an index on manager_id.                               |
+| 6. Total returns for each product        | Uses LEFT JOIN and GROUP BY.  | Create indexes on product_id and sale_item_id.               |
+| 7. Total refund for each customer        | Uses multiple LEFT JOINs.     | Create indexes on customer_id, sale_id and return_id.        |
+| 8. Total returns for each store          | Uses LEFT JOIN and GROUP BY.  | Create indexes on store_id and sale_id.                      |
+| 9. Products with refunds above ₹20,000   | Uses JOIN and HAVING.         | Create indexes on product_id and return_id.                  |
+| 10. Employees who processed refunds      | Uses INNER JOIN and GROUP BY. | Create an index on processed_by_employee_id.                 |
++------------------------------------------+-------------------------------+--------------------------------------------------------------+
+
+When data volume increases 100 times, query execution may become slower. 
+Using indexes, optimized JOINs, filtering and query analysis helps improve database performance and retrieve results efficiently.
