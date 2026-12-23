@@ -1,0 +1,235 @@
+FUNCTION selection_sort(orders)
+
+    n ← LENGTH(orders)
+
+    FOR i ← 0 TO n - 2
+
+        maxIndex ← i
+
+        FOR j ← i + 1 TO n - 1
+
+            IF orders[j].amount > orders[maxIndex].amount THEN
+
+                maxIndex ← j
+
+            END IF
+
+        END FOR
+
+        temp ← orders[i]
+        orders[i] ← orders[maxIndex]
+        orders[maxIndex] ← temp
+
+    END FOR
+
+END FUNCTION
+
+
+FUNCTION merge_sort(orders)
+
+    IF LENGTH(orders) <= 1 THEN
+        RETURN
+    END IF
+
+    mid ← LENGTH(orders) / 2
+
+    left ← COPY(orders, 0, mid)
+
+    right ← COPY(orders, mid, LENGTH(orders))
+
+    merge_sort(left)
+
+    merge_sort(right)
+
+    merge(orders, left, right)
+
+END FUNCTION
+
+
+FUNCTION merge(orders, left, right)
+
+    i ← 0
+    j ← 0
+    k ← 0
+
+    WHILE i < LENGTH(left) AND j < LENGTH(right)
+
+        IF left[i].amount >= right[j].amount THEN
+
+            orders[k] ← left[i]
+            i ← i + 1
+
+        ELSE
+
+            orders[k] ← right[j]
+            j ← j + 1
+
+        END IF
+
+        k ← k + 1
+
+    END WHILE
+
+    WHILE i < LENGTH(left)
+
+        orders[k] ← left[i]
+
+        i ← i + 1
+        k ← k + 1
+
+    END WHILE
+
+    WHILE j < LENGTH(right)
+
+        orders[k] ← right[j]
+
+        j ← j + 1
+        k ← k + 1
+
+    END WHILE
+
+END FUNCTION
+
+
+FUNCTION display(orders)
+
+    FOR EACH order IN orders
+
+        PRINT order
+
+    END FOR
+
+END FUNCTION
+
+
+FUNCTION trace_first_three_passes(orders)
+
+    sample ← COPY(orders)
+
+    PRINT "SELECTION SORT PASS TRACE"
+
+    FOR i ← 0 TO 2
+
+        maxIndex ← i
+
+        FOR j ← i + 1 TO LENGTH(sample) - 1
+
+            IF sample[j].amount > sample[maxIndex].amount THEN
+
+                maxIndex ← j
+
+            END IF
+
+        END FOR
+
+        temp ← sample[i]
+        sample[i] ← sample[maxIndex]
+        sample[maxIndex] ← temp
+
+        PRINT "Pass", i + 1
+
+        FOR EACH order IN sample
+
+            PRINT order.amount
+
+        END FOR
+
+    END FOR
+
+END FUNCTION
+
+
+FUNCTION main()
+
+    orders ← LOAD_ORDERS()
+
+    original ← COPY(orders)
+
+    selection ← COPY(original)
+
+    merge ← COPY(original)
+
+    builtin ← COPY(original)
+
+    PRINT "Total Orders:", LENGTH(orders)
+
+
+    // TRACE FIRST THREE PASSES
+
+    trace_first_three_passes(orders)
+
+
+    // SELECTION SORT
+
+    START TIMER
+
+    selection_sort(selection)
+
+    STOP TIMER
+
+    selectionTime ← ELAPSED TIME
+
+
+    // MERGE SORT
+
+    START TIMER
+
+    merge_sort(merge)
+
+    STOP TIMER
+
+    mergeTime ← ELAPSED TIME
+
+
+    // BUILT-IN SORT
+
+    START TIMER
+
+    SORT builtin BY amount IN DESCENDING ORDER
+
+    STOP TIMER
+
+    builtinTime ← ELAPSED TIME
+
+
+    // DISPLAY SORTING TIME COMPARISON
+
+    PRINT "SORTING TIME COMPARISON"
+
+    PRINT "Selection Sort:", selectionTime, "ns"
+
+    PRINT "Merge Sort:", mergeTime, "ns"
+
+    PRINT "Built-in Sort:", builtinTime, "ns"
+
+
+    // DISPLAY SORTED ORDERS
+
+    PRINT "SORTED ORDERS"
+
+    display(merge)
+
+
+    // TIME COMPLEXITY
+
+    PRINT "TIME COMPLEXITY"
+
+    PRINT "Selection Sort: O(n²)"
+
+    PRINT "Merge Sort: O(n log n)"
+
+    PRINT "Built-in Sort: O(n log n)"
+
+
+    // CONCLUSION
+
+    PRINT "Selection Sort performs simple sorting but is inefficient for large datasets."
+
+    PRINT "Merge Sort is efficient for large datasets."
+
+    PRINT "Built-in Sort uses Java's optimized sorting algorithm."
+
+END FUNCTION
+
+
+CALL main()
