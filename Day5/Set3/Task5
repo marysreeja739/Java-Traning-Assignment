@@ -1,0 +1,13 @@
++-----------------+--------------------------------------------------------------+----------------------------------------------------------------+
+| Feature         | SQL                                                          | NoSQL                                                          |
++-----------------+--------------------------------------------------------------+----------------------------------------------------------------+
+| Structure       | Stores data in tables (rows and columns).                    | Stores data in documents, key-value pairs, graphs, etc.         |
+| Consistency     | Follows ACID properties for reliable transactions.           | Consistency depends on the database; may support strong or     |
+|                 |                                                              | eventual consistency.                                          |
+| Scalability     | Commonly scales vertically by increasing server capacity.    | Commonly supports horizontal scaling across multiple servers. |
+| Typical Use     | Suitable for hospital records, patient details, billing      | Suitable for flexible medical documents, large-scale           |
+|                 | and appointments.                                            | healthcare data and real-time applications.                   |
++-----------------+--------------------------------------------------------------+----------------------------------------------------------------+
+
+SQL is suitable for hospital management because it provides structured tables, relationships and reliable transactions.
+NoSQL is useful when handling flexible and large amounts of data.
