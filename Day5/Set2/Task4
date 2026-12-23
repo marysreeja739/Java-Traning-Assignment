@@ -1,0 +1,132 @@
+1. Update a record
+mysql> UPDATE Customer
+    -> SET Address = 'Velachery, Chennai'
+    -> WHERE Customer_Code = 'C101';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+mysql> SELECT * FROM Customer WHERE Customer_Code = 'C101';
++-------------+---------------+---------------+--------------------+
+| Customer_ID | Customer_Code | Customer_Name | Address            |
++-------------+---------------+---------------+--------------------+
+|           1 | C101          | Arun          | Velachery, Chennai |
++-------------+---------------+---------------+--------------------+
+1 row in set (0.01 sec)
+
+2.Update the balance of account 100008.
+
+mysql> UPDATE Account
+    -> SET Balance = 40000.00
+    -> WHERE Account_Number = '100008';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM Account WHERE Account_Number = '100008';
++------------+----------------+-------------+--------------+-----------+------------+----------+-------------+
+| Account_ID | Account_Number | Customer_ID | Account_Type | Branch_ID | Manager_ID | Balance  | Opened_Date |
++------------+----------------+-------------+--------------+-----------+------------+----------+-------------+
+|          8 | 100008         |           5 | Savings      |         4 |          4 | 40000.00 | 2026-07-25  |
++------------+----------------+-------------+--------------+-----------+------------+----------+-------------+
+1 row in set (0.00 sec)
+
+3. Delete account number 100007.
+mysql> DELETE FROM Account WHERE Account_Number = '100007';
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM Account;
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+| Account_ID | Account_Number | Customer_ID | Account_Type  | Branch_ID | Manager_ID | Balance  | Opened_Date |
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+|          1 | 100001         |           1 | Savings       |         1 |          1 | 25000.00 | 2026-07-05  |
+|          2 | 100002         |           1 | Current       |         2 |          2 | 50000.00 | 2026-07-15  |
+|          3 | 100003         |           2 | Savings       |         2 |          2 | 30000.00 | 2026-08-10  |
+|          4 | 100004         |           2 | Fixed Deposit |         1 |          1 | 75000.00 | 2026-08-20  |
+|          5 | 100005         |           3 | Current       |         3 |          3 | 45000.00 | 2026-09-05  |
+|          6 | 100006         |           4 | Savings       |         1 |          1 | 60000.00 | 2026-09-12  |
+|          8 | 100008         |           5 | Savings       |         4 |          4 | 40000.00 | 2026-07-25  |
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+7 rows in set (0.01 sec)
+
+Retrieve accounts using SQL operators
+1. AND operator
+Find accounts opened during the third quarter of 2026 with a balance greater than ₹30,000.
+mysql> SELECT *
+    -> FROM Account
+    -> WHERE Opened_Date BETWEEN '2026-07-01' AND '2026-09-30'
+    -> AND Balance > 30000;
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+| Account_ID | Account_Number | Customer_ID | Account_Type  | Branch_ID | Manager_ID | Balance  | Opened_Date |
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+|          2 | 100002         |           1 | Current       |         2 |          2 | 50000.00 | 2026-07-15  |
+|          4 | 100004         |           2 | Fixed Deposit |         1 |          1 | 75000.00 | 2026-08-20  |
+|          5 | 100005         |           3 | Current       |         3 |          3 | 45000.00 | 2026-09-05  |
+|          6 | 100006         |           4 | Savings       |         1 |          1 | 60000.00 | 2026-09-12  |
+|          8 | 100008         |           5 | Savings       |         4 |          4 | 40000.00 | 2026-07-25  |
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+5 rows in set (0.01 sec)
+
+2. OR operator
+Find accounts belonging to Chennai or Madurai branches.
+mysql> SELECT * FROM Account WHERE Branch_ID = 1 OR Branch_ID = 2;
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+| Account_ID | Account_Number | Customer_ID | Account_Type  | Branch_ID | Manager_ID | Balance  | Opened_Date |
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+|          1 | 100001         |           1 | Savings       |         1 |          1 | 25000.00 | 2026-07-05  |
+|          4 | 100004         |           2 | Fixed Deposit |         1 |          1 | 75000.00 | 2026-08-20  |
+|          6 | 100006         |           4 | Savings       |         1 |          1 | 60000.00 | 2026-09-12  |
+|          2 | 100002         |           1 | Current       |         2 |          2 | 50000.00 | 2026-07-15  |
+|          3 | 100003         |           2 | Savings       |         2 |          2 | 30000.00 | 2026-08-10  |
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+5 rows in set (0.01 sec)
+
+3. IN operator
+Find accounts with Savings or Current account types.
+
+mysql> SELECT *
+    -> FROM Account
+    -> WHERE Account_Type IN ('Savings', 'Current');
++------------+----------------+-------------+--------------+-----------+------------+----------+-------------+
+| Account_ID | Account_Number | Customer_ID | Account_Type | Branch_ID | Manager_ID | Balance  | Opened_Date |
++------------+----------------+-------------+--------------+-----------+------------+----------+-------------+
+|          1 | 100001         |           1 | Savings      |         1 |          1 | 25000.00 | 2026-07-05  |
+|          2 | 100002         |           1 | Current      |         2 |          2 | 50000.00 | 2026-07-15  |
+|          3 | 100003         |           2 | Savings      |         2 |          2 | 30000.00 | 2026-08-10  |
+|          5 | 100005         |           3 | Current      |         3 |          3 | 45000.00 | 2026-09-05  |
+|          6 | 100006         |           4 | Savings      |         1 |          1 | 60000.00 | 2026-09-12  |
+|          8 | 100008         |           5 | Savings      |         4 |          4 | 40000.00 | 2026-07-25  |
++------------+----------------+-------------+--------------+-----------+------------+----------+-------------+
+6 rows in set (0.00 sec)
+
+4. BETWEEN operator
+Find accounts with balances between ₹25,000 and ₹60,000.
+mysql> SELECT *
+    -> FROM Account
+    -> WHERE Balance BETWEEN 25000 AND 60000;
++------------+----------------+-------------+--------------+-----------+------------+----------+-------------+
+| Account_ID | Account_Number | Customer_ID | Account_Type | Branch_ID | Manager_ID | Balance  | Opened_Date |
++------------+----------------+-------------+--------------+-----------+------------+----------+-------------+
+|          1 | 100001         |           1 | Savings      |         1 |          1 | 25000.00 | 2026-07-05  |
+|          2 | 100002         |           1 | Current      |         2 |          2 | 50000.00 | 2026-07-15  |
+|          3 | 100003         |           2 | Savings      |         2 |          2 | 30000.00 | 2026-08-10  |
+|          5 | 100005         |           3 | Current      |         3 |          3 | 45000.00 | 2026-09-05  |
+|          6 | 100006         |           4 | Savings      |         1 |          1 | 60000.00 | 2026-09-12  |
+|          8 | 100008         |           5 | Savings      |         4 |          4 | 40000.00 | 2026-07-25  |
++------------+----------------+-------------+--------------+-----------+------------+----------+-------------+
+6 rows in set (0.00 sec)
+
+5. LIKE operator
+Find account numbers beginning with 1000.
+mysql> SELECT * FROM Account WHERE Account_Number LIKE '1000%';
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+| Account_ID | Account_Number | Customer_ID | Account_Type  | Branch_ID | Manager_ID | Balance  | Opened_Date |
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+|          1 | 100001         |           1 | Savings       |         1 |          1 | 25000.00 | 2026-07-05  |
+|          2 | 100002         |           1 | Current       |         2 |          2 | 50000.00 | 2026-07-15  |
+|          3 | 100003         |           2 | Savings       |         2 |          2 | 30000.00 | 2026-08-10  |
+|          4 | 100004         |           2 | Fixed Deposit |         1 |          1 | 75000.00 | 2026-08-20  |
+|          5 | 100005         |           3 | Current       |         3 |          3 | 45000.00 | 2026-09-05  |
+|          6 | 100006         |           4 | Savings       |         1 |          1 | 60000.00 | 2026-09-12  |
+|          8 | 100008         |           5 | Savings       |         4 |          4 | 40000.00 | 2026-07-25  |
++------------+----------------+-------------+---------------+-----------+------------+----------+-------------+
+7 rows in set (0.01 sec)
+
+
