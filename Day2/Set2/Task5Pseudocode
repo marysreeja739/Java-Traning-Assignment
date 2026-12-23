@@ -1,0 +1,107 @@
+CLASS Task5
+
+    FUNCTION merge(region1, region2)
+
+        n ← LENGTH of region1
+        m ← LENGTH of region2
+
+        CREATE result array of size n + m
+
+        i ← 0
+        j ← 0
+        k ← 0
+
+        // Compare elements from both regions
+        WHILE i < n AND j < m
+
+            IF region1[i] <= region2[j] THEN
+
+                result[k] ← region1[i]
+                i ← i + 1
+
+            ELSE
+
+                result[k] ← region2[j]
+                j ← j + 1
+
+            END IF
+
+            k ← k + 1
+
+        END WHILE
+
+        // Copy remaining elements from region1
+        WHILE i < n
+
+            result[k] ← region1[i]
+
+            i ← i + 1
+            k ← k + 1
+
+        END WHILE
+
+        // Copy remaining elements from region2
+        WHILE j < m
+
+            result[k] ← region2[j]
+
+            j ← j + 1
+            k ← k + 1
+
+        END WHILE
+
+        PRINT "MERGED CLAIM LIST"
+
+        FOR x ← 0 TO LENGTH(result) - 1
+
+            PRINT result[x]
+
+        END FOR
+
+        PRINT NEW LINE
+
+    END FUNCTION
+
+
+    FUNCTION main()
+
+        DECLARE region1 ← [101, 103, 105, 107, 109]
+
+        DECLARE region2 ← [102, 104, 105, 108, 110]
+
+        PRINT "REGIONAL CLAIM MERGING"
+
+        PRINT "Region 1: "
+
+        FOR i ← 0 TO LENGTH(region1) - 1
+            PRINT region1[i]
+        END FOR
+
+        PRINT "Region 2: "
+
+        FOR i ← 0 TO LENGTH(region2) - 1
+            PRINT region2[i]
+        END FOR
+
+        PRINT NEW LINE
+
+        CALL merge(region1, region2)
+
+
+        // Test case 2: Empty first list
+        PRINT "EMPTY FIRST LIST TEST"
+
+        DECLARE empty ← []
+        DECLARE anotherRegion ← [201, 202, 203]
+
+        CALL merge(empty, anotherRegion)
+
+
+        // Test case 3: Both lists empty
+        PRINT "BOTH LISTS EMPTY TEST"
+
+        CALL merge(empty, empty)
+
+    END FUNCTION
+
+END CLASS
