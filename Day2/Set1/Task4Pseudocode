@@ -1,0 +1,97 @@
+CLASS Task4SlidingWindow
+
+    FUNCTION main()
+
+        CREATE requests[1440]
+
+        // Generate normal request values for 24 hours
+
+        FOR i ← 0 TO 1439
+
+            requests[i] ← 5 + (i MOD 6)
+
+        END FOR
+
+
+        // Generate high request values during peak hours
+
+        FOR i ← 600 TO 779
+
+            requests[i] ← 40 + (i MOD 21)
+
+        END FOR
+
+
+        SET windowSize ← 180
+
+        SET currentSum ← 0
+
+
+        // Calculate the sum of the first 3-hour window
+
+        FOR i ← 0 TO windowSize - 1
+
+            currentSum ← currentSum + requests[i]
+
+        END FOR
+
+
+        SET maxSum ← currentSum
+        SET maxStart ← 0
+
+
+        // Slide the window through the remaining requests
+
+        FOR i ← windowSize TO 1439
+
+            // Remove the request leaving the window
+
+            currentSum ← currentSum - requests[i - windowSize]
+
+            // Add the new request entering the window
+
+            currentSum ← currentSum + requests[i]
+
+
+            // Update maximum sum if a higher value is found
+
+            IF currentSum > maxSum THEN
+
+                maxSum ← currentSum
+
+                maxStart ← i - windowSize + 1
+
+            END IF
+
+        END FOR
+
+
+        // Calculate starting time
+
+        SET startHour ← maxStart DIV 60
+
+        SET startMinute ← maxStart MOD 60
+
+
+        // Calculate ending time
+
+        SET endMinuteTotal ← maxStart + windowSize
+
+        SET endHour ← endMinuteTotal DIV 60
+
+        SET endMinute ← endMinuteTotal MOD 60
+
+
+        // Display the result
+
+        PRINT "BUSIEST THREE-HOUR PERIOD"
+
+        PRINT "Starting Time: " + startHour + ":" + startMinute
+
+        PRINT "Ending Time: " + endHour + ":" + endMinute
+
+        PRINT "Maximum Requests: " + maxSum
+
+    END FUNCTION
+
+END CLASS
