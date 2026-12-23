@@ -1,0 +1,82 @@
+Task 1
+-- 1. Total call minutes per plan
++----------------+--------------------+
+| plan_name      | total_call_minutes |
++----------------+--------------------+
+| Basic Plan     |                350 |
+| Standard Plan  |                900 |
+| Premium Plan   |               1000 |
+| Unlimited Plan |               1700 |
++----------------+--------------------+
+4 rows in set (0.02 sec)
+
+ -- 2. Subscribers exceeding their monthly data limit
+ +-----------------+----------------+-------------+-----------------+------------+
+| subscriber_name | plan_name      | usage_month | total_data_used | data_limit |
++-----------------+----------------+-------------+-----------------+------------+
+| Arun Kumar      | Basic Plan     | 2026-01     |            2.50 |       2.00 |
+| Suresh Kumar    | Premium Plan   | 2026-03     |           13.00 |      10.00 |
+| Vijay Kumar     | Unlimited Plan | 2026-03     |           33.00 |      20.00 |
++-----------------+----------------+-------------+-----------------+------------+
+3 rows in set (0.00 sec)
+
+-- 3. Month-wise revenue
++---------------+---------------+
+| revenue_month | total_revenue |
++---------------+---------------+
+| January 2026  |       1197.00 |
+| February 2026 |       1597.00 |
+| March 2026    |       2196.00 |
++---------------+---------------+
+3 rows in set (0.00 sec)
+
+-- 4. Invoices overdue by more than 15 days
++------------+----------------+---------------+------------+--------------+
+| invoice_id | invoice_number | subscriber_id | due_date   | overdue_days |
++------------+----------------+---------------+------------+--------------+
+|       1004 | INV10004       |           104 | 2026-02-15 |          311 |
+|       1007 | INV10007       |           107 | 2026-03-15 |          283 |
+|       1009 | INV10009       |           109 | 2026-03-15 |          283 |
++------------+----------------+---------------+------------+--------------+
+3 rows in set (0.00 sec)
+
+-- 5. Subscribers with no usage
+Empty set (0.00 sec)
+
+-- 6. ARPU by circle
++------------+--------+
+| circle     | arpu   |
++------------+--------+
+| Chennai    | 499.00 |
+| Coimbatore | 399.00 |
+| Madurai    | 599.00 |
++------------+--------+
+3 rows in set (0.00 sec)
+
+ -- 7. Plan popularity
+ +----------------+-------------------+
+| plan_name      | total_subscribers |
++----------------+-------------------+
+| Basic Plan     |                 3 |
+| Standard Plan  |                 3 |
+| Premium Plan   |                 2 |
+| Unlimited Plan |                 2 |
++----------------+-------------------+
+4 rows in set (0.00 sec)
+
+-- 8. Top 10 data consumers
++-----------------+-----------------+
+| subscriber_name | total_data_used |
++-----------------+-----------------+
+| Vijay Kumar     |           33.00 |
+| Kavin Raj       |           27.00 |
+| Ravi Shankar    |           13.00 |
+| Suresh Kumar    |           13.00 |
+| Anu Mary        |            6.50 |
+| Priya Devi      |            5.50 |
+| Divya Rani      |            4.50 |
+| Arun Kumar      |            2.50 |
+| Meena Devi      |            1.00 |
+| Nisha Rani      |            0.50 |
++-----------------+-----------------+
+10 rows in set (0.01 sec)
