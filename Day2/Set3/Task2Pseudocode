@@ -1,0 +1,133 @@
+CLASS Task2
+
+    CREATE parcelMap as HashMap
+    // Key: Tracking Number
+    // Value: List of Hub Codes
+
+
+    FUNCTION scanParcel(trackingNumber, hubCode)
+
+        // Validate input
+        IF trackingNumber is NULL OR trackingNumber after trimming is empty
+           OR hubCode is NULL OR hubCode after trimming is empty THEN
+
+            PRINT "Invalid tracking number or hub code."
+
+            RETURN
+
+        END IF
+
+        // Convert inputs to uppercase and remove extra spaces
+        trackingNumber ← TRIM(trackingNumber)
+        trackingNumber ← UPPERCASE(trackingNumber)
+
+        hubCode ← TRIM(hubCode)
+        hubCode ← UPPERCASE(hubCode)
+
+
+        IF parcelMap contains trackingNumber THEN
+
+            hubs ← parcelMap.get(trackingNumber)
+
+            IF hubs contains hubCode THEN
+
+                PRINT "DUPLICATE SCAN: " + trackingNumber + " at " + hubCode
+
+            ELSE
+
+                ADD hubCode to hubs
+
+                PRINT "New hub scan recorded: " + trackingNumber + " at " + hubCode
+
+            END IF
+
+        ELSE
+
+            CREATE new ArrayList called hubs
+
+            ADD hubCode to hubs
+
+            parcelMap.put(trackingNumber, hubs)
+
+            PRINT "New parcel recorded: " + trackingNumber + " at " + hubCode
+
+        END IF
+
+    END FUNCTION
+
+
+    FUNCTION displayParcels()
+
+        PRINT "Parcel Tracking Details:"
+
+        IF parcelMap is empty THEN
+
+            PRINT "No parcel records available."
+
+            RETURN
+
+        END IF
+
+        FOR EACH trackingNumber in parcelMap keys
+
+            PRINT trackingNumber + " -> " + parcelMap.get(trackingNumber)
+
+        END FOR
+
+    END FUNCTION
+
+
+    FUNCTION main()
+
+        PRINT "TEST CASE 1: Normal scans"
+
+        CLEAR parcelMap
+
+        CALL scanParcel("TRK101", "HUB01")
+        CALL scanParcel("TRK102", "HUB02")
+
+
+        // Test Case 2: Same parcel, same hub
+        PRINT "TEST CASE 2: Same parcel, same hub"
+
+        CALL scanParcel("TRK101", "HUB01")
+
+
+        // Test Case 3: Same parcel, different hub
+        PRINT "TEST CASE 3: Same parcel, different hub"
+
+        CALL scanParcel("TRK101", "HUB03")
+
+
+        // Test Case 4: Different letter case
+        PRINT "TEST CASE 4: Different letter case"
+
+        CALL scanParcel("trk101", "hub01")
+
+
+        // Test Case 5: Empty tracking number
+        PRINT "TEST CASE 5: Empty tracking number"
+
+        CALL scanParcel("", "HUB04")
+
+
+        // Test Case 6: Empty parcel map
+        PRINT "TEST CASE 6: Empty parcel map"
+
+        CLEAR parcelMap
+
+        CALL displayParcels()
+
+
+        // Test Case 7: Display normal records
+        PRINT "TEST CASE 7: Display normal records"
+
+        CALL scanParcel("TRK201", "HUB05")
+        CALL scanParcel("TRK202", "HUB06")
+        CALL scanParcel("TRK201", "HUB07")
+
+        CALL displayParcels()
+
+    END FUNCTION
+
+END CLASS
