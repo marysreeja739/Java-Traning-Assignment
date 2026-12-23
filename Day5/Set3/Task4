@@ -1,0 +1,133 @@
+mysql> USE HospitalRecords;
+Database changed
+mysql> UPDATE Patient
+    -> SET Address = 'Velachery, Chennai'
+    -> WHERE Patient_ID = 'P101';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM Patient WHERE Patient_ID = 'P101';
++------------+--------------+--------------------+
+| Patient_ID | Patient_Name | Address            |
++------------+--------------+--------------------+
+| P101       | Arun         | Velachery, Chennai |
++------------+--------------+--------------------+
+1 row in set (0.00 sec)
+
+mysql> UPDATE Doctor
+    -> SET Doctor_Name = 'Dr. Ravi Kumar'
+    -> WHERE Doctor_ID = 1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM Doctor WHERE Doctor_ID = 1;
++-----------+----------------+---------------+
+| Doctor_ID | Doctor_Name    | Department_ID |
++-----------+----------------+---------------+
+|         1 | Dr. Ravi Kumar |             1 |
++-----------+----------------+---------------+
+1 row in set (0.00 sec)
+
+mysql> UPDATE Billing
+    -> SET Bill_Amount = 3000.00
+    -> WHERE Billing_ID = 1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM Billing WHERE Billing_ID = 1;
++------------+----------+-------------+--------+
+| Billing_ID | Visit_ID | Bill_Amount | Status |
++------------+----------+-------------+--------+
+|          1 |        1 |     3000.00 | PAID   |
++------------+----------+-------------+--------+
+1 row in set (0.00 sec)
+
+mysql> DELETE FROM Billing
+    -> WHERE Visit_ID = 11;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM Billing;
++------------+----------+-------------+--------+
+| Billing_ID | Visit_ID | Bill_Amount | Status |
++------------+----------+-------------+--------+
+|          1 |        1 |     3000.00 | PAID   |
+|          2 |        2 |      800.00 | PAID   |
+|          3 |        3 |      500.00 | OPEN   |
+|          4 |        4 |     1500.00 | OPEN   |
+|          5 |        5 |     3000.00 | PAID   |
+|          6 |        6 |     1200.00 | PAID   |
+|          7 |        7 |      600.00 | OPEN   |
+|          8 |        8 |     2000.00 | OPEN   |
+|          9 |        9 |      900.00 | PAID   |
+|         10 |       10 |     2800.00 | OPEN   |
+|         12 |       12 |      700.00 | OPEN   |
+|         13 |       13 |     1600.00 | OPEN   |
+|         14 |       14 |     1000.00 | PAID   |
+|         15 |       15 |      500.00 | OPEN   |
++------------+----------+-------------+--------+
+14 rows in set (0.00 sec)
+
+mysql> DELETE FROM Visit
+    -> WHERE Visit_ID = 11;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM Visit;
++----------+------------+-----------+------------+-----------------+---------------------+
+| Visit_ID | Patient_ID | Doctor_ID | Visit_Date | Diagnosis       | Prescription        |
++----------+------------+-----------+------------+-----------------+---------------------+
+|        1 | P101       |         1 | 2026-12-01 | Heart Checkup   | ECG                 |
+|        2 | P101       |         2 | 2026-12-10 | Headache        | Tablets             |
+|        3 | P102       |         3 | 2026-12-03 | Fever           | Paracetamol         |
+|        4 | P103       |         4 | 2026-12-05 | Knee Pain       | X-Ray               |
+|        5 | P103       |         1 | 2026-12-15 | Chest Pain      | ECG                 |
+|        6 | P104       |         2 | 2026-12-08 | Migraine        | Pain Relief Tablets |
+|        7 | P105       |         3 | 2026-12-11 | Cold            | Syrup               |
+|        8 | P105       |         4 | 2026-12-18 | Back Pain       | Physiotherapy       |
+|        9 | P106       |         5 | 2026-11-05 | Skin Allergy    | Skin Cream          |
+|       10 | P107       |         6 | 2026-11-12 | Heart Pain      | ECG                 |
+|       12 | P109       |         8 | 2026-12-20 | Fever           | Medicine            |
+|       13 | P110       |         9 | 2026-12-22 | Back Pain       | X-Ray               |
+|       14 | P102       |        10 | 2026-09-10 | Skin Infection  | Ointment            |
+|       15 | P104       |         3 | 2026-12-23 | General Checkup | Blood Test          |
++----------+------------+-----------+------------+-----------------+---------------------+
+14 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Visit
+    -> WHERE MONTH(Visit_Date) = 12
+    -> AND YEAR(Visit_Date) = 2026;
++----------+------------+-----------+------------+-----------------+---------------------+
+| Visit_ID | Patient_ID | Doctor_ID | Visit_Date | Diagnosis       | Prescription        |
++----------+------------+-----------+------------+-----------------+---------------------+
+|        1 | P101       |         1 | 2026-12-01 | Heart Checkup   | ECG                 |
+|        2 | P101       |         2 | 2026-12-10 | Headache        | Tablets             |
+|        3 | P102       |         3 | 2026-12-03 | Fever           | Paracetamol         |
+|        4 | P103       |         4 | 2026-12-05 | Knee Pain       | X-Ray               |
+|        5 | P103       |         1 | 2026-12-15 | Chest Pain      | ECG                 |
+|        6 | P104       |         2 | 2026-12-08 | Migraine        | Pain Relief Tablets |
+|        7 | P105       |         3 | 2026-12-11 | Cold            | Syrup               |
+|        8 | P105       |         4 | 2026-12-18 | Back Pain       | Physiotherapy       |
+|       12 | P109       |         8 | 2026-12-20 | Fever           | Medicine            |
+|       13 | P110       |         9 | 2026-12-22 | Back Pain       | X-Ray               |
+|       15 | P104       |         3 | 2026-12-23 | General Checkup | Blood Test          |
++----------+------------+-----------+------------+-----------------+---------------------+
+11 rows in set (0.04 sec)
+
+mysql> SELECT *
+    -> FROM Doctor
+    -> ORDER BY Department_ID;
++-----------+----------------+---------------+
+| Doctor_ID | Doctor_Name    | Department_ID |
++-----------+----------------+---------------+
+|         1 | Dr. Ravi Kumar |             1 |
+|         6 | Dr. Raj        |             1 |
+|         2 | Dr. Kumar      |             2 |
+|         7 | Dr. Priya      |             2 |
+|         3 | Dr. Meena      |             3 |
+|         8 | Dr. Anand      |             3 |
+|         4 | Dr. Suresh     |             4 |
+|         9 | Dr. Karthik    |             4 |
+|         5 | Dr. Anitha     |             5 |
+|        10 | Dr. Divya      |             5 |
++-----------+----------------+---------------+
+10 rows in set (0.00 sec)
