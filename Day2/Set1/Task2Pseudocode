@@ -1,0 +1,254 @@
+CLASS Task2HashTable
+
+    // CREATE NODE FOR EACH PRODUCT
+    CLASS Entry
+
+        DECLARE sku
+        DECLARE productName
+        DECLARE next
+
+        CONSTRUCTOR Entry(sku, productName)
+
+            SET this.sku ← sku
+            SET this.productName ← productName
+            SET this.next ← null
+
+        END CONSTRUCTOR
+
+    END CLASS
+
+
+    // CREATE CUSTOM HASH TABLE
+    CLASS HashTable
+
+        DECLARE Entry array table
+        DECLARE size
+
+        CONSTRUCTOR HashTable(size)
+
+            SET this.size ← size
+            CREATE Entry array table[size]
+
+        END CONSTRUCTOR
+
+
+        // HASH FUNCTION
+        FUNCTION hashFunction(sku)
+
+            SET sum ← 0
+
+            FOR i ← 0 TO sku.length - 1
+
+                SET sum ← sum + ASCII VALUE OF sku[i]
+
+            END FOR
+
+            RETURN sum MOD size
+
+        END FUNCTION
+
+
+        // INSERT PRODUCT
+        FUNCTION insert(sku, productName)
+
+            SET index ← hashFunction(sku)
+
+            SET current ← table[index]
+
+            // CHECK WHETHER SKU ALREADY EXISTS
+            WHILE current != null
+
+                IF current.sku = sku THEN
+
+                    SET current.productName ← productName
+
+                    RETURN
+
+                END IF
+
+                SET current ← current.next
+
+            END WHILE
+
+
+            // CREATE NEW ENTRY
+            CREATE Entry newEntry(sku, productName)
+
+            SET newEntry.next ← table[index]
+
+            SET table[index] ← newEntry
+
+        END FUNCTION
+
+
+        // SEARCH PRODUCT
+        FUNCTION search(sku)
+
+            SET index ← hashFunction(sku)
+
+            SET current ← table[index]
+
+            WHILE current != null
+
+                IF current.sku = sku THEN
+
+                    RETURN current.productName
+
+                END IF
+
+                SET current ← current.next
+
+            END WHILE
+
+            RETURN null
+
+        END FUNCTION
+
+
+        // DISPLAY HASH TABLE
+        FUNCTION display()
+
+            DISPLAY "CUSTOM HASH TABLE"
+
+            FOR i ← 0 TO size - 1
+
+                DISPLAY "Index " + i + " : "
+
+                SET current ← table[i]
+
+                WHILE current != null
+
+                    DISPLAY "[" + current.sku + " - "
+                            + current.productName + "] -> "
+                            WITHOUT NEW LINE
+
+                    SET current ← current.next
+
+                END WHILE
+
+                DISPLAY "null"
+
+            END FOR
+
+        END FUNCTION
+
+
+        // DISPLAY HASH INDEX
+        FUNCTION displayHashIndex(sku)
+
+            DISPLAY sku + " -> Hash Index: " + hashFunction(sku)
+
+        END FUNCTION
+
+    END CLASS
+
+
+
+    FUNCTION main()
+
+        // CREATE CUSTOM HASH TABLE AND BUILT-IN HASHMAP
+        CREATE HashTable customTable WITH SIZE 10
+
+        CREATE HashMap builtInMap
+
+
+        CREATE String array sku ← {
+            "SKU001", "SKU002", "SKU003", "SKU004", "SKU005",
+            "SKU006", "SKU007", "SKU008", "SKU009", "SKU010"
+        }
+
+
+        CREATE String array products ← {
+            "Samsung Mobile", "HP Laptop", "Wireless Mouse",
+            "Bluetooth Keyboard", "Smart Watch", "Headphones",
+            "Dell Laptop", "iPhone", "USB Cable", "Tablet"
+        }
+
+
+        // INSERT PRODUCTS INTO BOTH HASH TABLES
+        DISPLAY "INSERTING PRODUCTS"
+
+        FOR i ← 0 TO 9
+
+            CALL customTable.insert(sku[i], products[i])
+
+            CALL builtInMap.put(sku[i], products[i])
+
+            DISPLAY sku[i] + " : " + products[i]
+
+        END FOR
+
+
+        // DISPLAY HASH FUNCTION RESULTS
+        DISPLAY "HASH FUNCTION RESULTS"
+
+        FOR i ← 0 TO 9
+
+            CALL customTable.displayHashIndex(sku[i])
+
+        END FOR
+
+
+        CALL customTable.display()
+
+
+        // DEMONSTRATE COLLISION
+        DISPLAY "COLLISION DEMONSTRATION"
+
+        CALL customTable.insert("AB", "Product A")
+
+        CALL customTable.insert("BA", "Product B")
+
+        DISPLAY "AB Hash Index: " + customTable.hashFunction("AB")
+
+        DISPLAY "BA Hash Index: " + customTable.hashFunction("BA")
+
+        DISPLAY "Both SKUs have the same hash index."
+
+        CALL customTable.display()
+
+
+        // SEARCH USING CUSTOM HASH TABLE
+        DISPLAY "CUSTOM HASH TABLE SEARCH"
+
+        SET start1 ← CURRENT TIME IN NANOSECONDS
+
+        FOR i ← 0 TO 9
+
+            DISPLAY sku[i] + " : " + customTable.search(sku[i])
+
+        END FOR
+
+        SET end1 ← CURRENT TIME IN NANOSECONDS
+
+
+        // SEARCH USING BUILT-IN HASHMAP
+        DISPLAY "BUILT-IN HASHMAP SEARCH"
+
+        SET start2 ← CURRENT TIME IN NANOSECONDS
+
+        FOR i ← 0 TO 9
+
+            DISPLAY sku[i] + " : " + builtInMap.get(sku[i])
+
+        END FOR
+
+        SET end2 ← CURRENT TIME IN NANOSECONDS
+
+
+        // CALCULATE EXECUTION TIME IN MILLISECONDS
+        SET customTime ← (end1 - start1) / 1000000.0
+
+        SET mapTime ← (end2 - start2) / 1000000.0
+
+
+        // DISPLAY LOOKUP TIME COMPARISON
+        DISPLAY "LOOKUP TIME COMPARISON"
+
+        DISPLAY "Custom Hash Table: " + customTime + " ms"
+
+        DISPLAY "Java HashMap: " + mapTime + " ms"
+
+    END FUNCTION
+
+END CLASS
