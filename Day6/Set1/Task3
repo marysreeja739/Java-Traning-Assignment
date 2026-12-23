@@ -1,0 +1,78 @@
+Demonstrate NULL Behaviour in Aggregate Functions
+
+-- 1. COUNT(*) – Counts all rows
+mysql> SELECT COUNT(*) AS total_payments
+    -> FROM payments;
++----------------+
+| total_payments |
++----------------+
+|              9 |
++----------------+
+1 row in set (0.01 sec)
+
+-- 2. COUNT(payment_amount) – Counts only non-NULL values
+mysql> SELECT COUNT(payment_amount) AS payments_with_amount
+    -> FROM payments;
++----------------------+
+| payments_with_amount |
++----------------------+
+|                    9 |
++----------------------+
+1 row in set (0.00 sec)
+
+-- 3. SUM() – Calculates the total payment amount
+mysql> SELECT SUM(payment_amount) AS total_payment_amount
+    -> FROM payments;
++----------------------+
+| total_payment_amount |
++----------------------+
+|            416500.00 |
++----------------------+
+1 row in set (0.00 sec)
+
+-- 4. AVG() – Calculates the average payment amount
+mysql> SELECT AVG(payment_amount) AS average_payment_amount
+    -> FROM payments;
++------------------------+
+| average_payment_amount |
++------------------------+
+|           46277.777778 |
++------------------------+
+1 row in set (0.00 sec)
+
+
+NULL behaviour
+
+mysql> SELECT
+    ->     COUNT(*) AS total_rows,
+    ->     COUNT(payment_amount) AS non_null_amounts,
+    ->     SUM(payment_amount) AS total_amount,
+    ->     AVG(payment_amount) AS average_amount
+    -> FROM payments;
++------------+------------------+--------------+----------------+
+| total_rows | non_null_amounts | total_amount | average_amount |
++------------+------------------+--------------+----------------+
+|          9 |                9 |    416500.00 |   46277.777778 |
++------------+------------------+--------------+----------------+
+1 row in set (0.00 sec)
+
+In the payments table, there are no NULL values in payment_amount. Therefore, COUNT(*) and COUNT(payment_amount) both return 9
+
+mysql> INSERT INTO payments
+    -> (payment_id, order_id, payment_amount, payment_date)
+    -> VALUES
+    -> (10, 1005, NULL, '2026-03-25');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> SELECT
+    ->     COUNT(*) AS total_rows,
+    ->     COUNT(payment_amount) AS non_null_amounts,
+    ->     SUM(payment_amount) AS total_amount,
+    ->     AVG(payment_amount) AS average_amount
+    -> FROM payments;
++------------+------------------+--------------+----------------+
+| total_rows | non_null_amounts | total_amount | average_amount |
++------------+------------------+--------------+----------------+
+|         10 |                9 |    416500.00 |   46277.777778 |
++------------+------------------+--------------+----------------+
+1 row in set (0.00 sec)
