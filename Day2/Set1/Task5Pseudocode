@@ -1,0 +1,84 @@
+CLASS Task5TwoPointerOpposite
+
+    FUNCTION main()
+
+        CREATE orderValues array:
+            [100, 200, 200, 300, 400, 500, 600, 700, 800, 900]
+
+        SET target ← 1000
+
+        SET left ← 0
+
+        SET right ← length(orderValues) - 1
+
+        SET found ← FALSE
+
+        PRINT "ORDER PAIRS USING TWO POINTERS"
+
+        PRINT "Gift Card Amount: " + target
+
+
+        WHILE left < right
+
+            SET sum ← orderValues[left] + orderValues[right]
+
+
+            IF sum = target THEN
+
+                PRINT orderValues[left] + " + " +
+                      orderValues[right] + " = " + target
+
+                found ← TRUE
+
+                SET leftValue ← orderValues[left]
+
+                SET rightValue ← orderValues[right]
+
+                left ← left + 1
+
+                right ← right - 1
+
+
+                // Skip duplicate values on the left side
+
+                WHILE left < right AND
+                      orderValues[left] = leftValue
+
+                    left ← left + 1
+
+                END WHILE
+
+
+                // Skip duplicate values on the right side
+
+                WHILE left < right AND
+                      orderValues[right] = rightValue
+
+                    right ← right - 1
+
+                END WHILE
+
+
+            ELSE IF sum < target THEN
+
+                left ← left + 1
+
+
+            ELSE
+
+                right ← right - 1
+
+            END IF
+
+        END WHILE
+
+
+        IF found = FALSE THEN
+
+            PRINT "No matching pairs found."
+
+        END IF
+
+    END FUNCTION
+
+END CLASS
