@@ -1,0 +1,193 @@
+CLASS Task1
+
+    CLASS Node
+
+        hubCode
+        left
+        right
+
+        CONSTRUCTOR Node(code)
+
+            hubCode ← code
+            left ← NULL
+            right ← NULL
+
+        END CONSTRUCTOR
+
+    END CLASS
+
+
+    DECLARE root ← NULL
+
+
+    FUNCTION insert(root, code)
+
+        IF root = NULL THEN
+            RETURN NEW Node(code)
+        END IF
+
+        IF code < root.hubCode THEN
+
+            root.left ← insert(root.left, code)
+
+        ELSE IF code > root.hubCode THEN
+
+            root.right ← insert(root.right, code)
+
+        ELSE
+
+            PRINT code + " already exists."
+
+        END IF
+
+        RETURN root
+
+    END FUNCTION
+
+
+    FUNCTION search(root, code)
+
+        IF root = NULL THEN
+            RETURN FALSE
+        END IF
+
+        IF root.hubCode = code THEN
+            RETURN TRUE
+        END IF
+
+        IF code < root.hubCode THEN
+
+            RETURN search(root.left, code)
+
+        END IF
+
+        RETURN search(root.right, code)
+
+    END FUNCTION
+
+
+    FUNCTION height(root)
+
+        IF root = NULL THEN
+            RETURN -1
+        END IF
+
+        leftHeight ← height(root.left)
+        rightHeight ← height(root.right)
+
+        RETURN 1 + MAX(leftHeight, rightHeight)
+
+    END FUNCTION
+
+
+    // Inorder traversal
+    FUNCTION inorder(root)
+
+        IF root = NULL THEN
+            RETURN
+        END IF
+
+        inorder(root.left)
+
+        PRINT root.hubCode
+
+        inorder(root.right)
+
+    END FUNCTION
+
+
+    FUNCTION display(heading)
+
+        PRINT heading
+
+        IF root = NULL THEN
+
+            PRINT "Tree is empty."
+
+        ELSE
+
+            CALL inorder(root)
+
+            PRINT NEW LINE
+
+            PRINT "Tree height: " + height(root)
+
+        END IF
+
+    END FUNCTION
+
+
+    FUNCTION main()
+
+        PRINT "TEST CASE 1: Normal insertion"
+
+        DECLARE hubs ← [
+            "HUB50", "HUB30", "HUB70",
+            "HUB20", "HUB40", "HUB60", "HUB80"
+        ]
+
+        root ← NULL
+
+        FOR i ← 0 TO LENGTH(hubs) - 1
+
+            root ← insert(root, hubs[i])
+
+        END FOR
+
+        CALL display("Inorder traversal:")
+
+        PRINT "Search HUB40: " + search(root, "HUB40")
+
+        PRINT "Search HUB90: " + search(root, "HUB90")
+
+
+        // Test Case 2: Empty tree
+        PRINT "TEST CASE 2: Empty tree"
+
+        root ← NULL
+
+        CALL display("Empty tree:")
+
+        PRINT "Search HUB10: " + search(root, "HUB10")
+
+
+        // Test Case 3: Duplicate insertion
+        PRINT "TEST CASE 3: Duplicate insertion"
+
+        root ← NULL
+
+        root ← insert(root, "HUB10")
+
+        root ← insert(root, "HUB20")
+
+        root ← insert(root, "HUB10")
+
+        CALL display("After duplicate insertion:")
+
+
+        // Test Case 4: Single hub
+        PRINT "TEST CASE 4: Single hub"
+
+        root ← NULL
+
+        root ← insert(root, "HUB100")
+
+        CALL display("Single-node tree:")
+
+
+        // Test Case 5: Sorted insertion
+        PRINT "TEST CASE 5: Sorted insertion"
+
+        root ← NULL
+
+        root ← insert(root, "HUB10")
+        root ← insert(root, "HUB20")
+        root ← insert(root, "HUB30")
+        root ← insert(root, "HUB40")
+        root ← insert(root, "HUB50")
+
+        CALL display("Sorted insertion result:")
+
+    END FUNCTION
+
+END CLASS
