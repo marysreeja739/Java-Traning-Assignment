@@ -1,0 +1,196 @@
+CLASS Task2
+
+    CLASS Entry
+
+        DECLARE key
+        DECLARE claimId
+        DECLARE next
+
+        CONSTRUCTOR Entry(key, claimId)
+
+            SET this.key ← key
+            SET this.claimId ← claimId
+            SET next ← NULL
+
+        END CONSTRUCTOR
+
+    END CLASS
+
+
+    CLASS HashTable
+
+        DECLARE table[]
+        DECLARE size
+
+
+        CONSTRUCTOR HashTable(size)
+
+            SET this.size ← size
+
+            CREATE table[size]
+
+            INITIALIZE all table positions TO NULL
+
+        END CONSTRUCTOR
+
+
+        // Remove spaces and convert text to lowercase
+
+        FUNCTION normalize(value)
+
+            REMOVE all spaces from value
+
+            CONVERT value TO lowercase
+
+            RETURN value
+
+        END FUNCTION
+
+
+        // Create a unique key using policy number and date
+
+        FUNCTION createKey(policy, date)
+
+            RETURN normalize(policy) + "|" + normalize(date)
+
+        END FUNCTION
+
+
+        // Calculate hash index
+
+        FUNCTION hashFunction(key)
+
+            SET sum ← 0
+
+            FOR i ← 0 TO length(key) - 1
+
+                sum ← sum + ASCII value of key[i]
+
+            END FOR
+
+            RETURN sum MOD size
+
+        END FUNCTION
+
+
+        // Insert claim and check for duplicates
+
+        FUNCTION insert(policy, date, claimId)
+
+            SET key ← createKey(policy, date)
+
+            SET index ← hashFunction(key)
+
+            SET current ← table[index]
+
+
+            // Search for an existing key in the linked list
+
+            WHILE current != NULL
+
+                IF current.key = key THEN
+
+                    PRINT claimId + " is a duplicate of "
+                          + current.claimId
+
+                    RETURN FALSE
+
+                END IF
+
+                current ← current.next
+
+            END WHILE
+
+
+            // Create a new entry
+
+            CREATE newEntry ← Entry(key, claimId)
+
+            // Insert at the beginning of the linked list
+
+            newEntry.next ← table[index]
+
+            table[index] ← newEntry
+
+
+            PRINT claimId + " inserted successfully."
+
+            RETURN TRUE
+
+        END FUNCTION
+
+
+        // Display all hash table entries
+
+        FUNCTION display()
+
+            PRINT "HASH TABLE"
+
+            FOR i ← 0 TO size - 1
+
+                PRINT "Index " + i + ": "
+
+                SET current ← table[i]
+
+                WHILE current != NULL
+
+                    PRINT "[" + current.claimId + "] -> "
+
+                    current ← current.next
+
+                END WHILE
+
+                PRINT "null"
+
+            END FOR
+
+        END FUNCTION
+
+    END CLASS
+
+
+    FUNCTION main()
+
+        CREATE ht ← NEW HashTable(10)
+
+        PRINT "INSURANCE DUPLICATE CLAIM DETECTION"
+
+
+        // Insert different insurance claims
+
+        CALL ht.insert("POL123", "2026-12-01", "CL001")
+
+        CALL ht.insert("POL456", "2026-12-02", "CL002")
+
+        CALL ht.insert("POL789", "2026-12-03", "CL003")
+
+        CALL ht.insert("POL321", "2026-12-04", "CL004")
+
+
+        // Same policy and date with different case
+
+        CALL ht.insert("pol123", "2026-12-01", "CL005")
+
+
+        // Same policy and date with different spacing
+
+        CALL ht.insert("POL 456", "2026 - 12 - 02", "CL006")
+
+
+        // Different incident date
+
+        CALL ht.insert("POL123", "2026-12-05", "CL007")
+
+
+        // Empty input test
+
+        CALL ht.insert("", "", "CL008")
+
+
+        // Display hash table
+
+        CALL ht.display()
+
+    END FUNCTION
+
+END CLASS
