@@ -1,0 +1,27 @@
+Document the reason for each JOIN and Subquery chosen
+
+
+1. Reason for using JOINs
++------------+-------------------------------------------------------------------------------------------------------------------------------------+
+| JOIN type  | Reason for choosing it                                                                                                              |
++------------+-------------------------------------------------------------------------------------------------------------------------------------+
+| INNER JOIN | Used to retrieve matching records from two or more tables, such as customers and their loans.                                       |
+| LEFT JOIN  | Used to display all records from the left table, even when there is no matching record in the right table. Example: finding         |
+|            | branches with no loans.                                                                                                             |
+| RIGHT JOIN | Used to display all records from the right table, even when there is no matching record in the left table.                          |
+| SELF JOIN  | Used to compare records within the same table. Example: identifying guarantors who are also borrowers.                              |
++------------+-------------------------------------------------------------------------------------------------------------------------------------+
+
+2. Reason for using Subqueries
+
++-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
+| Subquery type         | Reason for choosing it                                                                                                             |
++-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
+| Correlated subquery   | Used when the inner query depends on values from the outer query. Example: comparing a customer's loan amount with the average    |
+|                       | loan amount of their branch.                                                                                                       |
+| Uncorrelated subquery | Used when the inner query executes independently of the outer query. Example: calculating the bank's average loan amount.         |
+| EXISTS                | Used to check whether a matching record exists. Example: checking whether a customer has taken a loan.                             |
+| NOT EXISTS            | Used to check whether a matching record does not exist. Example: finding customers who have no repayment in the last 60 days.     |
+| Nested subquery       | Used when one query depends on the result of another subquery. Example: finding branches whose highest loan is greater than the   |
+|                       | average of all branch maximums.                                                                                                    |
++-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
