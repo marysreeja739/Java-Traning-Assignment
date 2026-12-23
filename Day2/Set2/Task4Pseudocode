@@ -1,0 +1,96 @@
+CLASS Task4
+
+    FUNCTION main()
+
+        CREATE claims array:
+            [80, 95, 110, 120, 130,
+             105, 140, 90, 85, 115,
+             125, 135, 70, 100, 150]
+
+        SET left ← 0
+
+        SET maxLength ← 0
+
+        SET bestStart ← -1
+
+        SET bestEnd ← -1
+
+
+        // Find the longest consecutive period
+        // where claim counts are greater than 100
+
+        FOR right ← 0 TO length(claims) - 1
+
+            IF claims[right] <= 100 THEN
+
+                // Reset the window after a value
+                // that does not exceed 100
+
+                left ← right + 1
+
+            ELSE
+
+                // Calculate current window length
+
+                SET currentLength ← right - left + 1
+
+
+                // Update the longest consecutive period
+
+                IF currentLength > maxLength THEN
+
+                    maxLength ← currentLength
+
+                    bestStart ← left
+
+                    bestEnd ← right
+
+                END IF
+
+            END IF
+
+        END FOR
+
+
+        PRINT "LONGEST CLAIM SPIKE PERIOD"
+
+
+        IF maxLength = 0 THEN
+
+            PRINT "No day exceeded 100 claims."
+
+        ELSE
+
+            PRINT "Longest consecutive days: " + maxLength
+
+            PRINT "Starting Day: " + (bestStart + 1)
+
+            PRINT "Ending Day: " + (bestEnd + 1)
+
+            PRINT "Claim counts:"
+
+
+            // Display claim counts in the longest period
+
+            FOR i ← bestStart TO bestEnd
+
+                PRINT claims[i]
+
+            END FOR
+
+        END IF
+
+
+        // Empty input test
+
+        CREATE emptyClaims array with no elements
+
+        IF length(emptyClaims) = 0 THEN
+
+            PRINT "Empty input: No data available."
+
+        END IF
+
+    END FUNCTION
+
+END CLASS
