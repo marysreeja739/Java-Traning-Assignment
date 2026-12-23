@@ -1,6 +1,4 @@
-
--- USE SmartHospitalDB;
-USE HealthCareDB;
+ USE SmartHospitalDB;
 
 -- 1. INSERT INTO CLINIC
 INSERT INTO Clinic (ClinicName, City, ContactNumber) VALUES
