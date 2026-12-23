@@ -1,0 +1,123 @@
+CLASS Task5MinMax
+
+    FUNCTION findMinMax(arr, low, high)
+
+        CREATE integer array result[2]
+
+        // BASE CASE 1: Only one element
+        IF low = high THEN
+
+            SET result[0] ← arr[low]
+            SET result[1] ← arr[low]
+
+            RETURN result
+
+        END IF
+
+
+        // BASE CASE 2: Only two elements
+        IF high = low + 1 THEN
+
+            IF arr[low] < arr[high] THEN
+
+                SET result[0] ← arr[low]
+                SET result[1] ← arr[high]
+
+            ELSE
+
+                SET result[0] ← arr[high]
+                SET result[1] ← arr[low]
+
+            END IF
+
+            RETURN result
+
+        END IF
+
+
+        // DIVIDE THE ARRAY
+        SET mid ← (low + high) / 2
+
+
+        // FIND MINIMUM AND MAXIMUM IN LEFT HALF
+        SET left ← findMinMax(arr, low, mid)
+
+
+        // FIND MINIMUM AND MAXIMUM IN RIGHT HALF
+        SET right ← findMinMax(arr, mid + 1, high)
+
+
+        // COMBINE THE RESULTS
+        SET result[0] ← MIN(left[0], right[0])
+        SET result[1] ← MAX(left[1], right[1])
+
+        RETURN result
+
+    END FUNCTION
+
+
+
+    FUNCTION bruteForce(arr)
+
+        SET min ← arr[0]
+        SET max ← arr[0]
+
+        FOR i ← 1 TO arr.length - 1
+
+            IF arr[i] < min THEN
+                SET min ← arr[i]
+            END IF
+
+            IF arr[i] > max THEN
+                SET max ← arr[i]
+            END IF
+
+        END FOR
+
+        DISPLAY "Minimum Amount: " + min
+        DISPLAY "Maximum Amount: " + max
+
+    END FUNCTION
+
+
+
+    FUNCTION main()
+
+        SET arr ← TransactionData.getTransactions()
+
+        CREATE integer array amount[arr.length]
+
+        // EXTRACT TRANSACTION AMOUNTS
+        FOR i ← 0 TO arr.length - 1
+
+            SET amount[i] ← arr[i].amount
+
+        END FOR
+
+
+        DISPLAY "TRANSACTION AMOUNTS"
+
+        FOR i ← 0 TO amount.length - 1
+
+            DISPLAY amount[i] WITHOUT NEW LINE
+
+        END FOR
+
+
+        // DIVIDE AND CONQUER
+        DISPLAY "DIVIDE AND CONQUER"
+
+        SET result ← findMinMax(amount, 0, amount.length - 1)
+
+        DISPLAY "Minimum Amount: " + result[0]
+        DISPLAY "Maximum Amount: " + result[1]
+
+
+        // BRUTE FORCE
+        DISPLAY "BRUTE FORCE"
+
+        CALL bruteForce(amount)
+
+    END FUNCTION
+
+END CLASS
