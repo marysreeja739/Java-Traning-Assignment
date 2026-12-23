@@ -1,0 +1,159 @@
+1.Create a test table
+mysql> USE BankBranchAccounts;
+Database changed
+mysql> CREATE TABLE Test_Account (
+    ->     ID INT AUTO_INCREMENT PRIMARY KEY,
+    ->     Account_Name VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO Test_Account (Account_Name)
+    -> VALUES
+    -> ('Arun'),
+    -> ('Priya'),
+    -> ('Karthik');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Test_Account;
++----+--------------+
+| ID | Account_Name |
++----+--------------+
+|  1 | Arun         |
+|  2 | Priya        |
+|  3 | Karthik      |
++----+--------------+
+3 rows in set (0.00 sec)
+
+Demonstrate Delete
+mysql> DELETE FROM Test_Account WHERE ID = 2;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM Test_Account;
++----+--------------+
+| ID | Account_Name |
++----+--------------+
+|  1 | Arun         |
+|  3 | Karthik      |
++----+--------------+
+2 rows in set (0.00 sec)
+
+Check AutoIncrement value
+mysql> INSERT INTO Test_Account (Account_Name) VALUES ('Divya');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM Test_Account;
++----+--------------+
+| ID | Account_Name |
++----+--------------+
+|  1 | Arun         |
+|  3 | Karthik      |
+|  4 | Divya        |
++----+--------------+
+3 rows in set (0.00 sec)
+
+Demonstrate TRUNCATE
+mysql> TRUNCATE TABLE Test_Account;
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> SELECT * FROM Test_Account;
+Empty set (0.00 sec)
+
+mysql> DESC Test_Account;
++--------------+-------------+------+-----+---------+----------------+
+| Field        | Type        | Null | Key | Default | Extra          |
++--------------+-------------+------+-----+---------+----------------+
+| ID           | int         | NO   | PRI | NULL    | auto_increment |
+| Account_Name | varchar(50) | YES  |     | NULL    |                |
++--------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.02 sec)
+It deletes only the content not the table
+
+mysql> INSERT INTO Test_Account (Account_Name) VALUES ('Manoj');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM Test_Account;
++----+--------------+
+| ID | Account_Name |
++----+--------------+
+|  1 | Manoj        |
++----+--------------+
+1 row in set (0.00 sec)
+The AUTO_INCREMENT value resets to 1.
+
+Demonstrate DROP
+mysql> DROP TABLE Test_Account;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> DESC Test_Account;
+ERROR 1146 (42S02): Table 'bankbranchaccounts.test_account' doesn't exist
+mysql> SHOW TABLES;
++------------------------------+
+| Tables_in_bankbranchaccounts |
++------------------------------+
+| account                      |
+| branch                       |
+| customer                     |
+| relationship_manager         |
++------------------------------+
+4 rows in set (0.00 sec)
+
+It removes the entire table.
+
+Comparision
++--------------------------+----------------------------------+-----------+-------------------+
+| Feature                  | DELETE                           | TRUNCATE  | DROP              |
++--------------------------+----------------------------------+-----------+-------------------+
+| Removes records          | Selected or all                  | All       | All               |
+| Removes table structure | No                               | No        | Yes               |
+| WHERE condition          | Yes                              | No        | No                |
+| AUTO_INCREMENT reset     | No                               | Yes       | Table is removed  |
+| Rollback in MySQL        | Possible before COMMIT (InnoDB)  | No        | No                |
+| Command type             | DML                              | DDL       | DDL               |
++--------------------------+----------------------------------+-----------+-------------------+
+
+Delete Rollback
+Need to run this before committing
+mysql> START TRANSACTION;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DELETE FROM Test_Account WHERE ID = 1;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM Test_Account;
++----+--------------+
+| ID | Account_Name |
++----+--------------+
+|  2 | Priya        |
+|  3 | Karthik      |
++----+--------------+
+2 rows in set (0.00 sec)
+
+mysql> ROLLBACK;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT * FROM Test_Account;
++----+--------------+
+| ID | Account_Name |
++----+--------------+
+|  1 | Arun         |
+|  2 | Priya        |
+|  3 | Karthik      |
++----+--------------+
+3 rows in set (0.00 sec)
+
+Note: If the table is dropped then the rollback is not possible
+
+mysql> START TRANSACTION;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> DELETE FROM Test_Account
+    -> WHERE ID = 1;
+ERROR 1146 (42S02): Table 'bankbranchaccounts.test_account' doesn't exist
+mysql> SELECT * FROM Test_Account;
+ERROR 1146 (42S02): Table 'bankbranchaccounts.test_account' doesn't exist
+mysql> ROLLBACK;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT * FROM Test_Account;
+ERROR 1146 (42S02): Table 'bankbranchaccounts.test_account' doesn't exist
