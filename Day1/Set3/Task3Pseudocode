@@ -1,0 +1,58 @@
+CLASS Task3DuplicateDetection
+
+    FUNCTION findDuplicates(arr)
+
+        CREATE HashSet<String> appointments
+
+        SET found ← false
+
+        DISPLAY "DUPLICATE APPOINTMENT CHECK"
+
+        FOR i ← 0 TO arr.length - 1
+
+            // CREATE UNIQUE KEY USING PATIENT ID AND ARRIVAL TIME
+            SET key ← arr[i].patientId + "-" + arr[i].arrivalTime
+
+
+            // CHECK WHETHER THE APPOINTMENT ALREADY EXISTS
+            IF appointments contains key THEN
+
+                DISPLAY "Duplicate Appointment Found"
+
+                DISPLAY "Patient ID: " + arr[i].patientId
+
+                DISPLAY "Patient Name: " + arr[i].patientName
+
+                DISPLAY "Arrival Time: " + arr[i].arrivalTime
+
+                SET found ← true
+
+            ELSE
+
+                ADD key TO appointments
+
+            END IF
+
+        END FOR
+
+
+        // DISPLAY MESSAGE IF NO DUPLICATES ARE FOUND
+        IF found = false THEN
+
+            DISPLAY "No duplicate appointments found"
+
+        END IF
+
+    END FUNCTION
+
+
+
+    FUNCTION main()
+
+        SET arr ← HospitalData.getRecords()
+
+        CALL findDuplicates(arr)
+
+    END FUNCTION
+
+END CLASS
