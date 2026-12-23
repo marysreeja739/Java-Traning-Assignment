@@ -1,0 +1,206 @@
+CLASS Task1BST
+
+    // CREATE NODE
+    CLASS Node
+
+        DECLARE category
+        DECLARE left
+        DECLARE right
+
+        CONSTRUCTOR Node(category)
+
+            SET this.category ← category
+            SET left ← null
+            SET right ← null
+
+        END CONSTRUCTOR
+
+    END CLASS
+
+
+    SET root ← null
+
+
+    // INSERT CATEGORY INTO BST
+    FUNCTION insert(root, category)
+
+        IF root = null THEN
+
+            RETURN NEW Node(category)
+
+        END IF
+
+        IF category < root.category (IGNORE CASE) THEN
+
+            SET root.left ← insert(root.left, category)
+
+        ELSE IF category > root.category (IGNORE CASE) THEN
+
+            SET root.right ← insert(root.right, category)
+
+        END IF
+
+        RETURN root
+
+    END FUNCTION
+
+
+    // SEARCH CATEGORY IN BST
+    FUNCTION search(root, category)
+
+        IF root = null THEN
+
+            RETURN false
+
+        END IF
+
+        SET result ← COMPARE category WITH root.category (IGNORE CASE)
+
+        IF result = 0 THEN
+
+            RETURN true
+
+        ELSE IF result < 0 THEN
+
+            RETURN search(root.left, category)
+
+        ELSE
+
+            RETURN search(root.right, category)
+
+        END IF
+
+    END FUNCTION
+
+
+    // INORDER TRAVERSAL (LEFT, ROOT, RIGHT)
+    FUNCTION inorder(root)
+
+        IF root != null THEN
+
+            CALL inorder(root.left)
+
+            DISPLAY root.category WITHOUT NEW LINE
+
+            CALL inorder(root.right)
+
+        END IF
+
+    END FUNCTION
+
+
+    // PREORDER TRAVERSAL (ROOT, LEFT, RIGHT)
+    FUNCTION preorder(root)
+
+        IF root != null THEN
+
+            DISPLAY root.category WITHOUT NEW LINE
+
+            CALL preorder(root.left)
+
+            CALL preorder(root.right)
+
+        END IF
+
+    END FUNCTION
+
+
+    // POSTORDER TRAVERSAL (LEFT, RIGHT, ROOT)
+    FUNCTION postorder(root)
+
+        IF root != null THEN
+
+            CALL postorder(root.left)
+
+            CALL postorder(root.right)
+
+            DISPLAY root.category WITHOUT NEW LINE
+
+        END IF
+
+    END FUNCTION
+
+
+    FUNCTION main()
+
+        CREATE String array categories ← {
+            "Electronics",
+            "Clothing",
+            "Books",
+            "Footwear",
+            "Mobiles",
+            "Home Appliances",
+            "Beauty",
+            "Sports",
+            "Laptops",
+            "Furniture",
+            "Toys",
+            "Groceries",
+            "Watches",
+            "Jewellery",
+            "Accessories"
+        }
+
+
+        // INSERT ALL CATEGORIES
+        FOR i ← 0 TO categories.length - 1
+
+            SET root ← insert(root, categories[i])
+
+        END FOR
+
+
+        DISPLAY "PRODUCT CATEGORY BST"
+
+        DISPLAY "Total categories: " + categories.length
+
+
+        // INORDER TRAVERSAL
+        DISPLAY "Inorder Traversal:"
+
+        CALL inorder(root)
+
+
+        // PREORDER TRAVERSAL
+        DISPLAY "Preorder Traversal:"
+
+        CALL preorder(root)
+
+
+        // POSTORDER TRAVERSAL
+        DISPLAY "Postorder Traversal:"
+
+        CALL postorder(root)
+
+
+        // SEARCH OPERATION
+        DISPLAY "SEARCH OPERATION"
+
+        SET searchCategory ← "Mobiles"
+
+        IF search(root, searchCategory) = true THEN
+
+            DISPLAY searchCategory + " found."
+
+        ELSE
+
+            DISPLAY searchCategory + " not found."
+
+        END IF
+
+
+        SET searchCategory ← "Medicines"
+
+        IF search(root, searchCategory) = true THEN
+
+            DISPLAY searchCategory + " found."
+
+        ELSE
+
+            DISPLAY searchCategory + " not found."
+
+        END IF
+
+    END FUNCTION
+
+END CLASS
