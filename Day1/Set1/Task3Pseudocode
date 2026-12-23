@@ -1,0 +1,53 @@
+FUNCTION main()
+
+    orders ← LOAD_ORDERS()
+
+    seenOrders ← CREATE EMPTY HASHSET
+
+    duplicateCount ← 0
+
+    PRINT "DUPLICATE ORDER DETECTION"
+
+
+    FOR EACH order IN orders
+
+        key ← order.customerId + "|" + order.amount + "|"
+
+
+        IF seenOrders CONTAINS key THEN
+
+            PRINT "Duplicate Found:"
+
+            PRINT order
+
+            duplicateCount ← duplicateCount + 1
+
+        ELSE
+
+            ADD key TO seenOrders
+
+        END IF
+
+    END FOR
+
+
+    // DISPLAY TOTAL COUNTS
+
+    PRINT "Total Orders:", LENGTH(orders)
+
+    PRINT "Total Duplicate Orders:", duplicateCount
+
+
+    // TIME COMPLEXITY
+
+    PRINT "TIME COMPLEXITY"
+
+    PRINT "Average Time: O(n)"
+
+    PRINT "Space: O(n)"
+
+
+END FUNCTION
+
+
+CALL main()
