@@ -1,0 +1,281 @@
+Task 1
+-- 1. Policies expiring in the next 30 days
++-----------+---------------+------------+--------+
+| policy_id | policy_number | end_date   | status |
++-----------+---------------+------------+--------+
+|      1001 | POL100001     | 2027-01-01 | Active |
+|      1003 | POL100003     | 2026-12-30 | Active |
+|      1004 | POL100004     | 2027-01-15 | Active |
+|      1005 | POL100005     | 2026-12-28 | Active |
+|      1011 | POL100011     | 2026-12-31 | Active |
++-----------+---------------+------------+--------+
+5 rows in set (0.01 sec)
+
+-- 2. Premium per product
++-------------------+---------------+
+| product_name      | total_premium |
++-------------------+---------------+
+| Health Insurance  |      71000.00 |
+| Life Insurance    |      76000.00 |
+| Vehicle Insurance |      33000.00 |
+| Travel Insurance  |      27000.00 |
++-------------------+---------------+
+4 rows in set (0.00 sec)
+
+ -- 3. Customers with more than one active policy
+ +---------------+-----------------+
+| customer_name | active_policies |
++---------------+-----------------+
+| Arun Kumar    |               3 |
+| Priya Devi    |               2 |
+| Ravi Shankar  |               2 |
+| Divya Rani    |               2 |
+| Kavin Raj     |               2 |
++---------------+-----------------+
+5 rows in set (0.00 sec)
+
+-- 4. Claim ratio per product
++-------------------+--------------+---------------+-------------+
+| product_name      | total_claims | total_premium | claim_ratio |
++-------------------+--------------+---------------+-------------+
+| Health Insurance  |     27000.00 |      71000.00 |       38.03 |
+| Life Insurance    |     36000.00 |      76000.00 |       47.37 |
+| Vehicle Insurance |     11000.00 |      33000.00 |       33.33 |
+| Travel Insurance  |         0.00 |      27000.00 |        0.00 |
++-------------------+--------------+---------------+-------------+
+4 rows in set (0.00 sec)
+
+ -- 5. Policies without claims
+ +-----------+---------------+-------------+---------+
+| policy_id | policy_number | customer_id | status  |
++-----------+---------------+-------------+---------+
+|      1005 | POL100005     |         104 | Active  |
+|      1007 | POL100007     |         106 | Expired |
+|      1009 | POL100009     |         108 | Active  |
+|      1012 | POL100012     |         105 | Active  |
+|      1014 | POL100014     |         107 | Expired |
+|      1015 | POL100015     |         104 | Active  |
++-----------+---------------+-------------+---------+
+6 rows in set (0.00 sec)
+
+-- 6. Average premium by age band
++----------+-----------------+
+| age_band | average_premium |
++----------+-----------------+
+| 41-60    |        14000.00 |
+| 25-40    |        13571.43 |
+| Above 60 |        16500.00 |
+| Below 25 |         9000.00 |
++----------+-----------------+
+4 rows in set (0.00 sec)
+
+-- 7. Monthly new policies
++----------------+--------------------+
+| policy_month   | total_new_policies |
++----------------+--------------------+
+| January 2025   |                  2 |
+| January 2026   |                  2 |
+| February 2026  |                  1 |
+| March 2026     |                  1 |
+| April 2026     |                  1 |
+| May 2026       |                  1 |
+| June 2026      |                  1 |
+| July 2026      |                  1 |
+| August 2026    |                  1 |
+| September 2026 |                  1 |
+| October 2026   |                  1 |
+| November 2026  |                  1 |
+| December 2026  |                  1 |
++----------------+--------------------+
+13 rows in set (0.00 sec)
+
+-- 8. Top 5 agents by premium
++------------+---------------+
+| agent_name | total_premium |
++------------+---------------+
+| Sathya     |      54000.00 |
+| Priya      |      46000.00 |
+| Ramesh     |      44000.00 |
+| Vijay      |      25000.00 |
+| Karthik    |      21000.00 |
++------------+---------------+
+5 rows in set (0.01 sec)
+
+Task 2
+ -- 1. DATE_ADD() – Calculate a date after 30 days
+ +-----------+------------+--------------------+
+| policy_id | end_date   | date_after_30_days |
++-----------+------------+--------------------+
+|      1001 | 2027-01-01 | 2027-01-31         |
+|      1002 | 2027-02-01 | 2027-03-03         |
+|      1003 | 2026-12-30 | 2027-01-29         |
+|      1004 | 2027-01-15 | 2027-02-14         |
+|      1005 | 2026-12-28 | 2027-01-27         |
+|      1006 | 2027-05-01 | 2027-05-31         |
+|      1007 | 2026-01-01 | 2026-01-31         |
+|      1008 | 2027-06-01 | 2027-07-01         |
+|      1009 | 2027-07-01 | 2027-07-31         |
+|      1010 | 2027-08-01 | 2027-08-31         |
+|      1011 | 2026-12-31 | 2027-01-30         |
+|      1012 | 2027-10-01 | 2027-10-31         |
+|      1013 | 2027-11-01 | 2027-12-01         |
+|      1014 | 2026-02-01 | 2026-03-03         |
+|      1015 | 2027-12-01 | 2027-12-31         |
++-----------+------------+--------------------+
+15 rows in set (0.00 sec)
+
+ -- 2. DATEDIFF() – Find remaining days until policy expiry
+ +-----------+------------+----------------+
+| policy_id | end_date   | remaining_days |
++-----------+------------+----------------+
+|      1001 | 2027-01-01 |              9 |
+|      1002 | 2027-02-01 |             40 |
+|      1003 | 2026-12-30 |              7 |
+|      1004 | 2027-01-15 |             23 |
+|      1005 | 2026-12-28 |              5 |
+|      1006 | 2027-05-01 |            129 |
+|      1007 | 2026-01-01 |           -356 |
+|      1008 | 2027-06-01 |            160 |
+|      1009 | 2027-07-01 |            190 |
+|      1010 | 2027-08-01 |            221 |
+|      1011 | 2026-12-31 |              8 |
+|      1012 | 2027-10-01 |            282 |
+|      1013 | 2027-11-01 |            313 |
+|      1014 | 2026-02-01 |           -325 |
+|      1015 | 2027-12-01 |            343 |
++-----------+------------+----------------+
+15 rows in set (0.00 sec)
+
+-- 3. CASE – Categorize customers into age bands
++---------------+------+----------+
+| customer_name | age  | age_band |
++---------------+------+----------+
+| Arun Kumar    |   41 | 41-60    |
+| Priya Devi    |   34 | 25-40    |
+| Ravi Shankar  |   51 | 41-60    |
+| Divya Rani    |   26 | 25-40    |
+| Kavin Raj     |   38 | 25-40    |
+| Meena Devi    |   28 | 25-40    |
+| Suresh Kumar  |   61 | Above 60 |
+| Anu Mary      |   23 | Below 25 |
++---------------+------+----------+
+8 rows in set (0.00 sec)
+
+ -- 4. CONCAT() – Combine customer name and policy number
+ +--------------------------+
+| customer_policy          |
++--------------------------+
+| Arun Kumar - POL100001   |
+| Arun Kumar - POL100002   |
+| Arun Kumar - POL100013   |
+| Priya Devi - POL100003   |
+| Priya Devi - POL100010   |
+| Ravi Shankar - POL100004 |
+| Ravi Shankar - POL100011 |
+| Divya Rani - POL100005   |
+| Divya Rani - POL100015   |
+| Kavin Raj - POL100006    |
+| Kavin Raj - POL100012    |
+| Meena Devi - POL100007   |
+| Suresh Kumar - POL100008 |
+| Suresh Kumar - POL100014 |
+| Anu Mary - POL100009     |
++--------------------------+
+15 rows in set (0.00 sec)
+
+-- 5. SUBSTRING() – Mask policy numbers
++---------------+----------------------+
+| policy_number | masked_policy_number |
++---------------+----------------------+
+| POL100001     | POL****01            |
+| POL100002     | POL****02            |
+| POL100003     | POL****03            |
+| POL100004     | POL****04            |
+| POL100005     | POL****05            |
+| POL100006     | POL****06            |
+| POL100007     | POL****07            |
+| POL100008     | POL****08            |
+| POL100009     | POL****09            |
+| POL100010     | POL****10            |
+| POL100011     | POL****11            |
+| POL100012     | POL****12            |
+| POL100013     | POL****13            |
+| POL100014     | POL****14            |
+| POL100015     | POL****15            |
++---------------+----------------------+
+15 rows in set (0.00 sec)
+
+Task 3
++----------------+--------------+---------------+-------------+
+| product_name   | total_claims | total_premium | claim_ratio |
++----------------+--------------+---------------+-------------+
+| Life Insurance |     36000.00 |      54000.00 |       66.67 |
++----------------+--------------+---------------+-------------+
+1 row in set (0.00 sec)
+
+Task 4
+-- 1. INNER JOIN – Display policies with customer details
++-----------+---------------+---------------+----------+
+| policy_id | policy_number | customer_name | premium  |
++-----------+---------------+---------------+----------+
+|      1001 | POL100001     | Arun Kumar    | 12000.00 |
+|      1002 | POL100002     | Arun Kumar    | 18000.00 |
+|      1013 | POL100013     | Arun Kumar    | 17000.00 |
+|      1003 | POL100003     | Priya Devi    | 15000.00 |
+|      1010 | POL100010     | Priya Devi    | 16000.00 |
+|      1004 | POL100004     | Ravi Shankar  | 10000.00 |
+|      1011 | POL100011     | Ravi Shankar  | 13000.00 |
+|      1005 | POL100005     | Divya Rani    |  8000.00 |
+|      1015 | POL100015     | Divya Rani    | 10000.00 |
+|      1006 | POL100006     | Kavin Raj     | 20000.00 |
+|      1012 | POL100012     | Kavin Raj     | 12000.00 |
+|      1007 | POL100007     | Meena Devi    | 14000.00 |
+|      1008 | POL100008     | Suresh Kumar  | 11000.00 |
+|      1014 | POL100014     | Suresh Kumar  | 22000.00 |
+|      1009 | POL100009     | Anu Mary      |  9000.00 |
++-----------+---------------+---------------+----------+
+15 rows in set (0.00 sec)
+
+-- 2. LEFT JOIN – Find policies without claims
++-----------+---------------+----------+
+| policy_id | policy_number | premium  |
++-----------+---------------+----------+
+|      1005 | POL100005     |  8000.00 |
+|      1007 | POL100007     | 14000.00 |
+|      1009 | POL100009     |  9000.00 |
+|      1012 | POL100012     | 12000.00 |
+|      1014 | POL100014     | 22000.00 |
+|      1015 | POL100015     | 10000.00 |
++-----------+---------------+----------+
+6 rows in set (0.00 sec)
+
+-- 3. CROSS JOIN – Display all product and agent combinations
++-------------------+------------+
+| product_name      | agent_name |
++-------------------+------------+
+| Travel Insurance  | Ramesh     |
+| Vehicle Insurance | Ramesh     |
+| Life Insurance    | Ramesh     |
+| Health Insurance  | Ramesh     |
+| Travel Insurance  | Sathya     |
+| Vehicle Insurance | Sathya     |
+| Life Insurance    | Sathya     |
+| Health Insurance  | Sathya     |
+| Travel Insurance  | Karthik    |
+| Vehicle Insurance | Karthik    |
+| Life Insurance    | Karthik    |
+| Health Insurance  | Karthik    |
+| Travel Insurance  | Nisha      |
+| Vehicle Insurance | Nisha      |
+| Life Insurance    | Nisha      |
+| Health Insurance  | Nisha      |
+| Travel Insurance  | Priya      |
+| Vehicle Insurance | Priya      |
+| Life Insurance    | Priya      |
+| Health Insurance  | Priya      |
+| Travel Insurance  | Vijay      |
+| Vehicle Insurance | Vijay      |
+| Life Insurance    | Vijay      |
+| Health Insurance  | Vijay      |
++-------------------+------------+
+24 rows in set (0.01 sec)
