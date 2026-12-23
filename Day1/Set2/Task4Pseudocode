@@ -1,0 +1,157 @@
+CLASS Task4QueueStack
+
+    CLASS Queue
+
+        CREATE integer array queue[10]
+
+        SET front ← 0
+        SET rear ← -1
+
+
+        FUNCTION enqueue(id)
+
+            IF rear = queue.length - 1 THEN
+                DISPLAY "Queue is full"
+                RETURN
+            END IF
+
+            INCREMENT rear
+            SET queue[rear] ← id
+
+            DISPLAY "Added Transaction: " + id
+
+        END FUNCTION
+
+
+        FUNCTION dequeue()
+
+            IF front > rear THEN
+                DISPLAY "Queue is empty"
+                RETURN
+            END IF
+
+            DISPLAY "Reviewed Transaction: " + queue[front]
+
+            INCREMENT front
+
+        END FUNCTION
+
+
+        FUNCTION display()
+
+            IF front > rear THEN
+                DISPLAY "Queue is empty"
+                RETURN
+            END IF
+
+            FOR i ← front TO rear
+                DISPLAY queue[i]
+            END FOR
+
+        END FUNCTION
+
+    END CLASS
+
+
+    CLASS Stack
+
+        CREATE String array stack[10]
+
+        SET top ← -1
+
+
+        FUNCTION push(item)
+
+            IF top = stack.length - 1 THEN
+                DISPLAY "Stack is full"
+                RETURN
+            END IF
+
+            INCREMENT top
+            SET stack[top] ← item
+
+            DISPLAY "Added: " + item
+
+        END FUNCTION
+
+
+        FUNCTION pop()
+
+            IF top = -1 THEN
+                DISPLAY "Stack is empty"
+                RETURN
+            END IF
+
+            DISPLAY "Reversed: " + stack[top]
+
+            DECREMENT top
+
+        END FUNCTION
+
+
+        FUNCTION display()
+
+            IF top = -1 THEN
+                DISPLAY "Stack is empty"
+                RETURN
+            END IF
+
+            FOR i ← top DOWNTO 0
+                DISPLAY stack[i]
+            END FOR
+
+        END FUNCTION
+
+    END CLASS
+
+
+    FUNCTION main()
+
+        SET arr ← TransactionData.getTransactions()
+
+        // QUEUE OPERATIONS
+
+        DISPLAY "MANUAL REVIEW QUEUE"
+
+        CREATE Queue q
+
+        FOR i ← 0 TO 2
+            CALL q.enqueue(arr[i].id)
+        END FOR
+
+        DISPLAY "Queue Elements:"
+        CALL q.display()
+
+        DISPLAY "Processing Queue:"
+
+        CALL q.dequeue()
+        CALL q.dequeue()
+
+        DISPLAY "Remaining Queue:"
+        CALL q.display()
+
+
+        // STACK OPERATIONS
+
+        DISPLAY "REVERSE LAST ADJUSTMENT"
+
+        CREATE Stack s
+
+        CALL s.push("Adjustment 1")
+        CALL s.push("Adjustment 2")
+        CALL s.push("Adjustment 3")
+
+        DISPLAY "Stack Elements:"
+        CALL s.display()
+
+        DISPLAY "Undo Adjustments:"
+
+        CALL s.pop()
+        CALL s.pop()
+
+        DISPLAY "Remaining Adjustments:"
+        CALL s.display()
+
+    END FUNCTION
+
+END CLASS
