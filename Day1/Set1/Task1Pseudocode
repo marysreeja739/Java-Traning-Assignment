@@ -1,0 +1,167 @@
+FUNCTION linear_search(orders, searchId)
+
+    FOR EACH order IN orders
+
+        IF order.orderId = searchId THEN
+            RETURN order
+        END IF
+
+    END FOR
+
+    RETURN NULL
+
+END FUNCTION
+
+
+FUNCTION bubble_sort(orders)
+
+    n ← LENGTH(orders)
+
+    FOR pass ← 1 TO n - 1
+
+        swapped ← FALSE
+
+        FOR i ← 0 TO n - 1 - pass
+
+            IF orders[i].orderId > orders[i + 1].orderId THEN
+
+                temp ← orders[i]
+                orders[i] ← orders[i + 1]
+                orders[i + 1] ← temp
+
+                swapped ← TRUE
+
+            END IF
+
+        END FOR
+
+        PRINT "Pass", pass, orders
+
+        IF NOT swapped THEN
+            BREAK
+        END IF
+
+    END FOR
+
+    RETURN orders
+
+END FUNCTION
+
+
+FUNCTION binary_search(orders, searchId)
+
+    low ← 0
+    high ← LENGTH(orders) - 1
+
+    WHILE low <= high
+
+        mid ← low + (high - low) / 2
+
+        currentId ← orders[mid].orderId
+
+        IF currentId = searchId THEN
+
+            RETURN orders[mid]
+
+        ELSE IF currentId < searchId THEN
+
+            low ← mid + 1
+
+        ELSE
+
+            high ← mid - 1
+
+        END IF
+
+    END WHILE
+
+    RETURN NULL
+
+END FUNCTION
+
+
+FUNCTION main()
+
+    orders ← LOAD_ORDERS()
+
+    searchId ← 1007
+
+    PRINT "SEARCHING ORDER ID:", searchId
+
+
+    // LINEAR SEARCH
+
+    START TIMER
+
+    result1 ← linear_search(orders, searchId)
+
+    STOP TIMER
+
+    linearTime ← ELAPSED TIME
+
+    PRINT "LINEAR SEARCH"
+
+    PRINT result1
+
+    PRINT "Execution Time:", linearTime, "ns"
+
+
+    // BUBBLE SORT
+
+    sortedOrders ← COPY(orders)
+
+    sortedOrders ← bubble_sort(sortedOrders)
+
+
+    // BINARY SEARCH
+
+    START TIMER
+
+    result2 ← binary_search(sortedOrders, searchId)
+
+    STOP TIMER
+
+    binaryTime ← ELAPSED TIME
+
+    PRINT "BINARY SEARCH"
+
+    PRINT result2
+
+    PRINT "Execution Time:", binaryTime, "ns"
+
+
+    // COMPLEXITY COMPARISON
+
+    PRINT "COMPLEXITY COMPARISON"
+
+    PRINT "Linear Search: O(n)"
+
+    PRINT "Binary Search: O(log n)"
+
+    PRINT "Binary Search requires sorted data."
+
+
+    // CONCLUSION
+
+    PRINT "For 10 records:"
+
+    PRINT "Linear Search: Maximum 10 comparisons"
+
+    PRINT "Binary Search: Approximately 4 comparisons"
+
+
+    PRINT "For 50,000 records:"
+
+    PRINT "Linear Search: Maximum 50,000 comparisons"
+
+    PRINT "Binary Search: Approximately 16 comparisons"
+
+
+    PRINT "Binary Search is more efficient for repeated searches."
+
+    PRINT "Linear Search is suitable for small or unsorted datasets."
+
+END FUNCTION
+
+
+CALL main()
