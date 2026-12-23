@@ -1,0 +1,140 @@
+CLASS Task4
+
+    FUNCTION findHighestAverage(parcels)
+
+        windowSize ← 4
+
+        // Check for empty input
+        IF LENGTH(parcels) = 0 THEN
+
+            PRINT "No hourly data available."
+
+            RETURN
+
+        END IF
+
+
+        // Check whether at least 4 hours of data are available
+        IF LENGTH(parcels) < windowSize THEN
+
+            PRINT "At least 4 hours of data are required."
+
+            RETURN
+
+        END IF
+
+
+        // Calculate the first 4-hour window
+        currentSum ← 0
+
+        FOR i ← 0 TO windowSize - 1
+
+            currentSum ← currentSum + parcels[i]
+
+        END FOR
+
+
+        maxSum ← currentSum
+
+        bestStart ← 0
+
+
+        // Slide the window
+        FOR i ← windowSize TO LENGTH(parcels) - 1
+
+            // Remove the element leaving the window
+            currentSum ← currentSum - parcels[i - windowSize]
+
+            // Add the new element entering the window
+            currentSum ← currentSum + parcels[i]
+
+
+            IF currentSum > maxSum THEN
+
+                maxSum ← currentSum
+
+                bestStart ← i - windowSize + 1
+
+            END IF
+
+        END FOR
+
+
+        // Calculate average
+        average ← maxSum / windowSize
+
+
+        PRINT "Highest 4-hour window:"
+
+        PRINT "Starting hour: " + bestStart
+
+        PRINT "Ending hour: " + (bestStart + 3)
+
+        PRINT "Total parcels: " + maxSum
+
+        PRINT "Average parcels per hour: " + average
+
+    END FUNCTION
+
+
+
+    FUNCTION main()
+
+        // Test Case 1: Normal data
+        PRINT "TEST CASE 1: Normal data"
+
+        DECLARE normal ← [
+            20, 25, 30, 35,
+            80, 90, 100, 110,
+            40, 45, 50, 55
+        ]
+
+        CALL findHighestAverage(normal)
+
+
+        // Test Case 2: Empty input
+        PRINT "TEST CASE 2: Empty input"
+
+        DECLARE empty ← []
+
+        CALL findHighestAverage(empty)
+
+
+        // Test Case 3: Less than 4 hours
+        PRINT "TEST CASE 3: Less than 4 hours"
+
+        DECLARE less ← [20, 30, 40]
+
+        CALL findHighestAverage(less)
+
+
+        // Test Case 4: All values equal
+        PRINT "TEST CASE 4: All values equal"
+
+        DECLARE equal ← [50, 50, 50, 50, 50, 50]
+
+        CALL findHighestAverage(equal)
+
+
+        // Test Case 5: Only 4 hours
+        PRINT "TEST CASE 5: Only 4 hours"
+
+        DECLARE fourHours ← [10, 20, 30, 40]
+
+        CALL findHighestAverage(fourHours)
+
+
+        // Test Case 6: Highest window at the end
+        PRINT "TEST CASE 6: Highest window at the end"
+
+        DECLARE lastWindow ← [
+            10, 20, 30, 40,
+            20, 30, 40, 50,
+            100, 110, 120, 130
+        ]
+
+        CALL findHighestAverage(lastWindow)
+
+    END FUNCTION
+
+END CLASS
