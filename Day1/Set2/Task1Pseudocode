@@ -1,0 +1,225 @@
+FUNCTION sortIDs(arr)
+
+    FOR i ← 1 TO LENGTH(arr) - 1
+
+        key ← arr[i]
+
+        j ← i - 1
+
+        WHILE j >= 0 AND arr[j] > key
+
+            arr[j + 1] ← arr[j]
+
+            j ← j - 1
+
+        END WHILE
+
+        arr[j + 1] ← key
+
+    END FOR
+
+END FUNCTION
+
+
+
+FUNCTION linearSearch(arr, key, count)
+
+    count[0] ← 0
+
+    FOR i ← 0 TO LENGTH(arr) - 1
+
+        count[0] ← count[0] + 1
+
+        IF arr[i] = key THEN
+
+            RETURN i
+
+        END IF
+
+    END FOR
+
+    RETURN -1
+
+END FUNCTION
+
+
+
+FUNCTION binarySearch(arr, key, count)
+
+    low ← 0
+
+    high ← LENGTH(arr) - 1
+
+    count[0] ← 0
+
+    WHILE low <= high
+
+        mid ← (low + high) / 2
+
+        count[0] ← count[0] + 1
+
+        IF arr[mid] = key THEN
+
+            RETURN mid
+
+        ELSE IF key < arr[mid] THEN
+
+            high ← mid - 1
+
+        ELSE
+
+            low ← mid + 1
+
+        END IF
+
+    END WHILE
+
+    RETURN -1
+
+END FUNCTION
+
+
+
+FUNCTION main()
+
+    transactions ← GET_TRANSACTIONS()
+
+    CREATE ARRAY ids OF SIZE LENGTH(transactions)
+
+    // EXTRACT TRANSACTION IDs
+
+    FOR i ← 0 TO LENGTH(transactions) - 1
+
+        ids[i] ← transactions[i].id
+
+    END FOR
+
+
+    // SORT TRANSACTION IDs
+
+    sortIDs(ids)
+
+    PRINT "TRANSACTION IDs"
+
+    FOR EACH id IN ids
+
+        PRINT id
+
+    END FOR
+
+
+    CREATE count ARRAY OF SIZE 1
+
+    key ← 1006
+
+
+    // LINEAR SEARCH
+
+    result ← linearSearch(ids, key, count)
+
+    PRINT "LINEAR SEARCH"
+
+    PRINT "Transaction ID:", key
+
+    PRINT "Position:", result
+
+    PRINT "Comparisons:", count[0]
+
+
+    // BINARY SEARCH
+
+    result ← binarySearch(ids, key, count)
+
+    PRINT "BINARY SEARCH"
+
+    PRINT "Transaction ID:", key
+
+    PRINT "Position:", result
+
+    PRINT "Comparisons:", count[0]
+
+
+    // INITIALIZE COMPARISON VARIABLES
+
+    linearBest ← 100
+
+    linearWorst ← 0
+
+    linearTotal ← 0
+
+    binaryBest ← 100
+
+    binaryWorst ← 0
+
+    binaryTotal ← 0
+
+
+    // COMPARE SEARCHING METHODS FOR ALL IDs
+
+    FOR i ← 0 TO LENGTH(ids) - 1
+
+        // LINEAR SEARCH ANALYSIS
+
+        linearSearch(ids, ids[i], count)
+
+        IF count[0] < linearBest THEN
+
+            linearBest ← count[0]
+
+        END IF
+
+        IF count[0] > linearWorst THEN
+
+            linearWorst ← count[0]
+
+        END IF
+
+        linearTotal ← linearTotal + count[0]
+
+
+        // BINARY SEARCH ANALYSIS
+
+        binarySearch(ids, ids[i], count)
+
+        IF count[0] < binaryBest THEN
+
+            binaryBest ← count[0]
+
+        END IF
+
+        IF count[0] > binaryWorst THEN
+
+            binaryWorst ← count[0]
+
+        END IF
+
+        binaryTotal ← binaryTotal + count[0]
+
+    END FOR
+
+
+    // DISPLAY COMPARISON ANALYSIS
+
+    PRINT "COMPARISON ANALYSIS"
+
+    PRINT "LINEAR SEARCH"
+
+    PRINT "Best:", linearBest
+
+    PRINT "Average:", linearTotal / LENGTH(ids)
+
+    PRINT "Worst:", linearWorst
+
+
+    PRINT "BINARY SEARCH"
+
+    PRINT "Best:", binaryBest
+
+    PRINT "Average:", binaryTotal / LENGTH(ids)
+
+    PRINT "Worst:", binaryWorst
+
+END FUNCTION
+
+
+CALL main()
