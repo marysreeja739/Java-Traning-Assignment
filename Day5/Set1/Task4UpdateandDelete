@@ -1,0 +1,56 @@
+1.Correct a supplier phone number
+Before
+mysql> SELECT * FROM Supplier WHERE SupplierID='S01';
++------------+--------------+---------------+
+| SupplierID | SupplierName | SupplierPhone |
++------------+--------------+---------------+
+| S01        | SoundWorld   | 9876511001    |
++------------+--------------+---------------+
+1 row in set (0.01 sec)
+
+mysql> UPDATE Supplier SET SupplierPhone = '9876599999'WHERE SupplierID = 'S01';
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+After
+mysql> SELECT * FROM Supplier WHERE SupplierID='S01';
++------------+--------------+---------------+
+| SupplierID | SupplierName | SupplierPhone |
++------------+--------------+---------------+
+| S01        | SoundWorld   | 9876599999    |
++------------+--------------+---------------+
+1 row in set (0.00 sec)
+
+2.Remove discontinued products
+Before
+mysql> SELECT * FROM Product WHERE SKU = 'P509';
++------+-------------+------------+------------+--------------+
+| SKU  | ProductName | Category   | SupplierID | ReorderLevel |
++------+-------------+------------+------------+--------------+
+| P509 | Office Lamp | Home Decor | S07        |            6 |
++------+-------------+------------+------------+--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM Inventory_Stock WHERE SKU = 'P509';
++------+-------------+----------+
+| SKU  | WarehouseID | Quantity |
++------+-------------+----------+
+| P509 |           6 |       30 |
+| P509 |           7 |       12 |
++------+-------------+----------+
+2 rows in set (0.00 sec)
+
+mysql> DELETE FROM Inventory_Stock WHERE SKU = 'P509';
+Query OK, 2 rows affected (0.01 sec)
+
+mysql> DELETE FROM ProductWHERE SKU = 'P509';
+Query OK, 1 row affected (0.01 sec)
+
+After
+mysql> SELECT * FROM Product WHERE SKU = 'P509';
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM Inventory_StockWHERE SKU = 'P509';
+Empty set (0.00 sec)
+
+
