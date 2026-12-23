@@ -1,0 +1,70 @@
+Create, Rename, Drop and Recreate a Database
+
+mysql> CREATE DATABASE Hospital_Test;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE Hospital_Test;
+Database changed
+mysql> CREATE TABLE Patient_Details (
+    ->     Patient_ID INT PRIMARY KEY AUTO_INCREMENT,
+    ->     Patient_Name VARCHAR(100) NOT NULL,
+    ->     Address VARCHAR(200)
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> INSERT INTO Patient_Details (Patient_Name, Address)
+    -> VALUES
+    -> ('Arun', 'Chennai'),
+    -> ('Priya', 'Madurai'),
+    -> ('Karthik', 'Coimbatore');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Patient_Details;
++------------+--------------+------------+
+| Patient_ID | Patient_Name | Address    |
++------------+--------------+------------+
+|          1 | Arun         | Chennai    |
+|          2 | Priya        | Madurai    |
+|          3 | Karthik      | Coimbatore |
++------------+--------------+------------+
+3 rows in set (0.00 sec)
+
+1. Rename table
+mysql> RENAME TABLE Patient_Details TO Hospital_Patient;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> SELECT * FROM Patient_Details;
+ERROR 1146 (42S02): Table 'hospital_test.patient_details' doesn't exist
+mysql> SELECT * FROM Hospital_Patient;
++------------+--------------+------------+
+| Patient_ID | Patient_Name | Address    |
++------------+--------------+------------+
+|          1 | Arun         | Chennai    |
+|          2 | Priya        | Madurai    |
+|          3 | Karthik      | Coimbatore |
++------------+--------------+------------+
+3 rows in set (0.02 sec)
+
+2. Drop database
+mysql> DROP DATABASE Hospital_Test;
+Query OK, 1 row affected (0.07 sec)
+
+mysql> USE Hospital_Test;
+ERROR 1049 (42000): Unknown database 'hospital_test'
+
+3. Recreate database
+Creates an empty database with the same name. The old tables and records are not restored.
+mysql> CREATE DATABASE Hospital_Test;
+Query OK, 1 row affected (0.01 sec)
+
++-------------------+------------------------------------------------------------------------+
+| Operation         | Effect on database files                                               |
++-------------------+------------------------------------------------------------------------+
+| CREATE DATABASE   | MySQL creates the database's storage directory and metadata.           |
+| CREATE TABLE      | MySQL creates the necessary table storage files or storage structures. |
+| RENAME TABLE      | Table is renamed; its data is retained.                                |
+| DROP DATABASE     | MySQL removes the database and its managed table data files.           |
+| Recreate database | A new, empty database is created.                                       |
++-------------------+------------------------------------------------------------------------+
+
