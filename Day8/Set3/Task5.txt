@@ -1,0 +1,67 @@
+Explain ACID properties with examples
+
+ACID stands for Atomicity, Consistency, Isolation, and Durability. These properties ensure that database transactions are handled safely.
+
+1. Atomicity
+
+- Atomicity means a transaction is completed fully or not completed at all.
+- Example: When a customer orders a laptop, stock is reduced and the order is inserted.
+- If stock is insufficient, the transaction is rolled back. Neither the stock update nor the order insertion is saved.
+
+2. Consistency
+
+- Consistency means a transaction keeps the database in a valid state.
+- Example: If the available laptop stock is 10 and a customer orders 2 laptops, the remaining stock becomes 8.
+- Stock should never become negative.
+
+3. Isolation
+
+- Isolation means multiple transactions should not interfere with each other.
+- Example: Two customers try to reserve the same last laptop.
+- The database uses row locking (SELECT ... FOR UPDATE) so that only one customer can reserve it successfully.
+
+4. Durability
+
+- Durability means committed changes remain saved even after a system failure.
+- Example: After a customer's order is successfully committed, the order details and reduced stock remain saved even if the database server restarts.
+
+Non-transactional table example
+
+Suppose the retailer uses a MySQL MyISAM table instead of InnoDB.
+
+mysql> CREATE TABLE product_stock (
+    ->     product_id INT PRIMARY KEY,
+    ->     product_name VARCHAR(50),
+    ->     stock INT
+    -> ) ENGINE=MyISAM;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>
+mysql> INSERT INTO product_stock
+    -> VALUES (101, 'Laptop', 10);
+Query OK, 1 row affected (0.02 sec)
+
+Then,
+
+mysql> UPDATE product_stock
+    -> SET stock = stock - 2
+    -> WHERE product_id = 101;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> ROLLBACK;
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+mysql>
+mysql> SELECT * FROM product_stock;
++------------+--------------+-------+
+| product_id | product_name | stock |
++------------+--------------+-------+
+|        101 | Laptop       |     8 |
++------------+--------------+-------+
+1 row in set (0.00 sec)
+
+Even after ROLLBACK, the stock remains 8 instead of returning to 10.
+
+Reason: MyISAM does not support transactions. Therefore, `ROLLBACK` cannot undo the update.
