@@ -1,0 +1,34 @@
+1. Cursor vs Set-Based Processing
++----------------------------------------------------------------+-------------------------------------------------------------------+
+| Cursor Approach                                                | Set-Based Approach                                                |
++----------------------------------------------------------------+-------------------------------------------------------------------+
+| Processes one policy at a time.                                | Processes multiple policies together.                             |
+| Uses a cursor to fetch records.                                | Uses INSERT INTO SELECT and UPDATE.                               |
+| Requires a NOT FOUND handler.                                  | Does not require a cursor handler.                                |
+| Requires more lines of code.                                   | Requires less code.                                               |
+| Generally slower for large datasets.                           | Generally faster for large datasets.                              |
+| Useful when each record needs individual processing.           | Useful for bulk data processing.                                  |
+| Updates each policy and inserts its log entry inside the loop. | Inserts log entries and updates all matching policies using       |
+|                                                                | SQL statements.                                                   |
++----------------------------------------------------------------+-------------------------------------------------------------------+
+
+2. IN, OUT and INOUT Parameter Comparison
++----------------------------------+----------------------------------------------+--------------------------------------------------+
+| IN Parameter                     | OUT Parameter                                | INOUT Parameter                                  |
++----------------------------------+----------------------------------------------+--------------------------------------------------+
+| Passes a value into a procedure. | Returns a value from a procedure.            | Passes a value in and returns the modified value.|
+| Value is used as input.          | Output value is assigned inside the procedure.| Existing value can be modified.                  |
+| Caller supplies the input value.| Caller receives the output value.            | Caller supplies and receives the value.          |
+| Example: policy ID.              | Example: generated policy number.            | Example: running count of processed policies.    |
++----------------------------------+----------------------------------------------+--------------------------------------------------+
+
+3. Function vs Stored Procedure
++-------------------------------------------------+----------------------------------------------+
+| Function                                        | Stored Procedure                             |
++-------------------------------------------------+----------------------------------------------+
+| Must return a value.                            | Does not have to return a value.             |
+| Called inside SQL statements such as SELECT.    | Executed using CALL.                         |
+| Mainly used for calculations.                   | Used to perform business operations.         |
+| Uses RETURN to send a result.                   | Can use OUT and INOUT parameters.            |
+| Example: fn_premium_with_no_claim_discount().   | Example: sp_renew_policy().                  |
++-------------------------------------------------+----------------------------------------------+
