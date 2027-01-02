@@ -1,0 +1,53 @@
+Two risks of triggers
+1. Hidden Logic: Triggers execute automatically in the background, so developers may not realize that additional operation
+are happening when a table is updated. This makes debugging difficult.
+Example:
+Create a trigger that automatically updates the audit table whenever a product price changes. 
+The user executes only an UPDATE statement but another operation happens in the background.
+
+DELIMITER $$
+CREATE TRIGGER trg_hidden_logic
+AFTER UPDATE ON product_price
+FOR EACH ROW
+BEGIN
+    INSERT INTO price_audit
+    (product_id, old_price, new_price, changed_by, changed_at)
+    VALUES
+    (OLD.product_id, OLD.selling_price,
+     NEW.selling_price, USER(), NOW());
+END $$
+DELIMITER ;
+
+2. Cascading Effects: One trigger may modify another table and activate another trigger,
+creating multiple operations and making the system difficult to maintain.
+Example:
+Create another table to track price-change notifications.
+
+CREATE TABLE price_notification (
+    notification_id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT,
+    message VARCHAR(200)
+);
+
+Create a trigger on price_audit that automatically inserts a notification whenever an audit record is inserted.
+DELIMITER $$
+CREATE TRIGGER trg_price_notification
+AFTER INSERT ON price_audit
+FOR EACH ROW
+BEGIN
+    INSERT INTO price_notification
+    (product_id, message)
+    VALUES
+    (NEW.product_id, 'Product price has been changed');
+END $$
+DELIMITER ;
+
+UPDATE product_price
+SET selling_price = 49000
+WHERE product_id = 101;
+
+SELECT * FROM price_notification;
+
+When is application code better?
+Application code is better when business logic is complex and requires multiple validations,
+user interactions or external API calls.It is easier to debug, test and maintain.
