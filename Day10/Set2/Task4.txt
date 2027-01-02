@@ -1,0 +1,48 @@
+1. Why does MySQL not support INSTEAD OF triggers?
+An INSTEAD OF trigger executes instead of the original INSERT, UPDATE or DELETE operation.
+MySQL does not support this trigger type. It supports only BEFORE and AFTER triggers.
+
+2. How can we achieve similar functionality?
+We can use:
+- BEFORE trigger: Validate or modify data before the operation.
+- CHECK constraint: Prevent invalid values from being stored.
+
+3. Practical example using BankGuardDB
+We can add a CHECK constraint to ensure that savings account balances are never negative.
+mysql> ALTER TABLE accounts
+    -> ADD CONSTRAINT chk_savings_balance
+    -> CHECK (
+    ->     account_type <> 'Savings'
+    ->     OR balance >= 0
+    -> );
+Query OK, 5 rows affected (0.07 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> UPDATE accounts
+    -> SET balance = 12000
+    -> WHERE account_id = 101;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql> UPDATE accounts
+    -> SET balance = -500
+    -> WHERE account_id = 101;
+ERROR 1644 (45000): Savings account balance cannot be negative
+mysql> SHOW CREATE TABLE accounts;
++----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table    | Create Table                                                                                                                                                                                                                                                                                                                                                                                                              |
++----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| accounts | CREATE TABLE `accounts` (
+  `account_id` int NOT NULL,
+  `customer_name` varchar(100) NOT NULL,
+  `account_type` varchar(20) NOT NULL,
+  `balance` decimal(12,2) NOT NULL,
+  `last_txn_date` datetime DEFAULT NULL,
+  PRIMARY KEY (`account_id`),
+  CONSTRAINT `chk_savings_balance` CHECK (((`account_type` <> _cp850'Savings') or (`balance` >= 0)))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+MySQL does not support INSTEAD OF triggers. However, BEFORE triggers and CHECK constraints 
+can handle many validation requirements without needing an INSTEAD OF trigger.
