@@ -1,0 +1,17 @@
+Testing the Trigger from the JDBC Application Layer
+
+1. Create a Java application and establish a connection to the HospitalDB database using JDBC.
+2. Use PreparedStatement to execute an INSERT query into the admission table.
+3. Test by inserting a patient into a ward with available beds. The admission should be successful.
+4. Try inserting another patient into a full ward. The trigger should reject the admission and return an error.
+5. Catch the error using SQLException and display the message: "Admission rejected: Ward is full."
+6. Verify the results by checking the admission and admission_audit tables in MySQL.
+
+Conclusion: The trigger is tested through the Java application by executing INSERT queries and checking 
+whether MySQL accepts or rejects admissions based on ward capacity.
+
+The hospital admission trigger can be tested from the application layer using JDBC. 
+A Java application sends INSERT statements to the MySQL database through a PreparedStatement.
+The database automatically executes the BEFORE INSERT trigger before inserting each admission. 
+If beds are available, the admission succeeds. If the ward is full, the trigger raises SQLSTATE 45000, which JDBC receives as an SQLException. 
+The application can catch this exception and display a meaningful message to the user.
